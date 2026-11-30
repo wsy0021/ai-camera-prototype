@@ -65,8 +65,8 @@ product=function(){
  if(!feature.image){box.querySelector('.upload-heading')?.remove();upload?.remove();box.querySelector('.upload-meta')?.remove();}
  else{box.querySelector('.upload-heading label').textContent=feature.upload.replace('上传','');upload.setAttribute('aria-label',draft.image?'替换图片':feature.upload);const title=upload.querySelector('strong');if(title&&!uploading)title.textContent=feature.upload;const hint=upload.querySelector('small');if(hint)hint.textContent=feature.hint;const replace=upload.querySelector('.product-replace');if(replace)replace.textContent='点击替换图片';}
  box.querySelector('.description-label').textContent=feature.description;
- box.querySelector('.description-hint').textContent=feature.placeholder;
- const input=box.querySelector('#product-description');input.placeholder=feature.placeholder;input.setAttribute('aria-label',feature.description);
+ box.querySelector('.description-hint').remove();
+ const input=box.querySelector('#product-description');input.placeholder=feature.placeholder;input.removeAttribute('aria-describedby');input.setAttribute('aria-label',feature.description);
  box.querySelector('.creation-settings summary strong').textContent=feature.media==='photo'?'图片设置':'视频设置';
  const confirm=box.querySelector('.sample-replace-confirm p');if(confirm)confirm.textContent='将替换当前素材、描述和参数。';
  const recovery=box.querySelector('.recreation-notice p');if(recovery&&!feature.image)recovery.textContent='试试调整描述后重新生成。';
