@@ -148,3 +148,15 @@ const submitLabel=document.createElement('label');submitLabel.textContent='提�
 const failureLabel=document.createElement('label');failureLabel.textContent='失败类型';const failureSelect=document.createElement('select');failureSelect.innerHTML='<option value=service>服务异常（可原配置重试）</option><option value=input>素材问题（需调整图片）</option>';failureSelect.addEventListener('change',()=>{if(!activeTask?.preview||activeTask.state!=='failed')return;activeTask.failureKind=failureSelect.value;render()});failureLabel.append(failureSelect);review.append(failureLabel);
 
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden"&&stage==="task"&&activeTask?.finishedAt&&activeTask.state!=="running")CommerceTasks.acknowledge(activeTask)});
+
+// Review-only entry: independent sample task, settled by the same lifecycle as submissions.
+const noticeDemo=document.createElement('section');noticeDemo.className='review-notice-demo';
+noticeDemo.innerHTML='<h3>体验离页提醒</h3><p>状态预览不会创建任务。下面会新增一条本机演示任务并进入发现页，约8秒后出现提醒；当前草稿保留。</p><button type="button" data-notice-demo="success">演示完成提醒</button><button type="button" data-notice-demo="failed">演示失败提醒</button>';
+noticeDemo.addEventListener('click',e=>{
+ const button=e.target.closest('[data-notice-demo]');if(!button||submitting||uploading)return;
+ if(!latestTasks())return;
+ const slot='notice-demo-'+crypto.randomUUID(),title='提醒演示 · '+(feature?.title||item.title);
+ const t={id:'ct-'+crypto.randomUUID(),template:item.id,draftSlot:slot,functionId:feature?.id||null,functionTitle:feature?.title||null,templateTitle:title,name:title,image:draft.image||item.img,selling:draft.selling||'展示主体外观与细节，保持原有颜色与包装。',drama,shots:structuredClone(draft.shots||[]),...configOf(draft),ratio:draft.ratio,voice:draft.voice,subtitle:draft.subtitle,started:Date.now(),outcome:button.dataset.noticeDemo,state:'running',mediaType:feature?.media||'video'};
+ tasks.push(t);if(!storeTasks()){tasks.pop();return}
+ const url=new URL('首页功能探索_v0.1.html',location.href);url.searchParams.set('tab','discover');url.searchParams.set('type','photo');url.searchParams.set('review','notice-demo-34');location.href=url.href;
+});review.append(noticeDemo);
