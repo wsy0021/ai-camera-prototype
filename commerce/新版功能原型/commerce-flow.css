@@ -195,3 +195,5 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 /* Keep optional image removal within its upload group. */
 .creation-page .upload-meta{min-height:32px;margin-top:4px}
 .creation-page .upload-meta + .product-selling-field{margin-top:12px}
+
+.ai-consent-layer{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:#0008}.ai-consent-dialog{width:100%;max-width:340px;padding:26px 24px 16px;border-radius:24px;background:#fff;color:#242424;box-shadow:0 16px 48px #0003}.ai-consent-dialog h2{margin:0 0 18px;text-align:center;font-size:18px;font-weight:650}.ai-consent-dialog p{margin:0 0 12px;color:#777;font-size:13px;line-height:1.8}.ai-consent-dialog .primary{width:100%;margin-top:8px;min-height:48px;border-radius:14px;background:#efae80;color:#28221e;font-weight:600}.ai-consent-dialog .consent-cancel{display:block;width:100%;min-height:44px;margin-top:6px;color:#888;font-size:13px}
