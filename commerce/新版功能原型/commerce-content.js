@@ -28,12 +28,14 @@ const discoveryFunctionItems=[
  ['创意海报','<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="14" cy="8" r="2"/><path d="m5 16 5-5 6 7M8 18h8"/>'],
  ['小说推文','<path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1ZM12 5v15M6 8h3M6 12h3M15 8h3M15 12h3"/>'],
  ['图生视频','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 16 5-5 4 4m1-8 5 3-5 3Z"/>'],
+ ['AI漫剧','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M13 4v9H3m10-3 8 6M7 8h2m8 0h1M7 16h2"/>'],
  ['唱歌跳舞','<path d="M14 17V4l7-1v12M14 7l7-1"/><ellipse cx="11" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path d="M3 5v6M1 8h4"/>']
 ];
 const discoveryAllIcon='<rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/>';
-productToolItems=function(){return [...discoveryFunctionItems.slice(0,4).map(([title,paths],i)=>productTask(title,paths,`data-commerce-tool="${i}"`)),productTask('全部',discoveryAllIcon,'data-discovery-all aria-expanded="false" aria-controls="discovery-all-panel"')];};
-function discoveryAllPanel(){return `<section id="discovery-all-panel" class="discovery-all-panel" aria-label="全部功能" hidden><div class="discovery-all-heading"><h2>全部功能</h2><button data-discovery-collapse aria-label="收起全部功能">收起 ⌃</button></div><div class="discovery-all-grid">${productTask('剧情带货',discoveryVideoIcon,'data-product-studio="edit"')}${productTask('视频带货',discoveryVideoIcon,'data-product-studio="create"')}${discoveryFunctionItems.map(([title,paths],i)=>productTask(title,paths,`data-commerce-tool="all-${i}"`)).join('')}</div></section>`;}
-function discoveryToggleAll(open){const panel=document.querySelector('#discovery-all-panel'),trigger=document.querySelector('[data-discovery-all]');if(!panel||!trigger)return;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(!open&&panel.contains(document.activeElement))trigger.focus({preventScroll:true});}
+function discoveryTask(title,paths,attrs){return `<button class="product-task" ${attrs}><span class="discovery-icon-tile">${productIcon(paths)}</span><strong>${title}</strong></button>`;}
+productToolItems=function(){return [...discoveryFunctionItems.slice(0,4).map(([title,paths],i)=>discoveryTask(title,paths,`data-commerce-tool="${i}"`)),discoveryTask('全部',discoveryAllIcon,'data-discovery-all aria-expanded="false" aria-controls="discovery-all-panel"')];};
+function discoveryAllPanel(){return `<section id="discovery-all-panel" class="discovery-all-panel" aria-label="更多功能" hidden><div class="discovery-all-grid">${discoveryFunctionItems.slice(4).map(([title,paths],i)=>discoveryTask(title,paths,`data-commerce-tool="all-${i+4}"`)).join('')}</div></section>`;}
+function discoveryToggleAll(open){const panel=document.querySelector('#discovery-all-panel'),trigger=document.querySelector('[data-discovery-all]');if(!panel||!trigger)return;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));trigger.querySelector('strong').textContent=open?'折叠':'全部';trigger.querySelector('.discovery-icon-tile').innerHTML=productIcon(open?'<path d="m6 15 6-6 6 6"/>':discoveryAllIcon);if(!open&&panel.contains(document.activeElement))trigger.focus({preventScroll:true});}
 productTaskSection=function(){return `<div class="discovery-entry-block"><div class="discovery-featured">${[
  ['剧情带货','把卖点写进故事','../assets/commerce/coffee.jpg','story'],
  ['视频带货','让商品成为主角','../assets/commerce/skincare.jpg','star']
