@@ -1,4 +1,4 @@
-const commerceCategories=[['recommend','推荐'],['selling','视频带货'],['drama','剧情带货'],['store','探店视频'],['montage','创意混剪'],['detail','电商详图'],['short','AI短剧'],['novel','小说推文'],['text-video','文生视频'],['image-video','图生视频'],['fun','趣味视频'],['dance','照片跳舞'],['portrait','写真大片'],['idphoto','证件照']];
+const commerceCategories=[['recommend','推荐'],['selling','视频带货'],['drama','剧情带货'],['store','探店视频'],['montage','创意混剪'],['detail','电商详图'],['short','AI短剧'],['novel','小说推文'],['text-video','文生视频'],['image-video','图生视频'],['fun','趣味视频'],['dance','唱歌跳舞'],['portrait','写真大片'],['idphoto','证件照']];
 const commerceItems=[
  ['c-skin','一瓶精华的晨间出场','skincare.jpg','selling','护肤好物'],
  ['c-coffee','打工人的第一杯咖啡','coffee.jpg','drama','生活剧情'],
