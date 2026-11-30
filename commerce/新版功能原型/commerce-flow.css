@@ -51,9 +51,8 @@
 .product-replace{position:absolute;bottom:8px;padding:5px 10px;background:#111c;border:1px solid #ffffff20;border-radius:6px;font-size:11px;color:#eee}
 .upload-meta{display:flex;justify-content:space-between;align-items:center;min-height:30px;color:#8e8781;font-size:10px}
 .upload-meta .text-button{padding:0;min-height:30px;color:#aaa19a;font-size:11px}
-.creation-page .product-name-field{margin:18px 0 20px}.creation-page .product-selling-field{margin:0 0 22px}
+.creation-page .product-selling-field{margin:24px 0}
 .creation-page .field>span{font-size:13px;margin-bottom:10px}
-.creation-page .product-name-field input{background:#1d1c1b;border-color:#ffffff12;font-size:13px;min-height:46px}
 .creation-page .product-selling-field textarea{background:#1d1c1b;border-color:#ffffff12;font-size:13px;min-height:94px;height:94px;resize:vertical}
 .creation-settings{border-top:1px solid var(--line)}
 .creation-settings summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;list-style:none}
@@ -103,7 +102,7 @@
 .flow-form footer p{font-size:var(--type-note)}
 
 /* Compact example rail supports browsing without replacing the product draft. */
-.flow-form .hot-examples{margin:0 0 30px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.flow-form .hot-examples{margin:0 0 24px;padding-bottom:0;border-bottom:0}
 .flow-form .hot-examples h3{font-size:var(--type-section);margin:0 0 12px;font-weight:600}
 .hot-examples-rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
 .hot-examples-rail::-webkit-scrollbar{display:none}
@@ -122,7 +121,7 @@
 .flow-form .description-label{display:block;font-size:14px;font-weight:500;color:#bcb6b0;margin-bottom:10px}
 .description-editor{border:1px solid #ffffff0d;border-radius:14px;background:#292827;overflow:hidden}
 .description-editor:focus-within{border-color:var(--accent)}
-.creation-page .description-editor textarea{display:block;border:0;background:transparent;border-radius:0;min-height:150px;height:150px;resize:none}
+.creation-page .description-editor textarea{display:block;border:0;background:transparent;border-radius:0;min-height:112px;height:112px;resize:none}
 .description-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px 10px}
 .flow-form .description-tools .text-button{min-height:32px;padding:0;font-size:12px}
 .description-tools>span{flex:none;color:var(--muted);font-size:12px}
@@ -192,3 +191,7 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 .muse-failure{text-align:center;margin:auto 0;padding:24px 12px 80px}.failure-symbol{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 24px;border:1px solid #efae8045;border-radius:50%;background:#efae8012;color:#e9bc9d;font-size:30px;font-weight:500}.muse-task .muse-failure h2{font-size:22px;margin:0 0 12px}.muse-task .muse-failure p{font-size:14px;line-height:1.8;color:#b3a79d}
 
 .flow-form .product-upload .upload-limit{font-size:12px;line-height:18px;color:#99918a}.product-upload .upload-limit.has-image{position:absolute;top:8px;left:8px;padding:3px 7px;border-radius:5px;background:#111d;color:#ddd}.upload-meta{justify-content:flex-end}
+
+/* Keep optional image removal within its upload group. */
+.creation-page .upload-meta{min-height:32px;margin-top:4px}
+.creation-page .upload-meta + .product-selling-field{margin-top:12px}
