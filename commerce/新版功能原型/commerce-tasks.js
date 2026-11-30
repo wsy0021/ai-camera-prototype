@@ -36,10 +36,11 @@
    if(notified?.id===t.id)return;
    notice?.remove();notified=t;notice=document.createElement('section');notice.className='commerce-task-notice';notice.setAttribute('role','status');
    const copy=document.createElement('div'),title=document.createElement('strong'),description=document.createElement('p');title.textContent=t.state==='done'?'作品已生成':'这次没能顺利生成';description.textContent=t.templateTitle||t.name||'我的作品';copy.append(title,description);
-   const open=document.createElement('button');open.textContent=t.state==='done'?'查看作品':'去调整';
+   const symbol=document.createElement('span');symbol.className='notice-symbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=t.state==='done'?'✓':'!';
+   const open=document.createElement('button');open.className='notice-open';open.textContent=t.state==='done'?'查看作品':'去调整';
    open.onclick=()=>{const current=notified;const url=new URL('带货模板与制作_v0.1.html',location.href);url.searchParams.set('id',current.template);url.searchParams.set('task',current.id);url.searchParams.set('stage','task');url.searchParams.set('entry','notice');if(current.functionId)url.searchParams.set('function',current.functionId);if(current.draftSlot)url.searchParams.set('draft',current.draftSlot);if(current.state==='failed')url.searchParams.set('failureLanding','1');url.searchParams.set('return',location.href);if(close())location.href=url.href};
    const dismiss=document.createElement('button');dismiss.textContent='×';dismiss.className='notice-dismiss';dismiss.setAttribute('aria-label','关闭任务提醒');dismiss.onclick=close;
-   notice.append(copy,open,dismiss);host.append(notice);
+   notice.append(symbol,copy,open,dismiss);host.append(notice);
   }
   check();setInterval(check,1000);window.addEventListener('focus',check);window.addEventListener('storage',check);document.addEventListener('visibilitychange',check);
  }
