@@ -190,3 +190,5 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 .recreation-notice p:only-child{margin:0}
 
 .muse-failure{text-align:center;margin:auto 0;padding:24px 12px 80px}.failure-symbol{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 24px;border:1px solid #efae8045;border-radius:50%;background:#efae8012;color:#e9bc9d;font-size:30px;font-weight:500}.muse-task .muse-failure h2{font-size:22px;margin:0 0 12px}.muse-task .muse-failure p{font-size:14px;line-height:1.8;color:#b3a79d}
+
+.flow-form .product-upload .upload-limit{font-size:12px;line-height:18px;color:#99918a}.product-upload .upload-limit.has-image{position:absolute;top:8px;left:8px;padding:3px 7px;border-radius:5px;background:#111d;color:#ddd}.upload-meta{justify-content:flex-end}
