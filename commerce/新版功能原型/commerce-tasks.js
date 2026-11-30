@@ -38,7 +38,7 @@
    if(notified)close();notified=t;notice=document.createElement('section');notice.className='commerce-task-notice';notice.setAttribute('role','status');
    const copy=document.createElement('div'),title=document.createElement('strong');title.textContent=t.state==='done'?'生成完成':'生成失败';copy.append(title);
    const templateName=t.templateTitle||(typeof commerceItems!=='undefined'?commerceItems.find(i=>i.id===t.template)?.title:null);
-   if(templateName){const name=document.createElement('p');name.textContent=templateName;copy.append(name)}
+   if(templateName){const name=document.createElement('p');name.textContent=templateName.replace(/^提醒演示\s*·\s*/, '');copy.append(name)}
    const preview=document.createElement('img');preview.className='notice-preview';preview.alt='';
    const reference=t.image||t.referenceImage||(typeof commerceItems!=='undefined'?commerceItems.find(i=>i.id===t.template)?.img:null);
    preview.src=(t.state==='done'&&(t.resultThumbnail||t.resultImage||t.resultPoster))||reference||'';
