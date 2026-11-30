@@ -1,0 +1,47 @@
+/* Local prototype task lifecycle. No background service or system push. */
+(() => {
+ const key='commerce-tasks-v1';
+ function read(){const raw=localStorage.getItem(key),tasks=raw===null?[]:JSON.parse(raw);if(!Array.isArray(tasks))throw Error('Invalid task records');return tasks}
+ function time(t){return Number(t.finishedAt)||Number(t.started)||0}
+ function settle(now=Date.now()){
+  const tasks=read();let changed=false;
+  for(const t of tasks){
+   if(t?.state==='unknown'){t.state='running';changed=true}
+   const due=Number(t?.resumeAt||t?.started)+8000;
+   if(t?.state!=='running'||!Number.isFinite(due)||now<due||!['success','input','failed'].includes(t.outcome))continue;
+   t.state=t.outcome==='success'?'done':'failed';t.finishedAt=due;
+   if(t.outcome==='input')t.failureKind='input';
+   // Demo resources remain explicitly separate from actual generated output.
+   if(t.state==='done'&&!t.resultImage&&!t.resultVideo&&!t.videoUrl){t.demoResult=true;t.demoSource=(t.mediaType||t.type)==='photo'?(t.image||t.referenceImage):'../assets/commerce/product-demo.mp4'}
+   changed=true;
+  }
+  if(changed)localStorage.setItem(key,JSON.stringify(tasks));
+  return {tasks,changed};
+ }
+ function acknowledge(t){try{const raw=JSON.parse(localStorage.getItem('commerce-task-notices-v1')||'{}'),seen=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};seen[t.id]=t.finishedAt;localStorage.setItem('commerce-task-notices-v1',JSON.stringify(seen));return true}catch{return false}}
+ window.CommerceTasks={read,settle,time,acknowledge};
+ function mount(){
+  const host=document.querySelector('.phone');if(!host)return;
+  let notice=null,notified=null;
+  function acknowledged(){try{const v=JSON.parse(localStorage.getItem('commerce-task-notices-v1')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
+  function close(){if(!notified)return true;try{if(!acknowledge(notified))throw Error('Notice storage failed');notice?.remove();notice=null;notified=null;return true}catch{if(notice)notice.querySelector('p').textContent='暂时无法保存提醒记录，请稍后重试。';return false}}
+  function check(){
+   if(document.visibilityState==='hidden')return;
+   let result;try{result=settle()}catch{return}
+   if(result.changed)window.dispatchEvent(new Event('commerce-tasks-updated'));
+   // The current detail already presents the outcome; notices belong to browsing pages.
+   if(!document.querySelector('#view'))return;
+   const seen=acknowledged(),t=result.tasks.filter(t=>t?.finishedAt&&['done','failed'].includes(t.state)&&seen[t.id]!==t.finishedAt).sort((a,b)=>time(b)-time(a))[0];
+   if(!t){notice?.remove();notice=null;notified=null;return}
+   if(notified?.id===t.id)return;
+   notice?.remove();notified=t;notice=document.createElement('section');notice.className='commerce-task-notice';notice.setAttribute('role','status');
+   const copy=document.createElement('div'),title=document.createElement('strong'),description=document.createElement('p');title.textContent=t.state==='done'?'作品已生成':'这次没能顺利生成';description.textContent=t.templateTitle||t.name||'我的作品';copy.append(title,description);
+   const open=document.createElement('button');open.textContent=t.state==='done'?'查看作品':'去调整';
+   open.onclick=()=>{const current=notified;const url=new URL('带货模板与制作_v0.1.html',location.href);url.searchParams.set('id',current.template);url.searchParams.set('task',current.id);url.searchParams.set('stage','task');url.searchParams.set('entry','notice');if(current.functionId)url.searchParams.set('function',current.functionId);if(current.draftSlot)url.searchParams.set('draft',current.draftSlot);if(current.state==='failed')url.searchParams.set('failureLanding','1');url.searchParams.set('return',location.href);if(close())location.href=url.href};
+   const dismiss=document.createElement('button');dismiss.textContent='×';dismiss.className='notice-dismiss';dismiss.setAttribute('aria-label','关闭任务提醒');dismiss.onclick=close;
+   notice.append(copy,open,dismiss);host.append(notice);
+  }
+  check();setInterval(check,1000);window.addEventListener('focus',check);window.addEventListener('storage',check);document.addEventListener('visibilitychange',check);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();

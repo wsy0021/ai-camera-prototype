@@ -20,19 +20,17 @@ function records(){
   {id:'preview-failed',template:'c-coffee',name:'下班后的第一杯咖啡',image:commerceItems[1].img,state:'failed',drama:true,started:Date.now()-3600000},
   {id:'preview-done',template:'c-perfume',name:'把香气拍成一段故事',image:commerceItems[2].img,state:'done',started:Date.now()-7200000}
  ];
- const tasks=read('commerce-tasks-v1',[]).filter(t=>t&&typeof t.id==='string'&&commerceItems.some(i=>i.id===t.template));
- let changed=false;tasks.forEach(t=>{if(t.state==='running'&&Date.now()-(t.resumeAt||t.started)>=8000&&['success','input','failed'].includes(t.outcome)){t.state=t.outcome==='success'?'done':'failed';if(t.outcome==='input')t.failureKind='input';changed=true}});
- if(changed)try{localStorage.setItem('commerce-tasks-v1',JSON.stringify(tasks))}catch{}
- return tasks.sort((a,b)=>(Number(b.started)||0)-(Number(a.started)||0));
+ let tasks;try{tasks=CommerceTasks.settle().tasks}catch{readError=true;return []}
+ return tasks.filter(t=>t&&typeof t.id==='string'&&commerceItems.some(i=>i.id===t.template)).sort((a,b)=>CommerceTasks.time(b)-CommerceTasks.time(a));
 }
 function empty(title,copy){return `<div class="cm-empty"><span aria-hidden="true">${section==='favorites'?'♡':'▷'}</span><h2>${title}</h2><p>${copy}</p><button class="primary" data-cm-browse>去选模板</button></div>`}
 function workCard(t){
  const title=t.name==='图中商品'?(t.templateTitle||'我的带货视频'):t.name;
  const labels={running:'生成中',done:'生成完成',failed:'生成失败'};
- const date=new Date(t.started),state=['running','done','failed'].includes(t.state)?t.state:'running';
+ const date=new Date(CommerceTasks.time(t)),state=['running','done','failed'].includes(t.state)?t.state:'running';
  const symbol=state==='running'?'<span class="cm-glow" aria-hidden="true">✦</span>':state==='failed'?'<span class="cm-failure-icon" aria-hidden="true">!</span>':'';
  const hint=state==='running'?'点击查看进度':state==='failed'?'修改后重新生成':'';
- return `<button class="cm-work" data-cm-task="${escape(t.id)}" aria-label="${escape(title)}，${labels[state]}"><div class="cm-cover ${state}"><img src="${escape(t.image||t.referenceImage||commerceItems.find(i=>i.id===t.template)?.img)}" alt="${escape(title)}参考封面">${symbol}<span class="cm-task-status ${state}"><strong>${state==='done'?'✓ ':''}${labels[state]}</strong></span>${hint?`<span class="cm-task-hint">${hint} ›</span>`:!t.resultImage&&!t.resultVideo&&!t.videoUrl?'<span class="cm-task-hint">参考图</span>':''}</div><strong>${escape(title)}</strong><small>${escape(t.functionTitle||(t.drama?'剧情带货':'视频卖货'))}<span>${Number.isFinite(date.getTime())?`${date.getMonth()+1}月${date.getDate()}日`:''}</span></small></button>`
+ return `<button class="cm-work" data-cm-task="${escape(t.id)}" aria-label="${escape(title)}，${labels[state]}"><div class="cm-cover ${state}"><img src="${escape((state==='done'?(t.resultThumbnail||t.resultImage||t.resultPoster):null)||t.image||t.referenceImage||commerceItems.find(i=>i.id===t.template)?.img)}" alt="${escape(title)}${state==='done'&&(t.resultThumbnail||t.resultImage||t.resultPoster)?'结果封面':'参考封面'}">${symbol}<span class="cm-task-status ${state}"><strong>${state==='done'?'✓ ':''}${labels[state]}</strong></span>${hint?`<span class="cm-task-hint">${hint} ›</span>`:t.demoResult||(!t.resultImage&&!t.resultVideo&&!t.videoUrl)?'<span class="cm-task-hint">示例素材</span>':''}</div><strong>${escape(title)}</strong><small>${escape(t.functionTitle||(t.drama?'剧情带货':'视频卖货'))}<span>${Number.isFinite(date.getTime())?`${date.getMonth()+1}月${date.getDate()}日`:''}</span></small></button>`
 }
 
 function favoriteCard(t){const category=commerceCategories.find(c=>c[0]===t.group)?.[1]||t.sub;return `<article class="cm-favorite"><button class="cm-favorite-open" data-commerce-template="${escape(t.id)}" aria-label="查看${escape(t.title)}"><div class="cm-favorite-cover"><img src="${escape(t.img)}" alt="" loading="lazy"></div><strong>${escape(t.title)}</strong><small>${escape(category)}</small></button><button class="cm-unfavorite" data-cm-remove="${escape(t.id)}" aria-label="取消收藏${escape(t.title)}" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></article>`}
@@ -60,6 +58,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('focus',()=>{if(tab==='me'){const top=view.scrollTop;render();view.scrollTop=top}});
 window.addEventListener('pageshow',()=>{if(tab==='me'){view.scrollTop=Number(position[section])||0;mem.me={top:view.scrollTop,rails:[]}}});
 document.addEventListener('click',e=>{if(tab==='me'&&e.target.closest('[data-commerce-template]')){remember();persistView()}},true);
+window.addEventListener('commerce-tasks-updated',()=>{if(tab==='me'&&!preview){const top=view.scrollTop;render();view.scrollTop=top}});
 window.addEventListener('storage',e=>{if(tab==='me'&&['commerce-tasks-v1','commerce-favorites-v1'].includes(e.key))render()});
 setInterval(()=>{if(tab==='me'&&!preview&&read('commerce-tasks-v1',[]).some(t=>t.state==='running'&&Date.now()-(t.resumeAt||t.started)>=8000&&['success','input','failed'].includes(t.outcome))){const top=view.scrollTop;render();view.scrollTop=top}},1000);
 window.addEventListener('load',()=>{const panel=document.querySelector('.review');if(panel){const b=document.createElement('button');b.dataset.cmPreview='';b.textContent=preview?'切换为本机实际记录':'预览混合任务状态';panel.append(b);const p=document.createElement('p');p.textContent='评审示意记录不会写入本机任务；已完成项使用示例图片或视频预览。';panel.append(p)}});
