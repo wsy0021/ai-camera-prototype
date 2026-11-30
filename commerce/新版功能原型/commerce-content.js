@@ -19,21 +19,25 @@ productNav=function(){return [[commerceDiscoveryTab,'发现',navigationSvg('disc
 productFloatingEntry.querySelector('span').textContent='创作';productFloatingEntry.setAttribute('aria-label','创作');
 const commerceHeader=header;
 header=function(){if(tab==='templates')return '';if(['discover','videos'].includes(tab))return productExploreTabs();if(tab==='me')return '<div class="brand-heading"><h1>我的</h1></div><div class="actions"><button class="saved-entry" data-action="saved" aria-label="我的收藏">'+svg('heart')+'</button><button class="icon" data-route="settings" aria-label="设置">'+svg('settings')+'</button></div>';return commerceHeader();};
-// Trial discovery shortcuts: names and order remain content placeholders.
-const discoveryQuickItems=[
- ['视频带货','<rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 9 4-2v10l-4-2M8 9l5 3-5 3Z"/>'],
- ['AI写真','<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M7 20v-2a5 5 0 0 1 10 0v2"/>'],
- ['照片编辑','<path d="m15 4 5 5-11 11H4v-5ZM12 7l5 5M4 5h5M6.5 2.5v5"/>'],
- ['图片生视频','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 16 5-5 4 4m1-8 5 3-5 3Z"/>'],
- ['全部','<rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/>']
+// Confirmed function scope; additional tools remain prototype placeholders.
+const discoveryVideoIcon='<rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 9 4-2v10l-4-2M8 9l5 3-5 3Z"/>';
+const discoveryFunctionItems=[
+ ['探店视频','<path d="M3 10h18L19 4H5l-2 6ZM5 10v11h14V10M9 21v-7h6v7M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>'],
+ ['文生视频','<path d="M3 5h12M9 5v14M5 19h8"/><path d="m17 11 5 4-5 4Z"/>'],
+ ['电商详情页','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M8 18h8"/>'],
+ ['创意海报','<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="14" cy="8" r="2"/><path d="m5 16 5-5 6 7M8 18h8"/>'],
+ ['小说推文','<path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1ZM12 5v15M6 8h3M6 12h3M15 8h3M15 12h3"/>'],
+ ['图生视频','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 16 5-5 4 4m1-8 5 3-5 3Z"/>'],
+ ['唱歌跳舞','<path d="M14 17V4l7-1v12M14 7l7-1"/><ellipse cx="11" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path d="M3 5v6M1 8h4"/>']
 ];
-productToolItems=function(){return discoveryQuickItems.map(([title,paths],i)=>productTask(title,paths,i===4?'data-discovery-all aria-expanded="false" aria-controls="discovery-all-panel"':`data-commerce-tool="${i}"`));};
-function discoveryAllPanel(){const extras=[['短剧创作',discoveryQuickItems[0][1]],['主角是我',discoveryQuickItems[1][1]],['换背景',discoveryQuickItems[2][1]],['AI滤镜',discoveryQuickItems[2][1]]];return `<section id="discovery-all-panel" class="discovery-all-panel" aria-label="全部功能" hidden><div class="discovery-all-heading"><h2>全部功能</h2><button data-discovery-collapse aria-label="收起全部功能">收起 ⌃</button></div><div class="discovery-all-grid">${[...discoveryQuickItems.slice(0,4),...extras].map(([title,paths],i)=>productTask(title,paths,`data-commerce-tool="all-${i}"`)).join('')}</div></section>`;}
+const discoveryAllIcon='<rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/>';
+productToolItems=function(){return [...discoveryFunctionItems.slice(0,4).map(([title,paths],i)=>productTask(title,paths,`data-commerce-tool="${i}"`)),productTask('全部',discoveryAllIcon,'data-discovery-all aria-expanded="false" aria-controls="discovery-all-panel"')];};
+function discoveryAllPanel(){return `<section id="discovery-all-panel" class="discovery-all-panel" aria-label="全部功能" hidden><div class="discovery-all-heading"><h2>全部功能</h2><button data-discovery-collapse aria-label="收起全部功能">收起 ⌃</button></div><div class="discovery-all-grid">${productTask('剧情带货',discoveryVideoIcon,'data-product-studio="edit"')}${productTask('视频带货',discoveryVideoIcon,'data-product-studio="create"')}${discoveryFunctionItems.map(([title,paths],i)=>productTask(title,paths,`data-commerce-tool="all-${i}"`)).join('')}</div></section>`;}
 function discoveryToggleAll(open){const panel=document.querySelector('#discovery-all-panel'),trigger=document.querySelector('[data-discovery-all]');if(!panel||!trigger)return;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(!open&&panel.contains(document.activeElement))trigger.focus({preventScroll:true});}
 productTaskSection=function(){return `<div class="discovery-entry-block"><div class="discovery-featured">${[
- ['短剧创作','让灵感变成故事','../assets/portraits-v3/city-portrait.jpg','story'],
- ['主角是我','走进你的电影片段','../assets/portraits-v3/studio-portrait.jpg','star']
-].map(([title,sub,img,style],i)=>`<button class="discovery-featured-card discovery-${style}" data-commerce-tool="featured-${i}"><span class="discovery-featured-copy"><strong>${title}</strong><small>${sub}</small></span><img src="${img}" alt=""/><span class="discovery-featured-play" aria-hidden="true">▷</span></button>`).join('')}</div><div class="discovery-quick" aria-label="快捷功能">${productToolItems().join('')}</div>${discoveryAllPanel()}</div>`;};
+ ['剧情带货','把卖点写进故事','../assets/commerce/coffee.jpg','story'],
+ ['视频带货','让商品成为主角','../assets/commerce/skincare.jpg','star']
+].map(([title,sub,img,style],i)=>`<button class="discovery-featured-card discovery-${style}" data-product-studio="${i===0?'edit':'create'}"><span class="discovery-featured-copy"><strong>${title}</strong><small>${sub}</small></span><img src="${img}" alt=""/><span class="discovery-featured-play" aria-hidden="true">▷</span></button>`).join('')}</div><div class="discovery-quick" aria-label="快捷功能">${productToolItems().join('')}</div>${discoveryAllPanel()}</div>`;};
 const commerceMe=()=>`<div class="me-modules"><div class="media-tabs" role="tablist"><button role="tab" aria-selected="true">我的作品</button><button data-commerce-tasks role="tab" aria-selected="false">我的任务</button></div><div class="creation-empty compact-empty"><h2>还没有带货作品</h2><p>从一个模板开始，制作你的第一条视频</p><button class="primary" data-tab="templates">去选模板</button></div></div>`;
 const commerceBaseContent=content;
 content=function(){if(tab==='me')return commerceMe();const state=pageStates[tab];if(state==='loading')return '<div class="state" role="status"><span class="spinner"></span><p>正在加载</p></div>';if(state==='error')return emptyView('加载失败','请检查网络后重试','重试','retry');if(state==='empty')return emptyView('暂无内容','换个分类看看','查看推荐','browse');return commerceBaseContent();};
