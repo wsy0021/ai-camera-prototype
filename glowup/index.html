@@ -962,7 +962,7 @@ function paid(){
   accountLoginMode=false;
   modal.close();
   awaitingLogin=!accountSignedIn;
-  const badge=`<div class="activation-art" aria-hidden="true"><span class="activation-spark">✦</span><span class="activation-spark">✧</span><div class="activation-medallion"><span class="activation-crown"></span><span class="activation-check">✓</span></div></div><h2 id="activation-title">GlowUp Pro<br>activated!</h2>`;
+  const badge=`<div class="activation-art" aria-hidden="true"><span class="activation-spark">✦</span><span class="activation-spark">✧</span><div class="activation-medallion"><span class="activation-crown"></span><span class="activation-check">✓</span></div></div><h2 id="activation-title">${accountSignedIn?'GlowUp Pro<br>activated!':'Payment successful'}</h2>`;
   const message=accountSignedIn
     ?'<p>Your membership and credits are ready.</p><button class="wide" id="activation-continue" type="button">Continue</button>'
     :'<p>Sign in to link your membership and credits to your account.</p><button class="wide" onclick="emailLogin()">✉ Continue with email</button><p class="terms">Prototype only — no account is created.</p>';
@@ -1243,5 +1243,5 @@ if(new URLSearchParams(window.location.search).get('preview')==='credit-top-up')
   renderMake();
   gate();
 }
-</script><script src="onboarding.js?v=20261127-reveal-faster-r3"></script><script src="checkout-bridge.js?v=20261127-flow1"></script><script src="splash.js?v=20261127-reveal-faster-r3"></script>
+</script><script src="onboarding.js?v=20261127-reveal-faster-r3"></script><script src="checkout-bridge.js?v=20261130-flow20"></script><script src="splash.js?v=20261127-reveal-faster-r3"></script>
 </body></html>

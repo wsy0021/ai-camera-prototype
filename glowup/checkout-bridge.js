@@ -3,11 +3,12 @@ let checkoutFrame=null;
 const completedCheckoutOrders=new Set();
 function startCheckout(){
   const isAndroid=/Android/i.test(navigator.userAgent);
-  popup('<iframe id="checkout-frame" title="Glow Up checkout preview" src="checkout.html?embed=1&device='+(isAndroid?'android':'apple')+'" style="width:100%;height:100%;border:0;background:white"></iframe>','checkout-preview-modal');
+  popup('<iframe id="checkout-frame" title="Glow Up checkout preview" src="checkout.html?v=flow20&embed=1&device='+(isAndroid?'android':'apple')+'" style="width:100%;height:100%;border:0;background:white"></iframe>','checkout-preview-modal');
   checkoutFrame=document.getElementById('checkout-frame');
 }
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||!checkoutFrame||event.source!==checkoutFrame.contentWindow||event.data?.type!=='glowup-checkout-preview')return;
+  if(event.data.action==='ready'){checkoutFrame.contentWindow.postMessage({type:'glowup-checkout-account',email:accountSignedIn?accountEmail:''},location.origin);return}
   if(event.data.action==='cancel'){checkoutFrame=null;closeModal();return}
   if(event.data.action==='success'&&typeof event.data.orderId==='string'&&!completedCheckoutOrders.has(event.data.orderId)){
     completedCheckoutOrders.add(event.data.orderId);checkoutFrame=null;window.resumeAfterPurchase=false;paid();
