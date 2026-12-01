@@ -152,3 +152,12 @@ body:has(> #composer) .creation-home>.feature-grid>.feature-photoedit{grid-colum
 body:has(> #composer) .creation-home>.feature-grid>.feature-photoedit .feature-copy{display:flex;align-items:center;gap:12px;padding-right:20px!important}
 body:has(> #composer) .creation-home>.feature-grid>.feature-photoedit small{margin:0}
 @media(max-width:380px){body:has(> #composer) .creation-home>.feature-grid>.feature-photoedit .feature-copy{display:block}body:has(> #composer) .creation-home>.feature-grid>.feature-selling{padding:16px!important}}
+
+/* Input suggestions belong to the expanded composer, not the page content. */
+#composer-suggestions[hidden]{display:none!important}
+body:has(> #composer) #composer-suggestions{max-height:min(184px,30dvh);overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid #e5e5e8;margin:0 0 12px;padding:0 0 8px;scrollbar-width:thin}
+body:has(> #composer) #composer-suggestions .try-prompts{margin:0!important}
+body:has(> #composer) #composer-suggestions .try-heading{min-height:34px;font-size:12px}
+body:has(> #composer) #composer-suggestions .try-heading button{min-height:34px;font-size:12px}
+body:has(> #composer) #composer-suggestions .prompt-row{min-height:44px;font-size:13px;line-height:20px;padding:10px 0!important;gap:12px}
+body:has(> #composer) #composer-suggestions .prompt-row:last-child{border-bottom:0}
