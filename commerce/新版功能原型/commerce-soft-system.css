@@ -161,3 +161,27 @@ body:has(> #composer) #composer-suggestions .try-heading{min-height:34px;font-si
 body:has(> #composer) #composer-suggestions .try-heading button{min-height:34px;font-size:12px}
 body:has(> #composer) #composer-suggestions .prompt-row{min-height:44px;font-size:13px;line-height:20px;padding:10px 0!important;gap:12px}
 body:has(> #composer) #composer-suggestions .prompt-row:last-child{border-bottom:0}
+
+/* Reference input organization: a scrolling tool rail and one integrated input row. */
+body:has(> #composer)>#composer{padding:10px 12px!important;background:#fff!important;border:1px solid #dedee2!important;border-radius:20px!important;box-shadow:0 3px 16px #00000006!important;margin:8px 12px 12px!important}
+body:has(> #composer)>#composer:focus-within{border-color:#c4c4ca!important;box-shadow:0 0 0 2px #f2f2f4!important}
+#composer-shortcuts{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 0 9px;scroll-snap-type:x proximity}
+#composer-shortcuts::-webkit-scrollbar{display:none}
+body:has(> #composer) .composer-shortcut{display:flex;align-items:center;gap:5px;flex:none;min-height:36px;padding:7px 10px;border:1px solid #e9e9ec;border-radius:9px;background:#fff;color:#55555b;font-size:12px;white-space:nowrap;scroll-snap-align:start}
+.composer-shortcut svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body:has(> #composer) .composer-shortcut[aria-pressed=true]{background:#fff5e4;border-color:#eac987;color:#825813}
+.composer-input-row{display:flex;align-items:flex-end;gap:4px;border-top:1px solid #f0f0f2;padding-top:8px;min-width:0}
+body:has(> #composer) #message{flex:1;min-width:0;min-height:36px;height:48px;max-height:96px;margin:0;padding:8px 2px;font-size:14px;line-height:22px}
+body:has(> #composer) .composer-input-row .add{display:grid;place-items:center;flex:none;width:36px;min-height:36px;padding:0;color:#55555b!important;font-size:25px;line-height:1;border:1px solid #e2e2e6;border-radius:50%}
+body:has(> #composer) .composer-input-row .send{flex:none;width:36px;min-width:36px;height:36px;margin:0 0 0 2px;font-size:22px}
+body:has(> #composer) .composer-input-row .send:disabled{background:#f2f2f4!important;color:#aaaab0!important}
+body:has(> #composer) .composer-tools{min-height:0;margin:6px 0 0;padding:0;justify-content:flex-start}
+body:has(> #composer) .composer-tools:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+body:has(> #composer)>#composer.is-collapsed{padding:10px 12px!important;border-radius:20px!important}
+body:has(> #composer)>#composer.is-collapsed #message{height:36px!important;min-height:36px!important;max-height:36px!important;padding:7px 2px!important}
+body:has(> #composer)>#composer.is-collapsed .send{display:none}
+body:has(> #composer) #composer-suggestions{margin:0 0 6px;padding:0 0 4px;border-bottom:0;max-height:min(160px,25dvh)}
+body:has(> #composer) #composer-suggestions .try-heading{min-height:30px}
+@media(pointer:coarse){body:has(> #composer) .composer-shortcut{min-height:44px}body:has(> #composer) .composer-input-row .add,body:has(> #composer) .composer-input-row .send{width:44px;height:44px;min-width:44px}}
+
+body:has(> #composer) #composer-parameters{font-size:12px;min-height:36px;padding:6px 4px;color:#66666c}#composer-parameters[hidden]{display:none}
