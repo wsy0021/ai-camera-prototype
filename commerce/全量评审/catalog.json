@@ -1,5 +1,5 @@
 {
-  "version": "commerce-20261203-review-r124",
+  "version": "commerce-20261203-review-r125",
   "updated": "2026-12-03",
   "scope": "国内AI带货当前主线；历史相机页面仅索引，不作为当前需求。",
   "modules": [
@@ -7824,7 +7824,7 @@
           "id": "settings-home",
           "title": "设置首页",
           "condition": "从我的设置图标打开设置。",
-          "display": "展示账号与安全、数据与存储、隐私与权限、意见反馈、关于我们、用户协议和隐私政策；已登录时另有退出登录。",
+          "display": "展示账号与安全、数据与存储、隐私与权限、意见反馈、关于我们和隐私政策；已登录时另有退出登录。",
           "action": "点某一条目进入详情，或点返回我的。",
           "after": "条目在设置区域打开，返回我的则关闭整个设置。",
           "preserve": "底层我的选中页签和滚动位置保留。",
@@ -7953,28 +7953,6 @@
           "prototype": "查看.html?state=settings-about"
         },
         {
-          "id": "settings-terms",
-          "title": "用户协议",
-          "condition": "用户打开用户协议。",
-          "display": "显示用户协议标题和正式内容待补充说明。",
-          "action": "阅读结构说明后返回设置。",
-          "after": "不增加授权记录，不替代首次生成须知。",
-          "preserve": "已有登录和创作资料不变。",
-          "cancel": "缺少正式条款属于待补项，不能因页面能打开就标记协议验收完成。",
-          "query": {
-            "surface": "home",
-            "tab": "me",
-            "type": "photo",
-            "panel": "settings"
-          },
-          "setup": "settings:terms",
-          "steps": "",
-          "level": "当前原型行为",
-          "gap": "正式协议、主体、账号安全与系统权限接入尚未完成。",
-          "acceptance": "协议入口可打开与返回，正文明确不是已发布正式条款。",
-          "prototype": "查看.html?state=settings-terms"
-        },
-        {
           "id": "settings-privacy",
           "title": "隐私政策",
           "condition": "用户打开隐私政策。",
@@ -8064,7 +8042,7 @@
           },
           {
             "name": "产品介绍与法律页面",
-            "description": "提供关于我们、用户协议和隐私政策入口，明确正式文本尚缺。",
+            "description": "提供关于我们和隐私政策入口，明确正式文本尚缺。",
             "steps": [
               "关于我们展示产品简介与原型版本。",
               "协议或政策页展示正式内容待补充的说明。"
