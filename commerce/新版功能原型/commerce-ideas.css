@@ -96,6 +96,13 @@
 .discovery-skills-heading>button span{font-size:17px;margin-left:3px}
 .discovery-skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .phone .discovery-skill{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:66px;padding:10px;border:1px solid #f1efeb;border-radius:12px;background:#fff;text-align:left;color:#2c2925}
+/* Primary commerce entries carry the first visual level within the shared tool block. */
+.phone .discovery-skill[data-discovery-skill="视频带货"],
+.phone .discovery-skill[data-discovery-skill="剧情带货"]{height:82px;padding:12px 10px;background:#fff5e5;border-color:#ead5b2;box-shadow:0 2px 5px #8a602008}
+.phone .discovery-skill[data-discovery-skill="剧情带货"]{background:#faf0e9;border-color:#e7cdbd}
+.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) strong{font-size:14px;font-weight:750;color:#49351f}
+.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) small{color:#8b7359}
+.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) img{width:42px;height:50px;flex-basis:42px;border-radius:9px}
 .phone .discovery-skill[hidden]{display:none!important}
 .discovery-skill>span{min-width:0;display:flex;flex-direction:column;gap:5px}
 .discovery-skill strong{font-size:12px;font-weight:650;line-height:18px;white-space:nowrap}
