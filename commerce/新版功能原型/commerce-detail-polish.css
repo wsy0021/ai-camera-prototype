@@ -174,3 +174,31 @@ body:has(.layout>.phone) .review :is(button,select){background:#fff;color:#24242
 .phone.flow-form .product-image-preview{position:relative;display:inline-flex;justify-content:center;height:100%;max-width:100%;overflow:hidden;border-radius:8px}
 .phone.flow-form .product-upload.has-image .product-image-preview img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:0}
 .phone.flow-form .product-image-frame .product-image-preview .product-replace{position:absolute;inset:auto 0 0;transform:none;display:flex;align-items:flex-end;justify-content:center;height:46px;padding:0 8px 9px;background:linear-gradient(180deg,transparent,#000000a6);border:0;border-radius:0;color:#fff;font-size:12px;line-height:18px;text-shadow:0 1px 2px #0003;pointer-events:none}
+
+/* Secondary pages never expose the global creation shortcut. */
+.phone[data-product-page]>.activity-entry[data-product-studio][hidden],
+.phone[data-product-page=create]>.activity-entry[data-product-studio],
+.phone[data-product-page]:not(:is([data-product-page=discover],[data-product-page=templates],[data-product-page=videos],[data-product-page=functions],[data-product-page=ideas],[data-product-page=me]))>.activity-entry[data-product-studio],
+.phone[data-product-page]:has(#nav[inert],#settings-panel:not([hidden]),#saved-templates:not([hidden]),.inspiration-detail,.prompt-layer,dialog[open])>.activity-entry[data-product-studio]{display:none!important}
+
+/* Settings inherit the product's neutral surfaces and restrained gold actions. */
+.phone #settings-panel,.phone #settings-panel .settings-head{background:#fff!important;color:#242426!important}
+.phone #settings-panel .settings-head{height:60px;min-height:60px;padding:6px 12px;border-bottom:1px solid #efeff1!important;box-shadow:none}
+.phone #settings-panel .settings-head h2{font-size:20px!important;line-height:28px!important;letter-spacing:0!important;font-weight:650;color:#242426!important}
+.phone #settings-panel .settings-head .icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent!important;color:#66666c!important}
+.phone #settings-panel .settings-head .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phone #settings-panel .settings-group{margin:22px 20px 0}
+.phone #settings-panel .settings-group h3{margin:0 0 9px 2px;font-size:12px;line-height:18px;font-weight:500;color:#929298!important}
+.phone #settings-panel .settings-rows{padding:0 16px;border:0!important;border-radius:14px;background:#f7f7f8!important;color:#242426!important}
+.phone #settings-panel .settings-row{min-height:56px;padding:16px 0;background:transparent!important;border-bottom:1px solid #eaeaec!important;font-size:14px;line-height:22px;color:#242426!important}
+.phone #settings-panel .settings-row:last-child{border-bottom:0!important}
+.phone #settings-panel .settings-row .end{font-size:12px;color:#929298!important;gap:10px}
+.phone #settings-panel .settings-row .end i{font-size:20px;color:#a1a1a7;font-style:normal}
+.phone #settings-panel .version{margin:30px 20px;font-size:11px;color:#a1a1a7!important;text-align:center}
+.phone #settings-panel .cs-detail{padding:24px 20px;color:#242426!important}
+.phone #settings-panel .cs-detail h3{font-size:16px;line-height:24px;color:#242426!important}
+.phone #settings-panel .cs-detail p{color:#66666c!important;font-size:14px;line-height:24px}
+.phone #settings-panel .cs-note{padding:14px 16px;border:0!important;border-radius:12px;background:#f7f7f8!important;color:#66666c!important}
+.phone #settings-panel textarea{background:#f7f7f8!important;border:1px solid #eaeaec!important;color:#242426!important;border-radius:12px}
+.phone #settings-panel .cs-primary{background:#f2b64e!important;color:#242426!important;border-radius:13px}
+.phone #settings-panel .cs-cancel,.phone #settings-panel .cs-logout{background:#f7f7f8!important;color:#66666c!important;border:0!important;border-radius:13px}

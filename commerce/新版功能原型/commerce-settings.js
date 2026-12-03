@@ -5,7 +5,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function signed(){try{return sessionStorage.getItem('commerce-login-demo')==='signed'}catch{return false}}
 const row=(id,title,value='')=>`<button class="settings-row" data-cs="${id}"><span>${title}</span><span class="end">${value?`<span>${value}</span>`:''}<i aria-hidden="true">›</i></span></button>`;
 const group=(title,rows)=>`<section class="settings-group"><h3>${title}</h3><div class="settings-rows">${rows}</div></section>`;
-function head(title,back='home'){return `<div class="saved-top settings-head"><button class="icon" data-cs="${back}" aria-label="${back==='close'?'返回我的':'返回设置'}">‹</button><h2>${title}</h2><span></span></div>`}
+function head(title,back='home'){return `<div class="saved-top settings-head"><button class="icon" data-cs="${back}" aria-label="${back==='close'?'返回我的':'返回设置'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><h2>${title}</h2><span></span></div>`}
 function home(){detail='';panel.innerHTML=head('设置','close')+group('账号',row('account','账号与安全',signed()?'已登录':'未登录'))+group('通用',row('data','数据与存储')+row('permissions','隐私与权限'))+group('帮助与关于',row('feedback','意见反馈')+row('about','关于我们')+row('terms','用户协议')+row('privacy','隐私政策'))+(signed()?'<button class="cs-logout" data-cs="logout">退出登录</button>':'')+'<p class="version">版本 0.1 · 原型预览</p>';panel.scrollTop=0}
 function body(title,html){detail=title;panel.innerHTML=head(title)+`<section class="cs-detail">${html}</section>`;panel.scrollTop=0;panel.querySelector('button')?.focus()}
 function show(id){switch(id){
