@@ -28,7 +28,7 @@ function workCard(t){
  const title=(t.name==='图中商品'?(t.templateTitle||'我的带货视频'):t.name||'我的作品').replace(/^提醒演示\s*·\s*/, '');
  const labels={running:'生成中',done:'生成完成',failed:'生成失败'};
  const date=new Date(CommerceTasks.time(t)),state=['running','done','failed'].includes(t.state)?t.state:'running';
- const symbol=state==='done'?'':`<span class="cm-cover-message"><span class="${state==='running'?'cm-making-spinner':'cm-making-failure'}" aria-hidden="true">${state==='failed'?'!':''}</span><strong>${state==='running'?'精美内容制作中':'这次没能生成成功'}</strong>${state==='failed'?'<small>未扣积分，点击重新制作</small>':''}</span>`;
+ const symbol=state==='done'?'':`<span class="cm-cover-message"><span class="${state==='running'?'cm-making-spinner':'cm-making-failure'}" aria-hidden="true">${state==='failed'?'!':''}</span><strong>${state==='running'?'精美内容制作中':'生成失败'}</strong>${state==='failed'?'<small>未扣积分，点击重新制作</small>':''}</span>`;
  return `<button class="cm-work" data-cm-task="${escape(t.id)}" aria-label="${escape(title)}，${labels[state]}"><div class="cm-cover ${state}"><img src="${escape((state==='done'?(t.resultThumbnail||t.resultImage||t.resultPoster):null)||t.image||t.referenceImage||commerceItems.find(i=>i.id===t.template)?.img)}" alt="${escape(title)}${state==='done'&&(t.resultThumbnail||t.resultImage||t.resultPoster)?'结果封面':'参考封面'}">${symbol}</div><strong>${escape(title)}</strong><small><span>${Number.isFinite(date.getTime())?`${date.getMonth()+1}月${date.getDate()}日`:''}</span></small></button>`
 }
 
