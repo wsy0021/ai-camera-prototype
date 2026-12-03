@@ -22,3 +22,12 @@ h2{font-size:20px}h3{margin-top:20px}.rule{padding:12px 0}.intro{margin:8px 0 16
 .only-prototype .preview{max-width:720px;width:100%;justify-self:center}
 @media(max-width:1100px){.workspace{grid-template-columns:190px minmax(0,1fr)}main{padding:10px}.panels{grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);gap:10px}#requirements{padding:16px}.preview-bar{padding:6px 9px;gap:8px}.preview-bar span{display:none}.links{gap:10px}}
 @media(max-width:760px){.masthead{padding:8px 12px}.masthead small{display:none}h1{font-size:17px}.links{gap:8px;font-size:11px}.links a:first-child{display:none}.workspace{grid-template-columns:150px minmax(0,1fr);overflow-x:auto;align-items:stretch}main{min-width:570px}aside{padding:12px 8px}.search{font-size:11px}.state-link{padding:7px;font-size:11px}summary{font-size:12px}}
+
+/* Readable requirements: the selected screen first, full function below. */
+.reading-nav{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0 14px;border-bottom:1px solid #e8e9e2;font-size:12px}
+#requirements .rule b{font-size:13px;color:#565e4d}#requirements p{line-height:1.85}
+#requirements ul,#requirements ol{padding-left:21px;line-height:1.85;margin:8px 0}
+#requirements li+li{margin-top:7px}.function-guide{margin-top:30px;border-top:2px solid #dce0d4;padding-top:22px}
+.function-section{padding:5px 0 14px;border-bottom:1px solid #eef0e9}.function-section h3{font-size:16px;color:#30372b}.rule-label{font-size:12px;color:#737969;margin-bottom:0}
+
+#requirements .guide-title{font-size:20px;margin:0 0 12px}
