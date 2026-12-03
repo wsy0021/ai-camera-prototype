@@ -202,3 +202,12 @@ body:has(.layout>.phone) .review :is(button,select){background:#fff;color:#24242
 .phone #settings-panel textarea{background:#f7f7f8!important;border:1px solid #eaeaec!important;color:#242426!important;border-radius:12px}
 .phone #settings-panel .cs-primary{background:#f2b64e!important;color:#242426!important;border-radius:13px}
 .phone #settings-panel .cs-cancel,.phone #settings-panel .cs-logout{background:#f7f7f8!important;color:#66666c!important;border:0!important;border-radius:13px}
+
+/* Task state belongs inside the cover; completed work has no status label. */
+.phone[data-product-page=me] .cm-cover-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;color:#fff;text-align:center;background:#00000012}
+.phone[data-product-page=me] .cm-cover-message>strong{font-size:13px;line-height:20px;font-weight:550;color:#fff}
+.phone[data-product-page=me] .cm-cover-message>small{font-size:10px;line-height:16px;color:#ffffffe0}
+.phone[data-product-page=me] .cm-making-spinner{width:28px;height:28px;border:2px solid #ffffff50;border-top-color:#fff;border-radius:50%;animation:cm-spin 1.4s linear infinite}
+.phone[data-product-page=me] .cm-making-failure{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffffa0;border-radius:50%;font-size:19px;line-height:26px;font-weight:400}
+.phone[data-product-page=me] .cm-cover.failed>img{filter:brightness(.42)}
+@media(prefers-reduced-motion:reduce){.phone[data-product-page=me] .cm-making-spinner{animation:none}}
