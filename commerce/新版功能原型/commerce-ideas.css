@@ -89,26 +89,25 @@
 .phone[data-product-page]>.nav#nav button[data-tab=functions]{background:#f5ead9!important;color:#745333!important;box-shadow:none!important}
 .phone[data-product-page]>.nav#nav button[data-tab=functions][aria-current=page]{background:#efdbbc!important;color:#84551f!important}
 .phone[data-product-page]>.nav#nav button:focus-visible{outline-color:#aa702c}
-.discovery-skills{padding:8px 8px 0;background:#fbfaf8;border:1px solid #f1efeb;border-radius:16px;overflow:hidden}
-.discovery-skills-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.phone .discovery-skills-heading h2{font-size:16px;line-height:24px;margin:0;font-weight:650;color:#292724}
-.discovery-skills-heading>button{padding:0;min-height:32px;background:none;border:0;color:#8a837a;font-size:11px}
-.discovery-skills-heading>button span{font-size:17px;margin-left:3px}
-.discovery-skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.phone .discovery-skill{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:66px;padding:10px;border:1px solid #f1efeb;border-radius:12px;background:#fff;text-align:left;color:#2c2925}
-/* Primary commerce entries carry the first visual level within the shared tool block. */
-.phone .discovery-skill[data-discovery-skill="视频带货"],
-.phone .discovery-skill[data-discovery-skill="剧情带货"]{height:82px;padding:12px 10px;background:#fff5e5;border-color:#ead5b2;box-shadow:0 2px 5px #8a602008}
-.phone .discovery-skill[data-discovery-skill="剧情带货"]{background:#faf0e9;border-color:#e7cdbd}
-.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) strong{font-size:14px;font-weight:750;color:#49351f}
-.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) small{color:#8b7359}
-.phone .discovery-skill:is([data-discovery-skill="视频带货"],[data-discovery-skill="剧情带货"]) img{width:42px;height:50px;flex-basis:42px;border-radius:9px}
+.discovery-skills{padding:0;background:#fff;border:0;border-radius:18px;overflow:hidden}
+.discovery-commerce-hero{padding:14px 10px 10px;border:1px solid #efdfc5;border-radius:18px;background:linear-gradient(115deg,#fbedd5,#faf4e9)}
+.discovery-commerce-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 12px}
+.phone .discovery-commerce-heading h2{margin:0;font-size:20px;font-weight:750;line-height:28px;color:#49371f;letter-spacing:-.4px}
+.discovery-commerce-heading p{margin:3px 0 0;font-size:11px;line-height:17px;color:#8b7353}
+.commerce-hero-art{width:72px;height:58px;flex:0 0 72px}
+.discovery-primary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone .discovery-skill{border:0;min-width:0;color:#2c2925;cursor:pointer}
+.phone .discovery-primary-grid .discovery-skill{display:flex;align-items:center;justify-content:space-between;gap:5px;height:78px;padding:10px;border:1px solid #f1e9dd;border-radius:12px;background:#fff;text-align:left}
+.discovery-primary-grid .discovery-skill>span{min-width:0;display:flex;flex-direction:column;gap:5px}
+.discovery-primary-grid .discovery-skill strong{font-size:14px;font-weight:750;line-height:20px;white-space:nowrap}
+.discovery-primary-grid .discovery-skill small{font-size:10px;line-height:14px;color:#9b8d79;white-space:nowrap}
+.discovery-primary-grid .discovery-skill img{width:34px;height:42px;flex:0 0 34px;border-radius:8px;object-fit:cover}
+.discovery-secondary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 4px;padding:17px 6px 8px;margin-top:10px;border:1px solid #f1efeb;border-bottom:0;border-radius:16px 16px 0 0;background:#fcfbf9}
+.phone .discovery-secondary-grid .discovery-skill{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:7px;min-height:62px;padding:0;background:transparent;text-align:center}
+.discovery-secondary-grid .discovery-skill img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.discovery-secondary-grid .discovery-skill strong{font-size:11px;font-weight:550;line-height:17px;white-space:nowrap}
 .phone .discovery-skill[hidden]{display:none!important}
-.discovery-skill>span{min-width:0;display:flex;flex-direction:column;gap:5px}
-.discovery-skill strong{font-size:12px;font-weight:650;line-height:18px;white-space:nowrap}
-.discovery-skill small{font-size:10px;line-height:14px;color:#999187;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.discovery-skill img{width:36px;height:36px;flex:0 0 36px;border-radius:7px;object-fit:cover}
-.phone .discovery-skills-toggle{display:flex;align-items:center;justify-content:center;width:100%;height:24px;min-height:0;padding:0;border:0;background:transparent;color:#aaa095}
+.phone .discovery-skills-toggle{display:flex;align-items:center;justify-content:center;width:100%;height:24px;min-height:0;padding:0;border:1px solid #f1efeb;border-top:0;border-radius:0 0 16px 16px;background:#fcfbf9;color:#aaa095}
 .discovery-skills-toggle svg{width:20px;height:20px;transition:transform .16s}
 .discovery-skills-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.discovery-skills-toggle svg{transition:none}}
