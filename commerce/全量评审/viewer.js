@@ -2,9 +2,9 @@
 $('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
 const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
 function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
-const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,query:q,action:state.setup,stateId:state.id};
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r117',query:q,action:state.setup,stateId:state.id};
 if(surface==='agent'){
- if(state.setup==='gallery')setup.file='创作助手_灵感卡片版.html';
+ if(state.setup==='gallery'||q.mode==='general')setup.file='创作助手_灵感卡片版.html';
  const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
  const c={id:chat,mode,name,selling:'',image:['empty','missing','upload'].includes(cs)?'':img,input:['ready','busy','config'].includes(cs)?request:'',messages:['empty','ready','busy','config'].includes(cs)?[]:[{role:'user',text:request,image:img}],plan:null,version:1,updated:Date.now(),inlineGeneration:true,parameterDrafts:{video:{model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:false},photo:{resolution:'1K',ratio:'1:1',count:1}}};
  if(cs==='missing'){delete c.messages[0].image;c.messages.push({role:'assistant',text:media==='photo'?'上传参考照片，就可以继续制作图片。':'上传商品图，就可以继续制作视频。',needProduct:true})}
@@ -52,17 +52,17 @@ window.surfaceReady=async function(w){try{const d=w.document,click=s=>d.querySel
  if(['filled','code-error','policy'].includes(a))click('#fill');if(a==='phone-error'){input('#mobile','123');click('#send');}if(a==='sent'){input('#mobile','13800000000');click('#send');}if(a==='code-error'){input('#code','000000');const agree=d.querySelector('#agree');agree.checked=true;agree.dispatchEvent(new w.Event('change'));d.querySelector('#login').requestSubmit();}if(a==='policy')click('[data-policy]');
  }
  // Observe actual page transitions; send requirement focus without reloading the running prototype.
- d.addEventListener('click',()=>setTimeout(()=>follow(w),60));
+ w.addEventListener('click',()=>setTimeout(()=>follow(w),60),true);
  if(setup.surface==='flow')follow(w);
 }catch(e){$('#error').textContent='状态复现失败：'+e.message}};
 function follow(w){try{const d=w.document,u=new URL(w.location.href),q=u.searchParams;let target=null;
 const st=d.querySelector('.muse-ready')?'done':d.querySelector('.muse-failed')?'failed':d.querySelector('.muse-running')?'running':d.querySelector('#ai-consent-layer')?'consent':null;
 if(st){let module=all.find(s=>s.module.id==='make-'+(q.get('function')||(q.get('id')==='c-coffee'?'drama':'selling')))?.module.id;target=all.find(s=>s.module.id===(state.module.id.startsWith('make-')?state.module.id:module)&&s.id.endsWith('-'+st));}
-if(!target&&decodeURI(u.pathname).includes('首页功能探索')){const tab=q.get('tab')||'discover';target=all.find(s=>s.id===({discover:'discover-collapsed',templates:'catalog-categories',functions:'tools-directory',ideas:'ideas-list',me:'me-mixed'}[tab]));}
+if(!target&&decodeURI(u.pathname).includes('首页功能探索')){const tab=q.get('tab')||'discover';target=all.find(s=>s.id===({discover:'discover-collapsed',templates:'catalog-categories',functions:'tools-directory',ideas:'ideas-list',me:'me-mixed',create:q.get('creationVariant')==='original'?'chat-general-empty':'chat-actions-gallery'}[tab]));}
 if(target)parent.postMessage({type:'review-state',id:target.id},location.origin);
 }catch{}}
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#surface').contentWindow||e.data?.type!=='review-navigated')return;const w=$('#surface').contentWindow;w.document.addEventListener('click',()=>setTimeout(()=>follow(w),80));follow(w);});
-function start(){const setup=fixture();for(const key of Object.keys(localStorage))if(key.startsWith(setup.prefix))localStorage.removeItem(key);window.reviewSetup=setup;window.name='commerce-review-r113|'+setup.prefix;$('#surface').name='commerce-review-r113|'+setup.prefix;const u=new URL('surface.html',location.href);for(const [k,v] of Object.entries(setup.query))u.searchParams.set(k,v);u.searchParams.set('load',++serial);$('#error').textContent='';$('#surface').src=u.href;}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#surface').contentWindow||e.data?.type!=='review-navigated')return;const w=$('#surface').contentWindow;w.addEventListener('click',()=>setTimeout(()=>follow(w),80),true);follow(w);});
+function start(){const setup=fixture();for(const key of Object.keys(localStorage))if(key.startsWith(setup.prefix))localStorage.removeItem(key);window.reviewSetup=setup;window.name='commerce-review-r113|'+setup.prefix;$('#surface').name='commerce-review-r113|'+setup.prefix;const u=new URL('surface.html',location.href);for(const [k,v] of Object.entries(setup.query))u.searchParams.set(k,v);u.searchParams.set('load',++serial);u.searchParams.set('v',setup.revision);$('#error').textContent='';$('#surface').src=u.href;}
 $('#restart').onclick=start;$('#size').onchange=e=>{const [width,height]=e.target.value.split(' × ').map(Number);$('#canvas').style.width=width+'px';$('#canvas').style.height=height+'px';fitCanvas()};
 const embedded=new URL(location.href).searchParams.get('embed')==='1';
 if(embedded){document.body.classList.add('embedded');const stage=document.createElement('div');stage.className='canvas-stage';$('#canvas').before(stage);stage.append($('#canvas'));}
