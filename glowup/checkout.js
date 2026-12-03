@@ -1,15 +1,17 @@
 // Local prototype only. No provider SDK, credentials, or payment data is sent or stored.
 const $=id=>document.getElementById(id);
 const embedded=new URLSearchParams(location.search).get('embed')==='1';
+const subscriptionEntry=new URLSearchParams(location.search).get('entry');
+const cardEntry=embedded&&subscriptionEntry==='card';
 const orderKey='glowup-checkout-preview-order-v2';
 let device='apple',method='card',busy=false,channel='',walletCard=false,walletSignedIn=false,walletAuthorized=false,order=null,stage='',timer;
 try{order=JSON.parse(sessionStorage.getItem(orderKey)||'null')}catch{}
 function save(){try{sessionStorage.setItem(orderKey,JSON.stringify(order))}catch{}}
 function walletAvailable(){return $('wallet-availability').value!=='unavailable'}
-function defaultMethod(){return walletAvailable()?(device==='apple'?'apple':'google'):'card'}
-function layoutApple(){$('google-method').hidden=device==='apple'||!walletAvailable();document.querySelector('.methods').classList.toggle('apple-methods',device==='apple');document.querySelector('.methods').classList.toggle('android-methods',device==='android');$('apple-card-control').hidden=device!=='apple';$('apple-method').hidden=device!=='apple'||!walletAvailable();$('google-state-control').hidden=device!=='android';document.querySelector('.methods').style.gridTemplateColumns=walletAvailable()?'':'1fr'}
+function defaultMethod(){if(cardEntry)return 'card';return walletAvailable()?(device==='apple'?'apple':'google'):'card'}
+function layoutApple(){document.querySelector('.methods').hidden=cardEntry;$('google-method').hidden=device==='apple'||!walletAvailable();document.querySelector('.methods').classList.toggle('apple-methods',device==='apple');document.querySelector('.methods').classList.toggle('android-methods',device==='android');$('apple-card-control').hidden=device!=='apple';$('apple-method').hidden=device!=='apple'||!walletAvailable();$('google-state-control').hidden=device!=='android';document.querySelector('.methods').style.gridTemplateColumns=walletAvailable()?'':'1fr'}
 function setDevice(value){if(busy)return;device=value;$('apple-view').setAttribute('aria-pressed',value==='apple');$('android-view').setAttribute('aria-pressed',value==='android');const u=new URL(location);u.searchParams.set('device',value);history.replaceState(null,'',u);layoutApple();setMethod(defaultMethod())}
-function setMethod(value){if(busy)return;if(value!=='card'&&!walletAvailable())value='card';if(order?.status==='pending'){showResult();return}method=value;$('apple-fields').hidden=value!=='apple';$('apple-method').setAttribute('aria-pressed',value==='apple');$('email').closest('.field').hidden=false;$('email').disabled=false;clearErrors();$('card-fields').hidden=value!=='card';$('card-pay').hidden=value!=='card';$('card-pay').disabled=value==='apple';$('google-fields').hidden=value!=='google';$('card-method').setAttribute('aria-pressed',value==='card');$('google-method').setAttribute('aria-pressed',value==='google');$('feedback').hidden=true;$('feedback').classList.remove('card-alternative')}
+function setMethod(value){if(busy)return;if(cardEntry)value='card';if(value!=='card'&&!walletAvailable())value='card';if(order?.status==='pending'){showResult();return}method=value;$('apple-fields').hidden=value!=='apple';$('apple-method').setAttribute('aria-pressed',value==='apple');$('email').closest('.field').hidden=false;$('email').disabled=false;clearErrors();$('card-fields').hidden=value!=='card';$('card-pay').hidden=value!=='card';$('card-pay').disabled=value==='apple';$('google-fields').hidden=value!=='google';$('card-method').setAttribute('aria-pressed',value==='card');$('google-method').setAttribute('aria-pressed',value==='google');$('feedback').hidden=true;$('feedback').classList.remove('card-alternative')}
 function offerCard(message='Payment wasn’t completed. You can pay directly with your card.'){if(busy||order?.status==='pending'||order?.status==='success'){showResult();return}$('payment-dialog').close();stage='';returnToForm();setMethod('card');$('feedback').textContent=message;$('feedback').hidden=false;$('feedback').classList.add('card-alternative');$('feedback').scrollIntoView({block:'start'});const next=['email','card','expiry','cvc','name'].map($).find(el=>!el.value.trim());const target=next||$('card-pay');target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
 function cancelPayment(){const wallet=stage&&['Apple Pay','Google Pay'].includes(channel);$('payment-dialog').close();if(wallet){offerCard();return}stage=''}
 function clearErrors(){document.querySelectorAll('.error').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')})}
@@ -53,11 +55,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?
 document.querySelector('.close').onclick=()=>{if(busy||order?.status==='pending'){showResult();return}if(order?.status==='success'){exitFlow(true);return}stage='';sheet(header('Pay with a card instead?')+'<p>You can complete your purchase directly with a debit or credit card.</p><button class="pay" type="button" data-action="use-card">Pay with card</button><button class="secondary" type="button" data-action="close-checkout">Leave checkout</button>')};
 setDevice(new URLSearchParams(location.search).get('device')==='android'?'android':'apple');if(order?.status==='pending'||order?.status==='success')showResult();
 
+let subscriptionStarted=false;
 // Receive the current signed-in email from the verified same-origin parent, never via URL.
 window.addEventListener('message',event=>{
  if(!embedded||event.origin!==location.origin||event.source!==parent||event.data?.type!=='glowup-checkout-account')return;
  const email=typeof event.data.email==='string'?event.data.email.trim():'';
- if(!email)return;
- const input=$('email');input.defaultValue=email;if(!input.value)input.value=email;
+ if(email){const input=$('email');input.defaultValue=email;if(!input.value)input.value=email;}
+ if(event.data.start&&!subscriptionStarted){subscriptionStarted=true;if(subscriptionEntry==='apple'&&device==='apple'&&order?.status!=='pending'&&order?.status!=='success'){setMethod('apple');begin('Apple Pay');}}
 });
 if(embedded)parent.postMessage({type:'glowup-checkout-preview',action:'ready'},location.origin);

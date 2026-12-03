@@ -1,14 +1,28 @@
 // Connect the local checkout preview to the existing prototype without reloading photo drafts.
 let checkoutFrame=null;
 const completedCheckoutOrders=new Set();
-function startCheckout(){
-  const isAndroid=/Android/i.test(navigator.userAgent);
-  popup('<iframe id="checkout-frame" title="Glow Up checkout preview" src="checkout.html?v=flow20&embed=1&device='+(isAndroid?'android':'apple')+'" style="width:100%;height:100%;border:0;background:white"></iframe>','checkout-preview-modal');
+// Device override is for review only; desktop payment policy remains unconfirmed.
+function subscriptionDevice(){
+  const override=new URLSearchParams(location.search).get('device');
+  if(override==='apple'||override==='android')return override;
+  if(/Android/i.test(navigator.userAgent))return 'android';
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1))return 'apple';
+  return 'other';
+}
+function subscriptionPaymentButtons(){
+  if(subscriptionDevice()!=='apple')return '<div class="subscription-payments"><button class="wide" onclick="startCheckout(\'card\')">Subscribe</button></div>';
+  return `<div class="subscription-payments apple-payments"><button class="wide subscription-apple-pay" aria-label="Pay with Apple Pay" onclick="startCheckout('apple')"><svg aria-hidden="true" viewBox="0 0 24 27"><path d="M17.2 4.2c1-1.2 1.5-2.6 1.4-4.2-1.5.1-3.2 1-4.2 2.2-.9 1-1.6 2.5-1.4 4 1.6.1 3.2-.8 4.2-2zM20.7 14.2c0-3 2.5-4.5 2.6-4.6-1.4-2-3.5-2.3-4.3-2.4-1.8-.2-3.5 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1-2 0-3.8 1.2-4.8 2.9-2 3.5-.5 8.7 1.5 11.5 1 1.4 2 2.9 3.5 2.8 1.4-.1 2-1 3.8-1s2.3 1 3.9 1c1.6 0 2.6-1.4 3.5-2.8 1.1-1.6 1.6-3.2 1.6-3.3-.1 0-3.1-1.2-3.1-4.2z" transform="translate(-3 1)"/></svg><span>Pay</span></button><button class="wide subscription-card-pay" onclick="startCheckout('card')">Pay with card</button></div>`;
+}
+function startCheckout(paymentMethod){
+  const device=subscriptionDevice()==='android'?'android':'apple';
+  const selected=paymentMethod==='apple'?'apple':'card';
+  const params=new URLSearchParams({v:'paywall21',embed:'1',device,entry:selected});
+  popup('<iframe id="checkout-frame" title="Glow Up checkout preview" src="checkout.html?'+params+'" style="width:100%;height:100%;border:0;background:white"></iframe>','checkout-preview-modal');
   checkoutFrame=document.getElementById('checkout-frame');
 }
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||!checkoutFrame||event.source!==checkoutFrame.contentWindow||event.data?.type!=='glowup-checkout-preview')return;
-  if(event.data.action==='ready'){checkoutFrame.contentWindow.postMessage({type:'glowup-checkout-account',email:accountSignedIn?accountEmail:''},location.origin);return}
+  if(event.data.action==='ready'){checkoutFrame.contentWindow.postMessage({type:'glowup-checkout-account',email:accountSignedIn?accountEmail:'',start:true},location.origin);return}
   if(event.data.action==='cancel'){checkoutFrame=null;closeModal();return}
   if(event.data.action==='success'&&typeof event.data.orderId==='string'&&!completedCheckoutOrders.has(event.data.orderId)){
     completedCheckoutOrders.add(event.data.orderId);checkoutFrame=null;window.resumeAfterPurchase=false;paid();
@@ -20,3 +34,10 @@ if(new URLSearchParams(location.search).get('checkoutDemo')==='success'){
   if(receipt?.status==='success'&&Date.now()-receipt.createdAt<300000){completedCheckoutOrders.add(receipt.id);window.resumeAfterPurchase=false;paid()}
   const url=new URL(location);url.searchParams.delete('checkoutDemo');history.replaceState(null,'',url);
 }
+
+const subscriptionPaymentStyle=document.createElement('style');
+subscriptionPaymentStyle.textContent=`.subscription-payments{display:grid;gap:10px}.immersive-purchase .subscription-payments .wide{margin:0;min-height:52px;animation:none}.immersive-purchase .subscription-apple-pay{display:flex;align-items:center;justify-content:center;gap:3px;background:#fff;color:#000;border:1px solid #fff;font:500 24px/1 system-ui}.subscription-apple-pay svg{width:22px;height:26px;fill:currentColor}.immersive-purchase .apple-payments .wide{width:100%;height:60px;min-height:60px;padding:0 20px;border-radius:30px;box-sizing:border-box}.immersive-purchase .subscription-card-pay{background:#ffffff08;color:#eee7f5;border:1px solid #ffffff60;font-size:15px}@media(max-height:720px){.apple-payments{gap:8px}.immersive-purchase .apple-payments .wide{height:56px;min-height:56px;border-radius:28px}.paywall-selected-a:has(.apple-payments) .offer-benefits{gap:7px}.paywall-selected-a:has(.apple-payments) .subscription-benefits h2{font-size:27px;margin-bottom:14px}}`;
+document.head.append(subscriptionPaymentStyle);
+
+// Direct review entry for the existing subscription page.
+if(new URLSearchParams(location.search).get('paywall')==='1')showPlans(false);
