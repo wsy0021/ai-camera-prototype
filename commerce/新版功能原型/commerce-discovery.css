@@ -22,3 +22,17 @@
 .discovery-all-panel[hidden]{display:none}
 .discovery-all-panel{margin-top:20px;padding:0;border:0;background:none}
 @media(max-width:380px){.discovery-featured-card{height:96px;padding-left:10px}.discovery-featured-copy strong{font-size:16px}.discovery-featured-card img{width:54px;height:82px}.discovery-featured-copy small{font-size:9px}.discovery-icon-tile{width:52px;height:52px;border-radius:15px}.discovery-quick,.discovery-all-grid{column-gap:2px}.discovery-entry-block .product-task strong{font-size:10px}}
+
+/* Selected shortcuts lead directly to tools; cases lead to template previews. */
+.discovery-entry-block .discovery-quick{padding:8px 0 24px;border-bottom:1px solid #ededf0}
+.discovery-case-section{padding-top:22px}
+.phone .discovery-case-section h2{font-size:19px;line-height:26px;font-weight:650;letter-spacing:-.3px;margin:0 0 14px;color:#242426}
+.discovery-case-card{display:block;min-width:0;padding:0;text-align:left;border:0;background:none;color:#242426}
+.discovery-case-cover{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#f2f2f4}
+.discovery-case-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.discovery-case-cover:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0004);pointer-events:none}
+.discovery-case-play{position:absolute;right:10px;top:10px;width:28px;height:28px;background:#ffffffdf;border-radius:50%;display:grid;place-items:center;color:#34343a}
+.discovery-case-type{position:absolute;bottom:10px;left:10px;z-index:1;color:white;font-size:11px;line-height:17px}
+.discovery-case-card>strong{display:block;font-size:14px;line-height:21px;margin:10px 0 4px;font-weight:600}
+.discovery-case-action{font-size:12px;line-height:18px;color:#85858d}
+.discovery-case-card:focus-visible{outline:2px solid #d89b37;outline-offset:4px;border-radius:14px}

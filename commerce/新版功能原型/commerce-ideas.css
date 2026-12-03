@@ -1,0 +1,109 @@
+/* Four primary destinations and one separate creation entry. */
+.phone[data-product-page]>.nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.phone[data-product-page]>.nav button>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.phone[data-product-page=ideas]{--text:#25262b;--muted:#81838b;--line:#eeeeF1;--bg:#fff;--panel:#f7f7f9;background:#fff!important;color:#25262b!important}
+.phone[data-product-page=ideas]>.status{background:#fff!important;color:#25262b!important}
+.phone[data-product-page=ideas] #top{background:#fff!important;border:0!important;padding:8px 20px 12px!important;min-height:58px!important}
+.phone[data-product-page=ideas] #top h1{font-size:24px!important;letter-spacing:-.6px;font-weight:750;color:#25262b!important;margin:0}
+.phone[data-product-page=ideas] #view{background:#fff!important;padding:0!important;scrollbar-width:none}
+.ideas-directory{padding:8px 20px 128px}
+.ideas-group+.ideas-group{margin-top:26px}
+.ideas-group h2{font-size:17px;line-height:24px;font-weight:700;margin:0 0 13px;color:#25262b}
+.ideas-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ideas-feature{position:relative;height:132px;border:0;border-radius:16px;overflow:hidden;padding:0;background:#eee;text-align:left}
+.ideas-feature img{width:100%;height:100%;object-fit:cover;display:block}
+.ideas-feature:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.57))}
+.ideas-feature>span{position:absolute;bottom:14px;left:14px;color:#fff;z-index:1;font-size:18px;font-weight:700}
+.ideas-feature i{position:absolute;bottom:15px;right:13px;color:#fff;z-index:1;font-style:normal;font-size:19px}
+.ideas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ideas-tool{border:0;border-radius:13px;background:#f7f7f9;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 2px;color:#303139}
+.ideas-tool>span{color:#987338;height:25px}
+.ideas-tool svg,.ideas-image-grid svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.ideas-tool strong{font-size:12px;font-weight:550;white-space:nowrap}
+.ideas-video .ideas-tool>span{color:#657590}
+.ideas-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ideas-image-grid button{border:0;background:#f7f7f9;min-height:64px;border-radius:13px;display:flex;align-items:center;gap:9px;padding:13px 12px;color:#303139}
+.ideas-image-grid button>span{color:#6a857a;display:flex}.ideas-image-grid strong{font-size:13px;font-weight:550;white-space:nowrap}.ideas-image-grid b{margin-left:auto;font-size:19px;font-weight:400;color:#9c9da4}
+.phone[data-product-page=ideas]>.nav{background:#f5f5f7!important;border:0!important;box-shadow:none!important}
+.phone[data-product-page=ideas]>.nav button{color:#85868e!important}
+.phone[data-product-page=ideas]>.nav button[aria-current=page]{color:#25262b!important;background:#fff!important;border-radius:22px}
+.ideas-directory button:focus-visible{outline:2px solid #d6a333;outline-offset:3px}
+
+/* Illustrated feature modules, inspired by compact promotion cards. */
+.ideas-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ideas-promo{--card-bg:#edf1f7;position:relative;isolation:isolate;display:block;min-width:0;height:148px;padding:0;overflow:hidden;border:1px solid #00000005;border-radius:18px;background:var(--card-bg);text-align:left;color:#242426;transition:transform .15s ease}
+.ideas-promo-sand{--card-bg:#f3eee4}.ideas-promo-blue{--card-bg:#eaf0f7}.ideas-promo-sage{--card-bg:#eaf1ed}.ideas-promo-rose{--card-bg:#f5eaf0}.ideas-promo-slate{--card-bg:#e9edf3}
+.ideas-promo img{position:absolute;right:0;bottom:0;width:66%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.ideas-promo:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--card-bg) 6%,transparent 100%),linear-gradient(180deg,var(--card-bg) 0%,transparent 80%)}
+.ideas-promo-copy{position:absolute;left:14px;right:10px;top:16px;display:flex;flex-direction:column;gap:5px}
+.ideas-promo-copy strong{font-size:16px;line-height:23px;font-weight:650;color:#242426}
+.ideas-promo-copy small{font-size:12px;line-height:18px;color:#505056}
+.ideas-promo-action{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:5px 10px;border-radius:20px;background:#fff;color:#242426;font-size:12px;line-height:20px;font-weight:500;box-shadow:0 2px 6px #00000005}
+.ideas-promo-action i{font-style:normal;font-size:14px}
+.ideas-promo:active{transform:scale(.98)}
+@media(hover:hover){.ideas-promo:hover{transform:translateY(-2px)}}
+@media(max-width:380px){.ideas-promo{height:144px}.ideas-promo-copy{left:12px}.ideas-promo-copy strong{font-size:15px}.ideas-promo-action{left:12px}}
+@media(prefers-reduced-motion:reduce){.ideas-promo{transition:none;transform:none!important}}
+
+/* Discovery keeps the full feature directory in a local sheet. */
+.commerce-functions-layer{position:absolute;inset:0;z-index:150;color:#25262b}
+.commerce-functions-mask{position:absolute;inset:0;background:#0006}
+.commerce-functions-panel{position:absolute;left:0;right:0;bottom:0;height:84%;display:flex;flex-direction:column;background:#fff;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -8px 30px #00000012}
+.commerce-functions-panel>header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;flex-shrink:0}
+.commerce-functions-panel>header h2{font-size:21px;line-height:30px;margin:0;font-weight:650}
+.commerce-functions-panel>header button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f4f4f6;color:#666;font-size:26px;line-height:1}
+.commerce-functions-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none}
+.commerce-functions-scroll .ideas-directory{padding:8px 20px 36px}
+.phone[data-product-page=discover] #top .brand-heading h1{font-size:24px;line-height:32px;margin:0;font-weight:750}
+
+/* Independent creation action sits above, clear of all five primary tabs. */
+.phone[data-product-page]>.activity-entry{right:16px;bottom:100px;width:58px;height:64px;border-radius:22px;box-shadow:0 5px 18px #a5673233}
+.phone[data-product-page=functions]{background:#fff!important;color:#25262b!important}
+.phone[data-product-page=functions]>.status,.phone[data-product-page=functions] #top,.phone[data-product-page=functions] #view{background:#fff!important;color:#25262b!important}
+.phone[data-product-page=functions] #top{padding:8px 20px 12px!important;min-height:58px!important;border:0!important}
+.phone[data-product-page=functions] #top h1{font-size:24px;margin:0;font-weight:750}
+.phone[data-product-page=functions] #view{padding:0!important;scrollbar-width:none}
+.phone[data-product-page=functions]>.nav{background:#fff!important}
+.phone[data-product-page=functions]>.nav button{color:#85868e!important}
+.phone[data-product-page=functions]>.nav button[aria-current=page]{color:#25262b!important}
+.phone[data-product-page]>.nav#nav{left:12px!important;right:12px!important;bottom:22px!important;width:auto!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]{right:16px!important;bottom:100px!important;width:58px!important;height:64px!important;border-radius:22px!important}
+.phone[data-product-page=create]>.activity-entry[data-product-studio]{display:none!important}
+
+.phone[data-product-page]>.nav#nav button[data-tab=functions]>svg{width:26px!important;height:26px!important;flex:0 0 26px!important;stroke-width:1.45}
+
+/* Floating icon dock, matching the reference's light capsule and central key. */
+.phone[data-product-page]>.nav#nav{left:12px!important;right:12px!important;bottom:20px!important;height:76px!important;padding:10px 12px!important;border:1px solid #f4f3f7!important;border-radius:40px!important;background:#fff!important;box-shadow:0 6px 28px #2920400b!important;align-items:center!important}
+.phone[data-product-page]>.nav#nav button{min-height:48px!important;height:48px!important;width:48px;justify-self:center;border-radius:16px!important;color:#929196!important;background:transparent!important;gap:0!important}
+.phone[data-product-page]>.nav#nav button>span{display:none!important}
+.phone[data-product-page]>.nav#nav button>svg{width:23px!important;height:23px!important;flex:0 0 23px!important;stroke-width:1.7}
+.phone[data-product-page]>.nav#nav button[aria-current=page]{color:#7545ef!important;background:transparent!important}
+.phone[data-product-page]>.nav#nav button[aria-current=page]:not([data-tab=functions])>svg{filter:drop-shadow(0 2px 3px #7545ef18)}
+.phone[data-product-page]>.nav#nav button[data-tab=functions]{width:50px!important;height:50px!important;min-height:50px!important;background:#111113!important;color:#fff!important;border-radius:17px!important;box-shadow:0 2px 5px #00000012!important}
+.phone[data-product-page]>.nav#nav button[data-tab=functions][aria-current=page]{color:#c1a4ff!important}
+.phone[data-product-page]>.nav#nav button:focus-visible{outline:2px solid #7545ef;outline-offset:3px}
+
+/* Warm neutral navigation belongs to this product's visual palette. */
+.phone[data-product-page]>.nav#nav button[aria-current=page]{color:#aa702c!important}
+.phone[data-product-page]>.nav#nav button[aria-current=page]:not([data-tab=functions])>svg{filter:none}
+.phone[data-product-page]>.nav#nav button[data-tab=functions]{background:#f5ead9!important;color:#745333!important;box-shadow:none!important}
+.phone[data-product-page]>.nav#nav button[data-tab=functions][aria-current=page]{background:#efdbbc!important;color:#84551f!important}
+.phone[data-product-page]>.nav#nav button:focus-visible{outline-color:#aa702c}
+.discovery-skills{padding:8px 8px 0;background:#fbfaf8;border:1px solid #f1efeb;border-radius:16px;overflow:hidden}
+.discovery-skills-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.phone .discovery-skills-heading h2{font-size:16px;line-height:24px;margin:0;font-weight:650;color:#292724}
+.discovery-skills-heading>button{padding:0;min-height:32px;background:none;border:0;color:#8a837a;font-size:11px}
+.discovery-skills-heading>button span{font-size:17px;margin-left:3px}
+.discovery-skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone .discovery-skill{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:66px;padding:10px;border:1px solid #f1efeb;border-radius:12px;background:#fff;text-align:left;color:#2c2925}
+.phone .discovery-skill[hidden]{display:none!important}
+.discovery-skill>span{min-width:0;display:flex;flex-direction:column;gap:5px}
+.discovery-skill strong{font-size:12px;font-weight:650;line-height:18px;white-space:nowrap}
+.discovery-skill small{font-size:10px;line-height:14px;color:#999187;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.discovery-skill img{width:36px;height:36px;flex:0 0 36px;border-radius:7px;object-fit:cover}
+.phone .discovery-skills-toggle{display:flex;align-items:center;justify-content:center;width:100%;height:24px;min-height:0;padding:0;border:0;background:transparent;color:#aaa095}
+.discovery-skills-toggle svg{width:20px;height:20px;transition:transform .16s}
+.discovery-skills-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.discovery-skills-toggle svg{transition:none}}
+
+.phone[data-product-page=discover] .discovery-case-section{padding-top:16px}

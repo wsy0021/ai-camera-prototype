@@ -35,7 +35,7 @@
    const seen=acknowledged(),t=result.tasks.filter(t=>t?.finishedAt&&['done','failed'].includes(t.state)&&seen[t.id]!==t.finishedAt&&!viewed.has(`${t.id}:${t.finishedAt}`)).sort((a,b)=>time(b)-time(a))[0];
    if(!t){close();return}
    if(notified?.id===t.id)return;
-   if(notified)close();notified=t;notice=document.createElement('section');notice.className='commerce-task-notice';notice.setAttribute('role','status');
+   if(notified)close();notified=t;notice=document.createElement('section');notice.className='commerce-task-notice';notice.setAttribute('role','status');notice.dataset.taskId=t.id;
    const copy=document.createElement('div'),title=document.createElement('strong');title.textContent=t.state==='done'?'生成完成':'生成失败';copy.append(title);
    const templateName=t.templateTitle||(typeof commerceItems!=='undefined'?commerceItems.find(i=>i.id===t.template)?.title:null);
    if(templateName){const name=document.createElement('p');name.textContent=templateName.replace(/^提醒演示\s*·\s*/, '');copy.append(name)}

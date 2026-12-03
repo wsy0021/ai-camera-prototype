@@ -1,0 +1,68 @@
+(()=>{const $=s=>document.querySelector(s),all=REVIEW_CATALOG.modules.flatMap(m=>m.states.map(s=>({...s,module:m}))),state=all.find(s=>s.id===new URL(location.href).searchParams.get('state'))||all[0],base=new URL('../新版功能原型/',location.href);let serial=0;
+$('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
+const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
+function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,query:q,action:state.setup,stateId:state.id};
+if(surface==='agent'){
+ if(state.setup==='gallery')setup.file='创作助手_灵感卡片版.html';
+ const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
+ const c={id:chat,mode,name,selling:'',image:['empty','missing','upload'].includes(cs)?'':img,input:['ready','busy','config'].includes(cs)?request:'',messages:['empty','ready','busy','config'].includes(cs)?[]:[{role:'user',text:request,image:img}],plan:null,version:1,updated:Date.now(),inlineGeneration:true,parameterDrafts:{video:{model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:false},photo:{resolution:'1K',ratio:'1:1',count:1}}};
+ if(cs==='missing'){delete c.messages[0].image;c.messages.push({role:'assistant',text:media==='photo'?'上传参考照片，就可以继续制作图片。':'上传商品图，就可以继续制作视频。',needProduct:true})}
+ if(cs==='consent')c.prepared=true;
+ seed['commerce-chats-v1']=[c];seed['commerce-chat-active-v1']=chat;
+ if(['running','done','failed'].includes(cs)){const t={id:'review-'+chat,sourceChat:chat,draftSlot:'chat-'+chat,template:mode==='drama'?'c-coffee':'c-skin',templateTitle:name,name,image:img,selling:request,shots:[],model:media==='photo'?'图片模型（演示）':'Seedance 2.0',duration:5,resolution:media==='photo'?'1K':'720P',ratio:'9:16',voice:'温柔女声',subtitle:false,mediaType:media,state:cs,started:Date.now(),messageIndex:0};if(cs!=='running'){t.finishedAt=Date.now();if(cs==='done'){t.demoResult=true;t.demoSource=media==='photo'?img:new URL('../assets/commerce/product-demo.mp4',base).href}}seed['commerce-tasks-v1']=[t];}
+ q.chat=chat;delete q.mode;delete q.chatState;
+}else if(surface==='flow'){
+ if(state.setup){q.draft='upload-00000000-0000-4000-8000-000000000113';const ready=!['missing-task','read-error'].includes(state.setup);seed['commerce-flow-v1']={'upload-00000000-0000-4000-8000-000000000113':{name:'示例商品',image:ready?image:'',selling:ready?'柔和晨光，镜头缓慢推进，展示商品全貌、包装与使用场景。':'',shots:[],model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:true}};if(state.setup==='missing-task'){q.stage='task';q.task='not-found';}}
+}else if(surface==='home'){
+ if(state.setup==='favorites')seed['commerce-favorites-v1']=['c-skin','c-coffee','c-perfume'];
+ if(state.setup==='settings:logout')setup.signed=true;
+}
+if(surface==='agent'){const u=new URL(location.href);u.searchParams.set('chat',chat);history.replaceState(null,'',u);}
+return setup;}
+window.reviewBootstrap=function(setup){
+ const actual=new URL(setup.file,document.baseURI);for(const [k,v] of Object.entries(setup.query))actual.searchParams.set(k,v);history.replaceState(null,'',actual.href);
+ window.name='commerce-review-r113|'+setup.prefix;window._commerceReviewStorage=true;const native=window.localStorage,sess=window.sessionStorage,namespace=setup.prefix;
+ // All writes in this review surface remain separate from the normal prototype.
+ const wrapper=(storage,prefix)=>({getItem:k=>storage.getItem(prefix+k),setItem:(k,v)=>storage.setItem(prefix+k,v),removeItem:k=>storage.removeItem(prefix+k),clear:()=>{throw Error('请使用重置示例')},key:()=>null,length:0});
+ Object.defineProperty(window,'localStorage',{value:wrapper(native,namespace)});Object.defineProperty(window,'sessionStorage',{value:wrapper(sess,namespace)});
+ for(const [key,value] of Object.entries(setup.seed))localStorage.setItem(key,JSON.stringify(value));
+ if(setup.signed)sessionStorage.setItem('commerce-login-demo','signed');
+ if(setup.action==='read-error')localStorage.setItem('commerce-tasks-v1','{invalid');
+ if(setup.action!=='consent'&&setup.chatState!=='consent')localStorage.setItem('commerce-ai-consent-v1','ai-generation-scope-v1');else localStorage.removeItem('commerce-ai-consent-v1');
+ const css=document.createElement('style');css.textContent='html,body{margin:0!important;padding:0!important;min-width:0!important;background:#fff!important}body>main.stage,body>.stage{display:block!important;margin:0!important;padding:0!important;min-height:0!important}.phone{width:100%!important;max-width:none!important;height:100dvh!important;min-height:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important}aside.review,body>.review,body>.notes{display:none!important}';document.head.append(css);
+ window.CommerceAgentDemoOutcome=()=>parent.document.querySelector('#outcome').value;
+ const timeout=window.setTimeout.bind(window);window.setTimeout=(fn,ms,...args)=>timeout(fn,ms===1100?4000:ms,...args);
+ window.addEventListener('error',e=>{if(e.message)parent.document.querySelector('#error').textContent=e.message});
+};
+window.surfaceReady=async function(w){try{const d=w.document,click=s=>d.querySelector(s)?.click(),input=(s,value)=>{const el=d.querySelector(s);if(el){el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}))}},setup=window.reviewSetup,a=setup.action;
+ if(setup.surface==='home'){if(a==='skills')click('[data-skills-toggle]');if(a==='categories')click('[data-commerce-all-categories]');if(a?.startsWith('settings:')&&a!=='settings:home')click('[data-cs="'+a.split(':')[1]+'"]');}
+ if(setup.surface==='flow'){
+ if(a==='info'){const details=d.querySelector('.template-info');if(details)details.open=true;}
+ if(a==='setting')click('[data-setting="ratio"]');if(a==='sample')click('[data-action="hot-example"]');if(a==='ai')click('[data-action="assist-prompt"]');if(a==='consent')click('[data-action="submit"]');
+ if(a==='submit-failed'){const select=d.querySelector('#submit-response');if(select)select.value='failed';click('[data-action="submit"]');}
+ if(a==='zoom')click('[data-action="zoom-result"]');if(a==='recover')click('[data-action="recover-failed"]');
+ if(a==='save-error'){const select=d.querySelector('#download-response');if(select)select.value='failed';click('[data-action="save-result"]');}
+ if(a==='media-error'){const video=d.querySelector('video');if(video){video.src='review-missing-video.mp4';video.load();}}
+ }
+ if(setup.surface==='agent'){
+ const cs=setup.chatState;if(cs==='busy')d.querySelector('#composer').requestSubmit();if(cs==='consent')click('[data-action="continue"]');if(cs==='config')click('[data-parameter="resolution"]');if(cs==='library'||a==='history')click('#feature-history');if(a==='examples')click('[data-action="templates"]');if(a==='editor'){const response=await fetch(setup.image);const blob=await response.blob();w.CommerceImageEditor.open(new w.File([blob],'示例.jpg',{type:blob.type}),{host:d.querySelector('#layer'),onSave:()=>true});}
+ }
+ if(setup.surface==='login'){
+ if(['filled','code-error','policy'].includes(a))click('#fill');if(a==='phone-error'){input('#mobile','123');click('#send');}if(a==='sent'){input('#mobile','13800000000');click('#send');}if(a==='code-error'){input('#code','000000');const agree=d.querySelector('#agree');agree.checked=true;agree.dispatchEvent(new w.Event('change'));d.querySelector('#login').requestSubmit();}if(a==='policy')click('[data-policy]');
+ }
+ // Observe actual page transitions; send requirement focus without reloading the running prototype.
+ d.addEventListener('click',()=>setTimeout(()=>follow(w),60));
+ if(setup.surface==='flow')follow(w);
+}catch(e){$('#error').textContent='状态复现失败：'+e.message}};
+function follow(w){try{const d=w.document,u=new URL(w.location.href),q=u.searchParams;let target=null;
+const st=d.querySelector('.muse-ready')?'done':d.querySelector('.muse-failed')?'failed':d.querySelector('.muse-running')?'running':d.querySelector('#ai-consent-layer')?'consent':null;
+if(st){let module=all.find(s=>s.module.id==='make-'+(q.get('function')||(q.get('id')==='c-coffee'?'drama':'selling')))?.module.id;target=all.find(s=>s.module.id===(state.module.id.startsWith('make-')?state.module.id:module)&&s.id.endsWith('-'+st));}
+if(!target&&decodeURI(u.pathname).includes('首页功能探索')){const tab=q.get('tab')||'discover';target=all.find(s=>s.id===({discover:'discover-collapsed',templates:'catalog-categories',functions:'tools-directory',ideas:'ideas-list',me:'me-mixed'}[tab]));}
+if(target)parent.postMessage({type:'review-state',id:target.id},location.origin);
+}catch{}}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#surface').contentWindow||e.data?.type!=='review-navigated')return;const w=$('#surface').contentWindow;w.document.addEventListener('click',()=>setTimeout(()=>follow(w),80));follow(w);});
+function start(){const setup=fixture();for(const key of Object.keys(localStorage))if(key.startsWith(setup.prefix))localStorage.removeItem(key);window.reviewSetup=setup;window.name='commerce-review-r113|'+setup.prefix;$('#surface').name='commerce-review-r113|'+setup.prefix;const u=new URL('surface.html',location.href);for(const [k,v] of Object.entries(setup.query))u.searchParams.set(k,v);u.searchParams.set('load',++serial);$('#error').textContent='';$('#surface').src=u.href;}
+$('#restart').onclick=start;$('#size').onchange=e=>{const [width,height]=e.target.value.split(' × ').map(Number);$('#canvas').style.width=width+'px';$('#canvas').style.height=height+'px'};
+start();
+})();

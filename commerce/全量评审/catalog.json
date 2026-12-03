@@ -1,0 +1,5777 @@
+{
+  "version": "commerce-20261203-review-r113",
+  "updated": "2026-12-03",
+  "scope": "国内AI带货当前主线；历史相机页面仅索引，不作为当前需求。",
+  "modules": [
+    {
+      "id": "nav",
+      "title": "全局导航与悬浮创作",
+      "purpose": "区分找工具、看模板、逛场景与自由创作。",
+      "flow": "发现／带货／热门工具／创意馆／我的 → 内容下钻；悬浮创作 → 当前会话。",
+      "source": [
+        "product-layout.js",
+        "commerce-ideas.js"
+      ],
+      "states": [
+        {
+          "id": "nav-discover",
+          "title": "发现一级入口",
+          "condition": "点击底部对应入口",
+          "display": "选中当前入口；热门工具仅用Home图标。",
+          "action": "切换一级页",
+          "after": "显示对应内容，恢复该页浏览位置。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-discover"
+        },
+        {
+          "id": "nav-templates",
+          "title": "带货一级入口",
+          "condition": "点击底部对应入口",
+          "display": "选中当前入口；热门工具仅用Home图标。",
+          "action": "切换一级页",
+          "after": "显示对应内容，恢复该页浏览位置。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-templates"
+        },
+        {
+          "id": "nav-functions",
+          "title": "热门工具一级入口",
+          "condition": "点击底部对应入口",
+          "display": "选中当前入口；热门工具仅用Home图标。",
+          "action": "切换一级页",
+          "after": "显示对应内容，恢复该页浏览位置。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "functions",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-functions"
+        },
+        {
+          "id": "nav-ideas",
+          "title": "创意馆一级入口",
+          "condition": "点击底部对应入口",
+          "display": "选中当前入口；热门工具仅用Home图标。",
+          "action": "切换一级页",
+          "after": "显示对应内容，恢复该页浏览位置。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-ideas"
+        },
+        {
+          "id": "nav-me",
+          "title": "我的一级入口",
+          "condition": "点击底部对应入口",
+          "display": "选中当前入口；热门工具仅用Home图标。",
+          "action": "切换一级页",
+          "after": "显示对应内容，恢复该页浏览位置。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-me"
+        },
+        {
+          "id": "nav-float",
+          "title": "悬浮入口",
+          "condition": "创作页以外",
+          "display": "48×48纯图标，避开底部导航。",
+          "action": "轻点进入创作助手，不带旧模板配置。",
+          "after": "轻点打开创作；拖动停留当前页。",
+          "preserve": "页内切换保留位置；刷新恢复默认位置。",
+          "cancel": "手势取消回到边界；系统减少动态效果时直接定位。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "在原型画板右侧拖动铅笔图标或直接点击。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-float"
+        },
+        {
+          "id": "nav-drag",
+          "title": "拖动与边缘吸附",
+          "condition": "创作页以外",
+          "display": "按住拖动跟手，松手吸附最近左右边缘。",
+          "action": "拖动超过6px后松手；本次手势不触发点击。",
+          "after": "轻点打开创作；拖动停留当前页。",
+          "preserve": "页内切换保留位置；刷新恢复默认位置。",
+          "cancel": "手势取消回到边界；系统减少动态效果时直接定位。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "在原型画板右侧拖动铅笔图标或直接点击。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-drag"
+        },
+        {
+          "id": "nav-bounds",
+          "title": "越界与尺寸变化",
+          "condition": "创作页以外",
+          "display": "入口限制在标题下方与导航上方。",
+          "action": "拖至边界或调整视口；自动回到可用区域。",
+          "after": "轻点打开创作；拖动停留当前页。",
+          "preserve": "页内切换保留位置；刷新恢复默认位置。",
+          "cancel": "手势取消回到边界；系统减少动态效果时直接定位。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "在原型画板右侧拖动铅笔图标或直接点击。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=nav-bounds"
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "title": "发现推荐",
+      "purpose": "用高频功能分发与示例效果帮助用户开始制作。",
+      "flow": "技能入口 → 空配置；灵感精选／模板 → 模板详情 → 带配置制作。",
+      "source": [
+        "commerce-content.js"
+      ],
+      "states": [
+        {
+          "id": "discover-collapsed",
+          "title": "技能入口收起",
+          "condition": "发现页正常加载",
+          "display": "双列浅色技能卡；展开按钮与卡片同底纹，移除重复模块标题。",
+          "action": "点击展开／收起；点击具体功能",
+          "after": "展开完整工具或进入该功能空白配置。",
+          "preserve": "展开仅影响当前模块，不跳到别的Tab。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=discover-collapsed"
+        },
+        {
+          "id": "discover-expanded",
+          "title": "展开更多工具",
+          "condition": "发现页正常加载",
+          "display": "双列浅色技能卡；展开按钮与卡片同底纹，移除重复模块标题。",
+          "action": "点击展开／收起；点击具体功能",
+          "after": "展开完整工具或进入该功能空白配置。",
+          "preserve": "展开仅影响当前模块，不跳到别的Tab。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "skills",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=discover-expanded"
+        },
+        {
+          "id": "discover-cases",
+          "title": "灵感精选与推荐模板",
+          "condition": "有推荐素材",
+          "display": "封面、名称、类型及做同款入口。",
+          "action": "点击素材卡",
+          "after": "进入对应模板详情，携带模板ID与发现来源。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=discover-cases"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "带货模板浏览",
+      "purpose": "按稳定的素材类型找模板；类型与创意馆的热点主题区分。",
+      "flow": "功能入口 → 空配置；分类 → 模板列表 → 模板详情。",
+      "source": [
+        "commerce-content.js",
+        "commerce-data.js"
+      ],
+      "states": [
+        {
+          "id": "catalog-entry-selling",
+          "title": "视频带货功能入口",
+          "condition": "带货首屏",
+          "display": "两张制作入口卡。",
+          "action": "点击入口",
+          "after": "直接进入无图、无描述的制作页；模板ID仅用于区分模式。",
+          "preserve": "不复用上一次模板的图片、描述、草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-entry-selling"
+        },
+        {
+          "id": "catalog-entry-drama",
+          "title": "剧情带货功能入口",
+          "condition": "带货首屏",
+          "display": "两张制作入口卡。",
+          "action": "点击入口",
+          "after": "直接进入无图、无描述的制作页；模板ID仅用于区分模式。",
+          "preserve": "不复用上一次模板的图片、描述、草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-entry-drama"
+        },
+        {
+          "id": "catalog-categories",
+          "title": "分类横滑与全部分类",
+          "condition": "带货浏览态",
+          "display": "分类单行横滑；全部分类按钮展开网格。",
+          "action": "点分类、横滑、点全部分类",
+          "after": "只更新素材列表；不会因点分类直接进入生成页。",
+          "preserve": "分类和浏览位置按页面保存。",
+          "cancel": "点外部／Esc收起；不改变已选分类。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo"
+          },
+          "setup": "categories",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-categories"
+        },
+        {
+          "id": "catalog-category-recommend",
+          "title": "推荐分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "recommend"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-recommend"
+        },
+        {
+          "id": "catalog-category-selling",
+          "title": "视频带货分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "selling"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-selling"
+        },
+        {
+          "id": "catalog-category-drama",
+          "title": "剧情带货分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "drama"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-drama"
+        },
+        {
+          "id": "catalog-category-store",
+          "title": "探店视频分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "store"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-store"
+        },
+        {
+          "id": "catalog-category-montage",
+          "title": "创意混剪分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "montage"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-montage"
+        },
+        {
+          "id": "catalog-category-detail",
+          "title": "电商详图分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-detail"
+        },
+        {
+          "id": "catalog-category-short",
+          "title": "AI短剧分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "short"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-short"
+        },
+        {
+          "id": "catalog-category-novel",
+          "title": "小说推文分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "novel"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-novel"
+        },
+        {
+          "id": "catalog-category-text-video",
+          "title": "文生视频分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "text-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-text-video"
+        },
+        {
+          "id": "catalog-category-image-video",
+          "title": "图生视频分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "image-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-image-video"
+        },
+        {
+          "id": "catalog-category-fun",
+          "title": "趣味视频分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "fun"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-fun"
+        },
+        {
+          "id": "catalog-category-dance",
+          "title": "唱歌跳舞分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "dance"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-dance"
+        },
+        {
+          "id": "catalog-category-portrait",
+          "title": "写真大片分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "portrait"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-portrait"
+        },
+        {
+          "id": "catalog-category-idphoto",
+          "title": "证件照分类",
+          "condition": "选中该分类",
+          "display": "显示此类型素材；推荐汇总。",
+          "action": "点素材卡",
+          "after": "模板详情 → 开始创作带入模板配置。",
+          "preserve": "保留类型、来源与列表位置。",
+          "cancel": "无素材不伪造生成能力；其他素材产出规则见缺口清单。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "category": "idphoto"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=catalog-category-idphoto"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "热门工具目录",
+      "purpose": "集中展示完整功能；与发现页高频入口共用功能定义。",
+      "flow": "商品营销／视频创作／图片创作 → 对应空白配置页。",
+      "source": [
+        "commerce-ideas.js",
+        "commerce-functions.js"
+      ],
+      "states": [
+        {
+          "id": "tools-directory",
+          "title": "功能分组与图文入口",
+          "condition": "正常加载",
+          "display": "商品营销5项、视频创作5项、图片创作2项；图文卡展示。",
+          "action": "点击任一工具",
+          "after": "直达生成配置，不经过模板详情。",
+          "preserve": "保留来源热门工具与滚动位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "functions",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=tools-directory"
+        }
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "创意馆主题合集",
+      "purpose": "通过时下话题和应用场景引导点击；同一模板可被多个主题引用。",
+      "flow": "主题活动 → 合集详情 → 分类筛选 → 素材模板 → 配置。",
+      "source": [
+        "commerce-inspiration.js"
+      ],
+      "states": [
+        {
+          "id": "ideas-list",
+          "title": "主题活动列表",
+          "condition": "正常进入创意馆",
+          "display": "满宽封面、主题标签、场景标题与右下角探索合集按钮；无多余空白说明。",
+          "action": "点击整卡或探索合集",
+          "after": "进入对应活动详情，更新campaign。",
+          "preserve": "保存主题列表滚动位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=ideas-list"
+        },
+        {
+          "id": "ideas-launch",
+          "title": "新品出场计划",
+          "condition": "点击主题或直达campaign",
+          "display": "主题封面与说明、该主题实际包含的分类、素材列表。",
+          "action": "筛选分类／点击素材／返回创意馆",
+          "after": "筛选不跳页；素材进入详情；返回列表原位置。",
+          "preserve": "保留活动ID、筛选与详情位置。",
+          "cancel": "无效活动ID回主题列表；活动上下线服务待接。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "campaign": "launch"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=ideas-launch"
+        },
+        {
+          "id": "ideas-local",
+          "title": "小店烟火气",
+          "condition": "点击主题或直达campaign",
+          "display": "主题封面与说明、该主题实际包含的分类、素材列表。",
+          "action": "筛选分类／点击素材／返回创意馆",
+          "after": "筛选不跳页；素材进入详情；返回列表原位置。",
+          "preserve": "保留活动ID、筛选与详情位置。",
+          "cancel": "无效活动ID回主题列表；活动上下线服务待接。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "campaign": "local"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=ideas-local"
+        },
+        {
+          "id": "ideas-daily",
+          "title": "日常好物故事",
+          "condition": "点击主题或直达campaign",
+          "display": "主题封面与说明、该主题实际包含的分类、素材列表。",
+          "action": "筛选分类／点击素材／返回创意馆",
+          "after": "筛选不跳页；素材进入详情；返回列表原位置。",
+          "preserve": "保留活动ID、筛选与详情位置。",
+          "cancel": "无效活动ID回主题列表；活动上下线服务待接。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "campaign": "daily"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=ideas-daily"
+        },
+        {
+          "id": "ideas-filter",
+          "title": "活动内分类筛选",
+          "condition": "进入活动详情",
+          "display": "仅展示活动素材涉及的分类，不把全站分类复制进来。",
+          "action": "点击某分类",
+          "after": "保留主题，仅筛选合集素材。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "campaign": "launch",
+            "campaignFilter": "selling"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=ideas-filter"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "title": "内容加载与刷新",
+      "purpose": "明确加载异常与生成失败的区别。",
+      "flow": "加载 → 正常／空态／加载失败 → 重试；刷新失败保留旧内容。",
+      "source": [
+        "首页功能探索_v0.1.html",
+        "commerce-content.js",
+        "commerce-me.js",
+        "commerce-inspiration.js",
+        "commerce-ideas.js"
+      ],
+      "states": [
+        {
+          "id": "load-discover-normal",
+          "title": "发现 · 正常",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo",
+            "state": "normal"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-discover-normal"
+        },
+        {
+          "id": "load-discover-loading",
+          "title": "发现 · 加载中",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo",
+            "state": "loading"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-discover-loading"
+        },
+        {
+          "id": "load-discover-error",
+          "title": "发现 · 加载失败",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo",
+            "state": "error"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-discover-error"
+        },
+        {
+          "id": "load-discover-empty",
+          "title": "发现 · 空态",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-discover-empty"
+        },
+        {
+          "id": "load-templates-normal",
+          "title": "带货 · 正常",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "state": "normal"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-templates-normal"
+        },
+        {
+          "id": "load-templates-loading",
+          "title": "带货 · 加载中",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "state": "loading"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-templates-loading"
+        },
+        {
+          "id": "load-templates-error",
+          "title": "带货 · 加载失败",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "state": "error"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-templates-error"
+        },
+        {
+          "id": "load-templates-empty",
+          "title": "带货 · 空态",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "templates",
+            "type": "photo",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-templates-empty"
+        },
+        {
+          "id": "load-ideas-normal",
+          "title": "创意馆 · 正常",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "state": "normal"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-ideas-normal"
+        },
+        {
+          "id": "load-ideas-loading",
+          "title": "创意馆 · 加载中",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "state": "loading"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-ideas-loading"
+        },
+        {
+          "id": "load-ideas-error",
+          "title": "创意馆 · 加载失败",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "state": "error"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-ideas-error"
+        },
+        {
+          "id": "load-ideas-empty",
+          "title": "创意馆 · 空态",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "ideas",
+            "type": "photo",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-ideas-empty"
+        },
+        {
+          "id": "load-functions-normal",
+          "title": "热门工具 · 正常",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "functions",
+            "type": "photo",
+            "state": "normal"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "热门工具当前没有独立空态，不补造该状态。",
+          "prototype": "查看.html?state=load-functions-normal"
+        },
+        {
+          "id": "load-functions-loading",
+          "title": "热门工具 · 加载中",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "functions",
+            "type": "photo",
+            "state": "loading"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "热门工具当前没有独立空态，不补造该状态。",
+          "prototype": "查看.html?state=load-functions-loading"
+        },
+        {
+          "id": "load-functions-error",
+          "title": "热门工具 · 加载失败",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "functions",
+            "type": "photo",
+            "state": "error"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "热门工具当前没有独立空态，不补造该状态。",
+          "prototype": "查看.html?state=load-functions-error"
+        },
+        {
+          "id": "load-me-normal",
+          "title": "我的 · 正常",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "state": "normal"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-me-normal"
+        },
+        {
+          "id": "load-me-loading",
+          "title": "我的 · 加载中",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "state": "loading"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-me-loading"
+        },
+        {
+          "id": "load-me-error",
+          "title": "我的 · 加载失败",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "state": "error"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-me-error"
+        },
+        {
+          "id": "load-me-empty",
+          "title": "我的 · 空态",
+          "condition": "评审区切换当前页状态",
+          "display": "对应加载、错误重试或空态入口；正常态显示内容。",
+          "action": "正常态浏览；异常态点重试／刷新",
+          "after": "只重载当前内容，不创建生成任务。",
+          "preserve": "已有草稿、任务、收藏不因内容错误清除。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-me-empty"
+        },
+        {
+          "id": "load-refresh-failed",
+          "title": "刷新失败保留旧内容",
+          "condition": "已有内容，画板外勾选下一次刷新失败",
+          "display": "刷新中提示；失败后原内容保留。",
+          "action": "点击画板外刷新当前页面",
+          "after": "可继续浏览或再次刷新。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "home",
+            "tab": "discover",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "勾选「下一次刷新失败」，点击「刷新当前页面」。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=load-refresh-failed"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "素材模板详情",
+      "purpose": "了解模板效果，收藏并以相同配置开始。",
+      "flow": "素材卡 → 模板详情 → 开始创作 → 带入图片、描述与参数。",
+      "source": [
+        "commerce-flow.js",
+        "commerce-data.js"
+      ],
+      "states": [
+        {
+          "id": "detail-c-skin",
+          "title": "一瓶精华的晨间出场",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-c-skin"
+        },
+        {
+          "id": "detail-c-coffee",
+          "title": "打工人的第一杯咖啡",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-coffee",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-c-coffee"
+        },
+        {
+          "id": "detail-c-perfume",
+          "title": "把香气拍成一段故事",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-perfume",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-c-perfume"
+        },
+        {
+          "id": "detail-c-shoe",
+          "title": "出门前的最后一秒",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-shoe",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-c-shoe"
+        },
+        {
+          "id": "detail-c-chair",
+          "title": "一把椅子的居家时光",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-chair",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-c-chair"
+        },
+        {
+          "id": "detail-c-beauty",
+          "title": "化妆包里有什么",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-beauty",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-beauty"
+        },
+        {
+          "id": "detail-c-tea",
+          "title": "藏在街角的一杯茶",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-tea",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-tea"
+        },
+        {
+          "id": "detail-c-bag",
+          "title": "通勤包的收纳秘密",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-bag",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-bag"
+        },
+        {
+          "id": "detail-c-short",
+          "title": "下班后的便利店",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-short",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-short"
+        },
+        {
+          "id": "detail-c-novel",
+          "title": "重逢在雨夜",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-novel",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-novel"
+        },
+        {
+          "id": "detail-c-text",
+          "title": "写一句话，拍一段日常",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-text",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-text"
+        },
+        {
+          "id": "detail-c-image",
+          "title": "让静物有了镜头感",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-image",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-image"
+        },
+        {
+          "id": "detail-c-fun",
+          "title": "今天的主角是咖啡",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-fun",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-fun"
+        },
+        {
+          "id": "detail-c-dance",
+          "title": "让照片跟上节拍",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-dance",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-dance"
+        },
+        {
+          "id": "detail-c-portrait",
+          "title": "周末的光",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-portrait",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-portrait"
+        },
+        {
+          "id": "detail-c-id",
+          "title": "新的开始",
+          "condition": "从具体素材卡进入",
+          "display": "封面示意、模板名称与信息展开；支持类目有开始创作。",
+          "action": "开始创作／收藏／返回",
+          "after": "制作页带入本模板图片、描述、模型、时长、比例、配音、字幕；返回来源列表。",
+          "preserve": "后续修改属于独立draft；不写回模板定义。",
+          "cancel": "取消收藏即时更新；写入失败提示；不支持类型说明范围。",
+          "query": {
+            "surface": "flow",
+            "id": "c-id",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "该分类素材可浏览；当前详情仍复用带货配置，不代表该类型产出规则已确定。",
+          "prototype": "查看.html?state=detail-c-id"
+        },
+        {
+          "id": "detail-info",
+          "title": "展开模板说明",
+          "condition": "模板详情",
+          "display": "点击折叠说明查看可替换对象、镜头安排与规格。",
+          "action": "再次点击说明收起",
+          "after": "留在详情。",
+          "preserve": "保留当前资料及来源位置。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "id": "c-coffee",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "info",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-info"
+        },
+        {
+          "id": "detail-favorite",
+          "title": "收藏与取消收藏",
+          "condition": "模板详情",
+          "display": "星形收藏按钮显示选中状态并即时提示。",
+          "action": "点击星形按钮",
+          "after": "同步我的收藏；再次点击取消。",
+          "preserve": "按模板ID去重，与生成任务独立。",
+          "cancel": "存储失败不假报成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "template",
+            "stage": "detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=detail-favorite"
+        }
+      ]
+    },
+    {
+      "id": "make-selling",
+      "title": "视频带货制作",
+      "purpose": "输入一张参考图片和视频描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-selling-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-skin"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-selling-empty"
+        },
+        {
+          "id": "make-selling-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-skin"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-selling-ready"
+        },
+        {
+          "id": "make-selling-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-skin"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-selling-settings"
+        },
+        {
+          "id": "make-selling-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-skin",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-selling-running"
+        },
+        {
+          "id": "make-selling-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-skin",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-selling-failed"
+        },
+        {
+          "id": "make-selling-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-skin",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-selling-done"
+        }
+      ]
+    },
+    {
+      "id": "make-drama",
+      "title": "剧情带货制作",
+      "purpose": "输入一张参考图片和视频描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-drama-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-coffee"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-drama-empty"
+        },
+        {
+          "id": "make-drama-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-coffee"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-drama-ready"
+        },
+        {
+          "id": "make-drama-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "id": "c-coffee"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-drama-settings"
+        },
+        {
+          "id": "make-drama-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-coffee",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-drama-running"
+        },
+        {
+          "id": "make-drama-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-coffee",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-drama-failed"
+        },
+        {
+          "id": "make-drama-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "id": "c-coffee",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-drama-done"
+        }
+      ]
+    },
+    {
+      "id": "make-store-video",
+      "title": "探店视频制作",
+      "purpose": "输入一张参考图片和探店描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-store-video-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "store-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-store-video-empty"
+        },
+        {
+          "id": "make-store-video-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "store-video"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-store-video-ready"
+        },
+        {
+          "id": "make-store-video-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "store-video"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-store-video-settings"
+        },
+        {
+          "id": "make-store-video-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "store-video",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-store-video-running"
+        },
+        {
+          "id": "make-store-video-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "store-video",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-store-video-failed"
+        },
+        {
+          "id": "make-store-video-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "store-video",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-store-video-done"
+        }
+      ]
+    },
+    {
+      "id": "make-text-video",
+      "title": "文生视频制作",
+      "purpose": "输入画面描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-text-video-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传（不适用）；填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "text-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-text-video-empty"
+        },
+        {
+          "id": "make-text-video-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "text-video"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-text-video-ready"
+        },
+        {
+          "id": "make-text-video-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "text-video"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-text-video-settings"
+        },
+        {
+          "id": "make-text-video-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "text-video",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-text-video-running"
+        },
+        {
+          "id": "make-text-video-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "text-video",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-text-video-failed"
+        },
+        {
+          "id": "make-text-video-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "text-video",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-text-video-done"
+        }
+      ]
+    },
+    {
+      "id": "make-product-detail",
+      "title": "电商详情页制作",
+      "purpose": "输入一张参考图片和详情页描述，生成图片。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-product-detail-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "product-detail"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-product-detail-empty"
+        },
+        {
+          "id": "make-product-detail-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成图片",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "product-detail"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-product-detail-ready"
+        },
+        {
+          "id": "make-product-detail-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "product-detail"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-product-detail-settings"
+        },
+        {
+          "id": "make-product-detail-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "product-detail",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-product-detail-running"
+        },
+        {
+          "id": "make-product-detail-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "product-detail",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-product-detail-failed"
+        },
+        {
+          "id": "make-product-detail-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "product-detail",
+            "taskPreview": "done",
+            "resultType": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-product-detail-done"
+        }
+      ]
+    },
+    {
+      "id": "make-creative-poster",
+      "title": "创意海报制作",
+      "purpose": "输入一张参考图片和海报描述，生成图片。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-creative-poster-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "creative-poster"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-creative-poster-empty"
+        },
+        {
+          "id": "make-creative-poster-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成图片",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "creative-poster"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-creative-poster-ready"
+        },
+        {
+          "id": "make-creative-poster-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "creative-poster"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-creative-poster-settings"
+        },
+        {
+          "id": "make-creative-poster-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "creative-poster",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-creative-poster-running"
+        },
+        {
+          "id": "make-creative-poster-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "creative-poster",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-creative-poster-failed"
+        },
+        {
+          "id": "make-creative-poster-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "creative-poster",
+            "taskPreview": "done",
+            "resultType": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-creative-poster-done"
+        }
+      ]
+    },
+    {
+      "id": "make-novel-video",
+      "title": "小说推文制作",
+      "purpose": "输入小说内容与要求，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-novel-video-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传（不适用）；填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "novel-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-novel-video-empty"
+        },
+        {
+          "id": "make-novel-video-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "novel-video"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-novel-video-ready"
+        },
+        {
+          "id": "make-novel-video-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "novel-video"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-novel-video-settings"
+        },
+        {
+          "id": "make-novel-video-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "novel-video",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-novel-video-running"
+        },
+        {
+          "id": "make-novel-video-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "novel-video",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-novel-video-failed"
+        },
+        {
+          "id": "make-novel-video-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "novel-video",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-novel-video-done"
+        }
+      ]
+    },
+    {
+      "id": "make-image-video",
+      "title": "图生视频制作",
+      "purpose": "输入一张参考图片和动态描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-image-video-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "image-video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-image-video-empty"
+        },
+        {
+          "id": "make-image-video-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "image-video"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-image-video-ready"
+        },
+        {
+          "id": "make-image-video-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "image-video"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-image-video-settings"
+        },
+        {
+          "id": "make-image-video-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "image-video",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-image-video-running"
+        },
+        {
+          "id": "make-image-video-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "image-video",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-image-video-failed"
+        },
+        {
+          "id": "make-image-video-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "image-video",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-image-video-done"
+        }
+      ]
+    },
+    {
+      "id": "make-ai-comic",
+      "title": "AI漫剧制作",
+      "purpose": "输入剧情与画风，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-ai-comic-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传（不适用）；填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-comic"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-comic-empty"
+        },
+        {
+          "id": "make-ai-comic-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-comic"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-comic-ready"
+        },
+        {
+          "id": "make-ai-comic-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-comic"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-comic-settings"
+        },
+        {
+          "id": "make-ai-comic-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-comic",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-ai-comic-running"
+        },
+        {
+          "id": "make-ai-comic-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-comic",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-comic-failed"
+        },
+        {
+          "id": "make-ai-comic-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-comic",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-comic-done"
+        }
+      ]
+    },
+    {
+      "id": "make-ai-portrait",
+      "title": "AI写真制作",
+      "purpose": "输入一张参考图片和写真描述，生成图片。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-ai-portrait-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-portrait"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-portrait-empty"
+        },
+        {
+          "id": "make-ai-portrait-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成图片",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-portrait"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-portrait-ready"
+        },
+        {
+          "id": "make-ai-portrait-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "ai-portrait"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-portrait-settings"
+        },
+        {
+          "id": "make-ai-portrait-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-portrait",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-ai-portrait-running"
+        },
+        {
+          "id": "make-ai-portrait-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-portrait",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-portrait-failed"
+        },
+        {
+          "id": "make-ai-portrait-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "ai-portrait",
+            "taskPreview": "done",
+            "resultType": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-ai-portrait-done"
+        }
+      ]
+    },
+    {
+      "id": "make-photo-edit",
+      "title": "照片编辑制作",
+      "purpose": "输入一张参考图片和编辑要求，生成图片。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-photo-edit-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "photo-edit"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-photo-edit-empty"
+        },
+        {
+          "id": "make-photo-edit-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成图片",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "photo-edit"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-photo-edit-ready"
+        },
+        {
+          "id": "make-photo-edit-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "photo-edit"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-photo-edit-settings"
+        },
+        {
+          "id": "make-photo-edit-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "photo-edit",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-photo-edit-running"
+        },
+        {
+          "id": "make-photo-edit-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "photo-edit",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-photo-edit-failed"
+        },
+        {
+          "id": "make-photo-edit-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "photo-edit",
+            "taskPreview": "done",
+            "resultType": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-photo-edit-done"
+        }
+      ]
+    },
+    {
+      "id": "make-sing-dance",
+      "title": "唱歌跳舞制作",
+      "purpose": "输入一张参考图片和表演描述，生成视频。",
+      "flow": "空白功能入口／模板带入 → 修改资料与设置 → 使用须知 → 提交 → 任务 → 结果。",
+      "source": [
+        "commerce-functions.js",
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "make-sing-dance-empty",
+          "title": "功能入口 · 空白配置",
+          "condition": "从功能总入口进入",
+          "display": "不带入旧图片、描述与旧模板参数；显示本功能字段和默认设置。",
+          "action": "上传图片并填写描述",
+          "after": "满足必填后生成按钮启用。",
+          "preserve": "每次新入口建立新草稿；刷新同draft恢复。",
+          "cancel": "输入未齐按钮禁用；不创建任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "sing-dance"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-sing-dance-empty"
+        },
+        {
+          "id": "make-sing-dance-ready",
+          "title": "资料齐备",
+          "condition": "填写必填资料",
+          "display": "生成按钮启用；图片类没有视频时长、配音。",
+          "action": "点击生成视频",
+          "after": "首次打开须知；已同意则提交。",
+          "preserve": "参数与输入保存当前草稿。",
+          "cancel": "取消不提交、不覆盖原数据；失败给出提示并允许重试。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "sing-dance"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-sing-dance-ready"
+        },
+        {
+          "id": "make-sing-dance-settings",
+          "title": "参数选择",
+          "condition": "资料页",
+          "display": "视频模型、5/10/15秒、480P/720P、五种比例、配音；图片模型演示、1K/2K、比例。模板字幕配置保留，但当前制作设置没有独立字幕选择器，图片张数也未外展。",
+          "action": "展开设置并点击参数；单选后保存并收起",
+          "after": "参数回显；不立即提交。",
+          "preserve": "只改当前草稿对应字段。",
+          "cancel": "点击遮罩／关闭／Esc／下拖超过60px关闭；未选不改值。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "product",
+            "function": "sing-dance"
+          },
+          "setup": "setting",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-sing-dance-settings"
+        },
+        {
+          "id": "make-sing-dance-running",
+          "title": "生成中",
+          "condition": "提交成功且任务未结束",
+          "display": "视频5–10秒预计约4分钟，15秒约6分钟；图片显示正在打磨画面。可继续探索。",
+          "action": "继续探索或等待",
+          "after": "完成／失败后在我的找回对应任务。",
+          "preserve": "任务快照不受后续草稿修改影响。",
+          "cancel": "重复生成打开原进行中任务；退出不取消任务。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "sing-dance",
+            "taskPreview": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "演示约8秒结算；显示预计时长是用户给定业务预期，非真实服务SLA。",
+          "prototype": "查看.html?state=make-sing-dance-running"
+        },
+        {
+          "id": "make-sing-dance-failed",
+          "title": "生成失败",
+          "condition": "任务明确失败",
+          "display": "素材模板有蒙版，文案「这次生成失败了／未扣除积分，调整后再试一次吧～」，操作区单独显示。",
+          "action": "调整后重新生成／继续探索",
+          "after": "恢复原输入为编辑副本；重新提交创建新任务，保留原失败任务。",
+          "preserve": "图片、描述和参数恢复；旧记录不覆盖。",
+          "cancel": "失败不扣积分为用户确认要求；真实退费、计费服务待接。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "sing-dance",
+            "taskPreview": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-sing-dance-failed"
+        },
+        {
+          "id": "make-sing-dance-done",
+          "title": "生成完成",
+          "condition": "任务成功",
+          "display": "视频播放器／图片完整预览；底部再制作一个与保存；顶部无下载按钮。",
+          "action": "播放、保存或再制作一个",
+          "after": "保存发起浏览器下载；再制作一个新建空白草稿。",
+          "preserve": "完成作品和旧任务保留。",
+          "cancel": "下载失败仅重试保存，不重新生成；示例标签保留。",
+          "query": {
+            "surface": "flow",
+            "entry": "all-functions",
+            "stage": "task",
+            "function": "sing-dance",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=make-sing-dance-done"
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "title": "制作页图片与描述",
+      "purpose": "在同一配置页准备可提交资料，避免误覆盖。",
+      "flow": "上传／替换 → 描述 → AI优化 → 设置 → 提交。",
+      "source": [
+        "commerce-flow.js"
+      ],
+      "states": [
+        {
+          "id": "input-upload",
+          "title": "上传／替换图片",
+          "condition": "图片类功能",
+          "display": "空态上传入口；有图完整适配相框，底部渐变蒙版显示点击替换。",
+          "action": "点图片直接调系统文件选择器",
+          "after": "读取成功替换当前图，其余描述和参数保留。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-upload"
+        },
+        {
+          "id": "input-remove",
+          "title": "删除图片",
+          "condition": "已有图片",
+          "display": "相框右上角独立垃圾桶按钮。",
+          "action": "点击删除",
+          "after": "仅移除当前图；必填缺失，生成禁用。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-remove"
+        },
+        {
+          "id": "input-reading",
+          "title": "图片读取中",
+          "condition": "选择有效图片后",
+          "display": "上传位显示读取中，暂禁用重复上传／提交。",
+          "action": "等待完成",
+          "after": "成功更新图，失败保留原图并提示。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "",
+          "steps": "按上述动作操作。读取中为瞬时状态，需实际选图触发。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-reading"
+        },
+        {
+          "id": "input-invalid",
+          "title": "格式、大小及解码失败",
+          "condition": "非JPG/PNG/WebP、超过5MB或损坏",
+          "display": "轻提示错误；不替换原图。",
+          "action": "换有效图片重试",
+          "after": "恢复可上传。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "",
+          "steps": "按上述动作操作。读取中为瞬时状态，需实际选图触发。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-invalid"
+        },
+        {
+          "id": "input-text",
+          "title": "视频描述与计数",
+          "condition": "配置页面",
+          "display": "描述框、实时字数、AI优化、复制、清空图标。",
+          "action": "输入文本，通常300字上限；从对话带入按500字或原长上限",
+          "after": "输入即时保存；生成可用性随必填变化。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-text"
+        },
+        {
+          "id": "input-copy",
+          "title": "复制描述",
+          "condition": "有描述",
+          "display": "复制图标。",
+          "action": "点击复制",
+          "after": "成功提示已复制；失败提示长按复制。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-copy"
+        },
+        {
+          "id": "input-clear",
+          "title": "清空与撤销",
+          "condition": "有描述",
+          "display": "清空后按钮改撤销。",
+          "action": "清空，再点击撤销",
+          "after": "只清描述，图片参数保留；已有新文字不允许撤销覆盖。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ready",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-clear"
+        },
+        {
+          "id": "input-sample",
+          "title": "示例资料回填",
+          "condition": "点击热门示例",
+          "display": "有编辑内容时显示替换确认：图片、描述、参数一起替换。",
+          "action": "确认选用／保留当前",
+          "after": "确认后回填该示例；取消保留全部原资料。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "sample",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-sample"
+        },
+        {
+          "id": "input-ai",
+          "title": "AI优化面板",
+          "condition": "点击AI优化",
+          "display": "底部面板显示可编辑建议、重新生成、采用。",
+          "action": "编辑建议后采用",
+          "after": "仅采用时写回原描述；主体资料变了则提示重新优化。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ai",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-ai"
+        },
+        {
+          "id": "input-ai-cancel",
+          "title": "取消优化",
+          "condition": "优化面板打开",
+          "display": "关闭按钮、遮罩与Esc。",
+          "action": "关闭／重新生成",
+          "after": "关闭不覆盖原描述；重新生成替换建议草稿。",
+          "preserve": "原图在有效新图读取并保存成功前保留；描述与参数独立保存。",
+          "cancel": "取消文件选择不改资料；本机保存失败提示，不显示假成功。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "ai",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=input-ai-cancel"
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "须知、提交与任务对象",
+      "purpose": "区分准备、未提交、任务运行及已完成，防止重复提交。",
+      "flow": "必填检查 → 首次须知 → 提交中 → 生成中／提交失败。",
+      "source": [
+        "commerce-flow.js",
+        "commerce-tasks.js"
+      ],
+      "states": [
+        {
+          "id": "submit-consent",
+          "title": "首次使用须知",
+          "condition": "当前服务范围未同意",
+          "display": "说明图片、文字、设置将用于第三方AI处理。",
+          "action": "同意并生成／取消",
+          "after": "同意后继续提交；取消留配置页，任务未创建。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "consent",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=submit-consent"
+        },
+        {
+          "id": "submit-submitting",
+          "title": "提交中与防重复",
+          "condition": "同意后约650ms演示提交",
+          "display": "生成按钮忙碌，页面主要控件不可操作。",
+          "action": "等待提交结果",
+          "after": "一次成功只建一个任务；已有进行中任务则打开原任务。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=submit-submitting"
+        },
+        {
+          "id": "submit-submit-failed",
+          "title": "提交失败 · 尚无任务",
+          "condition": "画板外选择提交反馈失败",
+          "display": "提示提交失败、尚未创建任务，资料保留。",
+          "action": "再次点击生成",
+          "after": "重试提交；不制造失败作品卡。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "submit-failed",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=submit-submit-failed"
+        },
+        {
+          "id": "submit-missing-task",
+          "title": "任务丢失",
+          "condition": "任务ID不存在",
+          "display": "没有找到该任务与返回我的作品。",
+          "action": "返回我的作品",
+          "after": "列表重新选择；不能猜测成功或失败。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "missing-task",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=submit-missing-task"
+        },
+        {
+          "id": "submit-storage",
+          "title": "本机存储读写失败",
+          "condition": "损坏记录、空间不足、浏览器限制",
+          "display": "提示无法读取或保存；不覆盖已有任务。",
+          "action": "重新读取或释放空间后重试",
+          "after": "可恢复时继续；禁止把读失败当空列表清空。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "",
+          "steps": "存储异常需在隔离测试环境模拟，避免破坏日常浏览记录。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=submit-storage"
+        },
+        {
+          "id": "submit-unknown",
+          "title": "结果未知／暂未更新",
+          "condition": "服务状态未能确定",
+          "display": "继续保持进行中，不改成明确失败。",
+          "action": "稍后重查／返回列表",
+          "after": "只有明确结果更新任务状态。",
+          "preserve": "草稿、任务、结果为不同对象；任务保存提交时快照。",
+          "cancel": "须知取消无任务；提交异常不扣演示费用；服务超时的重查、幂等策略仍待真实接入。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "entry": "direct-commerce",
+            "stage": "product"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "结果未知的真实接口、超时阈值、重查和多端幂等未定义，当前仅将旧unknown归一为running。",
+          "prototype": "查看.html?state=submit-unknown"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "结果操作与离页恢复",
+      "purpose": "让作品可保存、失败可调整，离页不丢制作。",
+      "flow": "任务 → 我的作品 → 对应结果；保存失败只重试下载。",
+      "source": [
+        "commerce-flow.js",
+        "commerce-tasks.js"
+      ],
+      "states": [
+        {
+          "id": "results-play",
+          "title": "视频播放",
+          "condition": "对应任务状态为done",
+          "display": "系统播放器，播放进度与声音控件。",
+          "action": "点击播放／暂停",
+          "after": "留在当前结果。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-play"
+        },
+        {
+          "id": "results-play-error",
+          "title": "视频加载失败",
+          "condition": "对应任务状态为done",
+          "display": "不能播放时显示重新加载。",
+          "action": "点击重新加载",
+          "after": "仅重新拉取媒体，不新建任务。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "media-error",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-play-error"
+        },
+        {
+          "id": "results-zoom",
+          "title": "图片放大",
+          "condition": "对应任务状态为done",
+          "display": "图片结果可点开全屏完整预览。",
+          "action": "点击图片；关闭／Esc",
+          "after": "返回原结果并恢复焦点。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "photo"
+          },
+          "setup": "zoom",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-zoom"
+        },
+        {
+          "id": "results-save",
+          "title": "保存中／保存成功",
+          "condition": "对应任务状态为done",
+          "display": "保存按钮忙碌，随后提示已发起浏览器下载。",
+          "action": "点击保存",
+          "after": "文件进入浏览器下载列表；示例文件名称标示例。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-save"
+        },
+        {
+          "id": "results-save-error",
+          "title": "保存失败",
+          "condition": "对应任务状态为done",
+          "display": "下载失败反馈，结果仍可看。",
+          "action": "重试保存",
+          "after": "恢复下载；不扣费、不重新生成。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "save-error",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-save-error"
+        },
+        {
+          "id": "results-retry",
+          "title": "失败资料恢复",
+          "condition": "对应任务状态为failed",
+          "display": "失败画面与独立操作区。",
+          "action": "点击调整后重新生成",
+          "after": "新编辑副本恢复输入，旧失败记录保留。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "failed",
+            "resultType": "video"
+          },
+          "setup": "recover",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-retry"
+        },
+        {
+          "id": "results-remake",
+          "title": "再制作一个",
+          "condition": "对应任务状态为done",
+          "display": "成功页底部次按钮。",
+          "action": "再制作一个",
+          "after": "新草稿空白开始，原作品保留。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "done",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-remake"
+        },
+        {
+          "id": "results-leave",
+          "title": "继续探索与返回",
+          "condition": "对应任务状态为running",
+          "display": "生成中可以离开。",
+          "action": "继续探索／返回我的作品",
+          "after": "模板任务去带货或我的；功能任务回校验后的来源；来源无效使用兜底。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "running",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=results-leave"
+        },
+        {
+          "id": "results-notice",
+          "title": "离页完成／失败提醒",
+          "condition": "对应任务状态为running",
+          "display": "不在任务详情时顶部提醒。",
+          "action": "点击对应提醒",
+          "after": "进入相应任务，已查看后确认已读。",
+          "preserve": "任务ID和来源关联保留，离页不取消生成。",
+          "cancel": "保存超时20秒可重试；媒体失败不等于生成失败。",
+          "query": {
+            "surface": "flow",
+            "id": "c-skin",
+            "stage": "task",
+            "taskPreview": "running",
+            "resultType": "video"
+          },
+          "setup": "",
+          "steps": "在画板外「完成提醒演示」选择结果并离页，等待提醒。",
+          "level": "当前原型行为",
+          "gap": "多任务同时完成提醒优先级与正式系统通知未定。",
+          "prototype": "查看.html?state=results-notice"
+        }
+      ]
+    },
+    {
+      "id": "chat-general",
+      "title": "自由创作",
+      "purpose": "在当前会话内完成素材输入到生成结果，不跳独立制作页。",
+      "flow": "输入想法与图片 → 准备中 → 首次须知 → 会话任务卡 → 结果或失败调整。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-chat-generation.js"
+      ],
+      "states": [
+        {
+          "id": "chat-general-empty",
+          "title": "初始／空输入",
+          "condition": "新会话",
+          "display": "功能引导、建议、上传与底部输入框；无字不能发送。",
+          "action": "输入描述或点建议",
+          "after": "只填入，不自动提交。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-empty"
+        },
+        {
+          "id": "chat-general-missing",
+          "title": "发送后缺图",
+          "condition": "有文字无图片",
+          "display": "原要求以用户消息保留，助手提供上传入口。",
+          "action": "点击上传",
+          "after": "直接选图并编辑后继续。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "missing"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-missing"
+        },
+        {
+          "id": "chat-general-ready",
+          "title": "图片与文字齐备",
+          "condition": "已上传或试用示例",
+          "display": "素材卡在初始区／输入区，参数可改。",
+          "action": "发送",
+          "after": "保存消息，收起过期素材卡，进入准备。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-ready"
+        },
+        {
+          "id": "chat-general-busy",
+          "title": "准备中",
+          "condition": "发送资料齐备",
+          "display": "正在准备图片／视频；不会出现脚本确认页或跳出会话。",
+          "action": "等待",
+          "after": "自动打开首次须知或创建任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "busy"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-busy"
+        },
+        {
+          "id": "chat-general-consent",
+          "title": "首次使用须知",
+          "condition": "准备好且未同意",
+          "display": "会话上方须知。",
+          "action": "取消／同意",
+          "after": "取消保留资料；同意后当前会话内生成。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "consent"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-consent"
+        },
+        {
+          "id": "chat-general-running",
+          "title": "会话生成中",
+          "condition": "有进行中任务",
+          "display": "同一消息后展示参考图与任务卡；发送及参数防重复。",
+          "action": "离页后从历史返回",
+          "after": "原任务继续，同一会话恢复结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-general-running"
+        },
+        {
+          "id": "chat-general-done",
+          "title": "会话生成完成",
+          "condition": "任务成功",
+          "display": "图片可放大；视频可播放；保存与再做一个。",
+          "action": "保存／再做一个",
+          "after": "保存样例或恢复可编辑输入，不删除旧结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "done"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-done"
+        },
+        {
+          "id": "chat-general-failed",
+          "title": "会话生成失败",
+          "condition": "任务明确失败",
+          "display": "失败消息及调整后重试。",
+          "action": "调整后重试",
+          "after": "原图、描述、参数填回当前输入；再次发送新任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-general-failed"
+        },
+        {
+          "id": "chat-general-config",
+          "title": "会话参数选择",
+          "condition": "发送前",
+          "display": "输入框下参数标签，点击在输入框上方展开选项。",
+          "action": "单选参数",
+          "after": "即时保存并收起；不发送消息。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "config"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-config"
+        },
+        {
+          "id": "chat-general-library",
+          "title": "历史右侧栏",
+          "condition": "点击顶部右侧历史图标",
+          "display": "右侧抽屉与左侧遮罩，按功能筛选历史。",
+          "action": "点击会话／关闭",
+          "after": "恢复该会话消息与任务；关闭留原会话。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "library"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-general-library"
+        }
+      ]
+    },
+    {
+      "id": "chat-selling",
+      "title": "视频卖货对话",
+      "purpose": "在当前会话内完成素材输入到生成结果，不跳独立制作页。",
+      "flow": "输入想法与图片 → 准备中 → 首次须知 → 会话任务卡 → 结果或失败调整。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-chat-generation.js"
+      ],
+      "states": [
+        {
+          "id": "chat-selling-empty",
+          "title": "初始／空输入",
+          "condition": "新会话",
+          "display": "功能引导、建议、上传与底部输入框；无字不能发送。",
+          "action": "输入描述或点建议",
+          "after": "只填入，不自动提交。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-empty"
+        },
+        {
+          "id": "chat-selling-missing",
+          "title": "发送后缺图",
+          "condition": "有文字无图片",
+          "display": "原要求以用户消息保留，助手提供上传入口。",
+          "action": "点击上传",
+          "after": "直接选图并编辑后继续。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "missing"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-missing"
+        },
+        {
+          "id": "chat-selling-ready",
+          "title": "图片与文字齐备",
+          "condition": "已上传或试用示例",
+          "display": "素材卡在初始区／输入区，参数可改。",
+          "action": "发送",
+          "after": "保存消息，收起过期素材卡，进入准备。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-ready"
+        },
+        {
+          "id": "chat-selling-busy",
+          "title": "准备中",
+          "condition": "发送资料齐备",
+          "display": "正在准备图片／视频；不会出现脚本确认页或跳出会话。",
+          "action": "等待",
+          "after": "自动打开首次须知或创建任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "busy"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-busy"
+        },
+        {
+          "id": "chat-selling-consent",
+          "title": "首次使用须知",
+          "condition": "准备好且未同意",
+          "display": "会话上方须知。",
+          "action": "取消／同意",
+          "after": "取消保留资料；同意后当前会话内生成。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "consent"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-consent"
+        },
+        {
+          "id": "chat-selling-running",
+          "title": "会话生成中",
+          "condition": "有进行中任务",
+          "display": "同一消息后展示参考图与任务卡；发送及参数防重复。",
+          "action": "离页后从历史返回",
+          "after": "原任务继续，同一会话恢复结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-selling-running"
+        },
+        {
+          "id": "chat-selling-done",
+          "title": "会话生成完成",
+          "condition": "任务成功",
+          "display": "图片可放大；视频可播放；保存与再做一个。",
+          "action": "保存／再做一个",
+          "after": "保存样例或恢复可编辑输入，不删除旧结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "done"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-done"
+        },
+        {
+          "id": "chat-selling-failed",
+          "title": "会话生成失败",
+          "condition": "任务明确失败",
+          "display": "失败消息及调整后重试。",
+          "action": "调整后重试",
+          "after": "原图、描述、参数填回当前输入；再次发送新任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-selling-failed"
+        },
+        {
+          "id": "chat-selling-config",
+          "title": "会话参数选择",
+          "condition": "发送前",
+          "display": "输入框下参数标签，点击在输入框上方展开选项。",
+          "action": "单选参数",
+          "after": "即时保存并收起；不发送消息。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "config"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-config"
+        },
+        {
+          "id": "chat-selling-library",
+          "title": "历史右侧栏",
+          "condition": "点击顶部右侧历史图标",
+          "display": "右侧抽屉与左侧遮罩，按功能筛选历史。",
+          "action": "点击会话／关闭",
+          "after": "恢复该会话消息与任务；关闭留原会话。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "library"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-selling-library"
+        }
+      ]
+    },
+    {
+      "id": "chat-drama",
+      "title": "剧情带货对话",
+      "purpose": "在当前会话内完成素材输入到生成结果，不跳独立制作页。",
+      "flow": "输入想法与图片 → 准备中 → 首次须知 → 会话任务卡 → 结果或失败调整。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-chat-generation.js"
+      ],
+      "states": [
+        {
+          "id": "chat-drama-empty",
+          "title": "初始／空输入",
+          "condition": "新会话",
+          "display": "功能引导、建议、上传与底部输入框；无字不能发送。",
+          "action": "输入描述或点建议",
+          "after": "只填入，不自动提交。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-empty"
+        },
+        {
+          "id": "chat-drama-missing",
+          "title": "发送后缺图",
+          "condition": "有文字无图片",
+          "display": "原要求以用户消息保留，助手提供上传入口。",
+          "action": "点击上传",
+          "after": "直接选图并编辑后继续。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "missing"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-missing"
+        },
+        {
+          "id": "chat-drama-ready",
+          "title": "图片与文字齐备",
+          "condition": "已上传或试用示例",
+          "display": "素材卡在初始区／输入区，参数可改。",
+          "action": "发送",
+          "after": "保存消息，收起过期素材卡，进入准备。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-ready"
+        },
+        {
+          "id": "chat-drama-busy",
+          "title": "准备中",
+          "condition": "发送资料齐备",
+          "display": "正在准备图片／视频；不会出现脚本确认页或跳出会话。",
+          "action": "等待",
+          "after": "自动打开首次须知或创建任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "busy"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-busy"
+        },
+        {
+          "id": "chat-drama-consent",
+          "title": "首次使用须知",
+          "condition": "准备好且未同意",
+          "display": "会话上方须知。",
+          "action": "取消／同意",
+          "after": "取消保留资料；同意后当前会话内生成。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "consent"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-consent"
+        },
+        {
+          "id": "chat-drama-running",
+          "title": "会话生成中",
+          "condition": "有进行中任务",
+          "display": "同一消息后展示参考图与任务卡；发送及参数防重复。",
+          "action": "离页后从历史返回",
+          "after": "原任务继续，同一会话恢复结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-drama-running"
+        },
+        {
+          "id": "chat-drama-done",
+          "title": "会话生成完成",
+          "condition": "任务成功",
+          "display": "图片可放大；视频可播放；保存与再做一个。",
+          "action": "保存／再做一个",
+          "after": "保存样例或恢复可编辑输入，不删除旧结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "done"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-done"
+        },
+        {
+          "id": "chat-drama-failed",
+          "title": "会话生成失败",
+          "condition": "任务明确失败",
+          "display": "失败消息及调整后重试。",
+          "action": "调整后重试",
+          "after": "原图、描述、参数填回当前输入；再次发送新任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-drama-failed"
+        },
+        {
+          "id": "chat-drama-config",
+          "title": "会话参数选择",
+          "condition": "发送前",
+          "display": "输入框下参数标签，点击在输入框上方展开选项。",
+          "action": "单选参数",
+          "after": "即时保存并收起；不发送消息。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "config"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-config"
+        },
+        {
+          "id": "chat-drama-library",
+          "title": "历史右侧栏",
+          "condition": "点击顶部右侧历史图标",
+          "display": "右侧抽屉与左侧遮罩，按功能筛选历史。",
+          "action": "点击会话／关闭",
+          "after": "恢复该会话消息与任务；关闭留原会话。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "drama",
+            "chatState": "library"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-drama-library"
+        }
+      ]
+    },
+    {
+      "id": "chat-portrait",
+      "title": "AI写真对话",
+      "purpose": "在当前会话内完成素材输入到生成结果，不跳独立制作页。",
+      "flow": "输入想法与图片 → 准备中 → 首次须知 → 会话任务卡 → 结果或失败调整。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-chat-generation.js"
+      ],
+      "states": [
+        {
+          "id": "chat-portrait-empty",
+          "title": "初始／空输入",
+          "condition": "新会话",
+          "display": "功能引导、建议、上传与底部输入框；无字不能发送。",
+          "action": "输入描述或点建议",
+          "after": "只填入，不自动提交。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-empty"
+        },
+        {
+          "id": "chat-portrait-missing",
+          "title": "发送后缺图",
+          "condition": "有文字无图片",
+          "display": "原要求以用户消息保留，助手提供上传入口。",
+          "action": "点击上传",
+          "after": "直接选图并编辑后继续。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "missing"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-missing"
+        },
+        {
+          "id": "chat-portrait-ready",
+          "title": "图片与文字齐备",
+          "condition": "已上传或试用示例",
+          "display": "素材卡在初始区／输入区，参数可改。",
+          "action": "发送",
+          "after": "保存消息，收起过期素材卡，进入准备。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-ready"
+        },
+        {
+          "id": "chat-portrait-busy",
+          "title": "准备中",
+          "condition": "发送资料齐备",
+          "display": "正在准备图片／视频；不会出现脚本确认页或跳出会话。",
+          "action": "等待",
+          "after": "自动打开首次须知或创建任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "busy"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-busy"
+        },
+        {
+          "id": "chat-portrait-consent",
+          "title": "首次使用须知",
+          "condition": "准备好且未同意",
+          "display": "会话上方须知。",
+          "action": "取消／同意",
+          "after": "取消保留资料；同意后当前会话内生成。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "consent"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-consent"
+        },
+        {
+          "id": "chat-portrait-running",
+          "title": "会话生成中",
+          "condition": "有进行中任务",
+          "display": "同一消息后展示参考图与任务卡；发送及参数防重复。",
+          "action": "离页后从历史返回",
+          "after": "原任务继续，同一会话恢复结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-portrait-running"
+        },
+        {
+          "id": "chat-portrait-done",
+          "title": "会话生成完成",
+          "condition": "任务成功",
+          "display": "图片可放大；视频可播放；保存与再做一个。",
+          "action": "保存／再做一个",
+          "after": "保存样例或恢复可编辑输入，不删除旧结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "done"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-done"
+        },
+        {
+          "id": "chat-portrait-failed",
+          "title": "会话生成失败",
+          "condition": "任务明确失败",
+          "display": "失败消息及调整后重试。",
+          "action": "调整后重试",
+          "after": "原图、描述、参数填回当前输入；再次发送新任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-portrait-failed"
+        },
+        {
+          "id": "chat-portrait-config",
+          "title": "会话参数选择",
+          "condition": "发送前",
+          "display": "输入框下参数标签，点击在输入框上方展开选项。",
+          "action": "单选参数",
+          "after": "即时保存并收起；不发送消息。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "config"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-config"
+        },
+        {
+          "id": "chat-portrait-library",
+          "title": "历史右侧栏",
+          "condition": "点击顶部右侧历史图标",
+          "display": "右侧抽屉与左侧遮罩，按功能筛选历史。",
+          "action": "点击会话／关闭",
+          "after": "恢复该会话消息与任务；关闭留原会话。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "portrait",
+            "chatState": "library"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-portrait-library"
+        }
+      ]
+    },
+    {
+      "id": "chat-photoedit",
+      "title": "照片编辑对话",
+      "purpose": "在当前会话内完成素材输入到生成结果，不跳独立制作页。",
+      "flow": "输入想法与图片 → 准备中 → 首次须知 → 会话任务卡 → 结果或失败调整。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-chat-generation.js"
+      ],
+      "states": [
+        {
+          "id": "chat-photoedit-empty",
+          "title": "初始／空输入",
+          "condition": "新会话",
+          "display": "功能引导、建议、上传与底部输入框；无字不能发送。",
+          "action": "输入描述或点建议",
+          "after": "只填入，不自动提交。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-empty"
+        },
+        {
+          "id": "chat-photoedit-missing",
+          "title": "发送后缺图",
+          "condition": "有文字无图片",
+          "display": "原要求以用户消息保留，助手提供上传入口。",
+          "action": "点击上传",
+          "after": "直接选图并编辑后继续。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "missing"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-missing"
+        },
+        {
+          "id": "chat-photoedit-ready",
+          "title": "图片与文字齐备",
+          "condition": "已上传或试用示例",
+          "display": "素材卡在初始区／输入区，参数可改。",
+          "action": "发送",
+          "after": "保存消息，收起过期素材卡，进入准备。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-ready"
+        },
+        {
+          "id": "chat-photoedit-busy",
+          "title": "准备中",
+          "condition": "发送资料齐备",
+          "display": "正在准备图片／视频；不会出现脚本确认页或跳出会话。",
+          "action": "等待",
+          "after": "自动打开首次须知或创建任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "busy"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-busy"
+        },
+        {
+          "id": "chat-photoedit-consent",
+          "title": "首次使用须知",
+          "condition": "准备好且未同意",
+          "display": "会话上方须知。",
+          "action": "取消／同意",
+          "after": "取消保留资料；同意后当前会话内生成。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "consent"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-consent"
+        },
+        {
+          "id": "chat-photoedit-running",
+          "title": "会话生成中",
+          "condition": "有进行中任务",
+          "display": "同一消息后展示参考图与任务卡；发送及参数防重复。",
+          "action": "离页后从历史返回",
+          "after": "原任务继续，同一会话恢复结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "running"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-photoedit-running"
+        },
+        {
+          "id": "chat-photoedit-done",
+          "title": "会话生成完成",
+          "condition": "任务成功",
+          "display": "图片可放大；视频可播放；保存与再做一个。",
+          "action": "保存／再做一个",
+          "after": "保存样例或恢复可编辑输入，不删除旧结果。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "done"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-done"
+        },
+        {
+          "id": "chat-photoedit-failed",
+          "title": "会话生成失败",
+          "condition": "任务明确失败",
+          "display": "失败消息及调整后重试。",
+          "action": "调整后重试",
+          "after": "原图、描述、参数填回当前输入；再次发送新任务。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "failed"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "对话生成中尚未同步4／6分钟预计时长，失败文案尚未同步“不扣积分”；须统一后再验收。",
+          "prototype": "查看.html?state=chat-photoedit-failed"
+        },
+        {
+          "id": "chat-photoedit-config",
+          "title": "会话参数选择",
+          "condition": "发送前",
+          "display": "输入框下参数标签，点击在输入框上方展开选项。",
+          "action": "单选参数",
+          "after": "即时保存并收起；不发送消息。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "config"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-config"
+        },
+        {
+          "id": "chat-photoedit-library",
+          "title": "历史右侧栏",
+          "condition": "点击顶部右侧历史图标",
+          "display": "右侧抽屉与左侧遮罩，按功能筛选历史。",
+          "action": "点击会话／关闭",
+          "after": "恢复该会话消息与任务；关闭留原会话。",
+          "preserve": "会话按ID保存文字、图、消息、参数和任务关联；准备不等于任务。",
+          "cancel": "选图／编辑取消不覆盖原图；切换退出准备停止准备，不取消已建任务。",
+          "query": {
+            "surface": "agent",
+            "mode": "photoedit",
+            "chatState": "library"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-photoedit-library"
+        }
+      ]
+    },
+    {
+      "id": "chat-actions",
+      "title": "会话输入、示例、新建与历史",
+      "purpose": "管理未提交输入、会话和模板试用，避免串资料。",
+      "flow": "新建／切功能 → 输入与参数 → 示例配置 → 当前会话生成 → 历史恢复。",
+      "source": [
+        "commerce-agent.js",
+        "commerce-creation-gallery.js"
+      ],
+      "states": [
+        {
+          "id": "chat-actions-new",
+          "title": "顶部新建",
+          "condition": "对应会话初始或编辑态",
+          "display": "新建在左、历史在右，两图标中心对齐。",
+          "action": "点击新建",
+          "after": "保留旧会话，建立当前功能新会话。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "new",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-new"
+        },
+        {
+          "id": "chat-actions-mode",
+          "title": "快捷功能切换",
+          "condition": "对应会话初始或编辑态",
+          "display": "聚焦输入区显示快捷功能。",
+          "action": "切换视频卖货／剧情／写真／编辑",
+          "after": "新建对应会话，按入口规则保留未发送文字与图片，不复制旧结果。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "mode",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-mode"
+        },
+        {
+          "id": "chat-actions-suggest",
+          "title": "建议与换一换",
+          "condition": "对应会话初始或编辑态",
+          "display": "推荐描述与方向入口。",
+          "action": "点击建议或换一换",
+          "after": "建议只填输入，用户仍需发送。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "suggest",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-suggest"
+        },
+        {
+          "id": "chat-actions-history",
+          "title": "历史筛选／恢复",
+          "condition": "对应会话初始或编辑态",
+          "display": "右侧历史列表。",
+          "action": "筛选功能并点历史",
+          "after": "恢复消息、图片、未发送文字、参数及关联任务。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "history",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-history"
+        },
+        {
+          "id": "chat-actions-examples",
+          "title": "热门示例列表与配置",
+          "condition": "对应会话初始或编辑态",
+          "display": "初始页横滑示例及全部。",
+          "action": "点示例，查看配置后选用",
+          "after": "已有内容提示覆盖；选用后可继续修改。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "examples",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-examples"
+        },
+        {
+          "id": "chat-actions-gallery",
+          "title": "灵感卡片备选版",
+          "condition": "对应会话初始或编辑态",
+          "display": "分类Tab、中心卡与两侧卡，下方原输入框。",
+          "action": "点试一试",
+          "after": "同时带入示例商品图和要求，待发送。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "gallery",
+          "steps": "灵感卡片版从下方原型链接打开并点击试一试。",
+          "level": "当前原型行为",
+          "gap": "原版和灵感卡片版仍并存，默认采用哪版待用户定稿。",
+          "prototype": "查看.html?state=chat-actions-gallery"
+        },
+        {
+          "id": "chat-actions-remove",
+          "title": "移除商品与配置",
+          "condition": "对应会话初始或编辑态",
+          "display": "有待发送素材",
+          "action": "点击移除",
+          "after": "清除当前商品及配置；不删除已发消息和旧任务。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "ready"
+          },
+          "setup": "remove",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-remove"
+        },
+        {
+          "id": "chat-actions-return",
+          "title": "功能返回与自由创作返回",
+          "condition": "对应会话初始或编辑态",
+          "display": "独立功能对话有返回。",
+          "action": "点击返回",
+          "after": "回创作首页，保留旧会话。",
+          "preserve": "浏览器本机保存；不同功能图片／视频参数分开存。",
+          "cancel": "取消示例覆盖、关闭历史或返回不覆盖旧资料。",
+          "query": {
+            "surface": "agent",
+            "mode": "general",
+            "chatState": "empty"
+          },
+          "setup": "return",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=chat-actions-return"
+        }
+      ]
+    },
+    {
+      "id": "image-edit",
+      "title": "对话图片编辑",
+      "purpose": "确认编辑后才替换会话图片。",
+      "flow": "点击上传 → 系统选图 → 编辑图片 → 完成返回当前会话。",
+      "source": [
+        "commerce-image-editor.js",
+        "commerce-agent.js"
+      ],
+      "states": [
+        {
+          "id": "image-edit-picker",
+          "title": "直接选图",
+          "condition": "对话入口上传",
+          "display": "没有额外上传确认弹层。",
+          "action": "点上传／更换／输入框图片入口",
+          "after": "调用原生文件选择器，选中后进入编辑。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "模板制作页目前直接读取图片，没有此编辑环节；两入口体验差异待统一。",
+          "prototype": "查看.html?state=image-edit-picker"
+        },
+        {
+          "id": "image-edit-ratio",
+          "title": "裁剪比例",
+          "condition": "对话入口上传",
+          "display": "原图、1:1、3:4、9:16。",
+          "action": "点击比例",
+          "after": "中心裁剪预览更新，不写原会话。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-ratio"
+        },
+        {
+          "id": "image-edit-zoom",
+          "title": "缩放",
+          "condition": "对话入口上传",
+          "display": "1至3倍滑杆。",
+          "action": "拖动滑杆",
+          "after": "预览更新；当前不支持拖动图片重新定位。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-zoom"
+        },
+        {
+          "id": "image-edit-rotate",
+          "title": "旋转",
+          "condition": "对话入口上传",
+          "display": "旋转操作。",
+          "action": "点击旋转",
+          "after": "每次90度；保持当前编辑草稿。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-rotate"
+        },
+        {
+          "id": "image-edit-reset",
+          "title": "还原",
+          "condition": "对话入口上传",
+          "display": "还原操作。",
+          "action": "点击还原",
+          "after": "恢复原图比例、角度0和缩放1。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-reset"
+        },
+        {
+          "id": "image-edit-cancel",
+          "title": "取消编辑",
+          "condition": "对话入口上传",
+          "display": "顶部取消或Esc。",
+          "action": "取消",
+          "after": "回原会话，原图片和文字保留。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-cancel"
+        },
+        {
+          "id": "image-edit-done",
+          "title": "完成编辑",
+          "condition": "对话入口上传",
+          "display": "顶部完成。",
+          "action": "点击完成",
+          "after": "本地导出裁剪图并替换会话图。保存失败保持编辑页。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "editor",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-done"
+        },
+        {
+          "id": "image-edit-invalid",
+          "title": "文件异常",
+          "condition": "对话入口上传",
+          "display": "错误格式、超5MB或解码失败提示。",
+          "action": "换有效图",
+          "after": "原资料保留。",
+          "preserve": "编辑前的图片和未发送描述保留，完成后才更新图片。",
+          "cancel": "系统选片取消无改动；存储失败不关闭编辑页。",
+          "query": {
+            "surface": "agent",
+            "mode": "selling",
+            "chatState": "ready"
+          },
+          "setup": "",
+          "steps": "原生选择器需实际点击上传；网页不能预览或代替手机权限状态。",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=image-edit-invalid"
+        }
+      ]
+    },
+    {
+      "id": "me",
+      "title": "我的作品与收藏",
+      "purpose": "统一找回任务和收藏模板，任务三状态混合展示。",
+      "flow": "我的 → 作品与任务／我的收藏 → 任务详情／模板详情。",
+      "source": [
+        "commerce-me.js"
+      ],
+      "states": [
+        {
+          "id": "me-mixed",
+          "title": "三状态混合列表",
+          "condition": "进入我的相应子页",
+          "display": "双列封面、日期、生成中／完成／失败状态，按任务时间倒序。",
+          "action": "点击任务卡",
+          "after": "运行／完成进相应任务；失败从我的进入直接恢复编辑副本。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "mePreview": "1"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-mixed"
+        },
+        {
+          "id": "me-empty",
+          "title": "作品空态",
+          "condition": "进入我的相应子页",
+          "display": "还没有作品与任务、去创作。",
+          "action": "点击去创作",
+          "after": "打开创作助手。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-empty"
+        },
+        {
+          "id": "me-favorites",
+          "title": "收藏列表",
+          "condition": "进入我的相应子页",
+          "display": "模板封面、分类与独立取消收藏图标。",
+          "action": "查看模板／取消收藏",
+          "after": "详情或从列表即时移除。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "meSection": "favorites"
+          },
+          "setup": "favorites",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-favorites"
+        },
+        {
+          "id": "me-favorites-empty",
+          "title": "收藏空态",
+          "condition": "进入我的相应子页",
+          "display": "还没有收藏的模板，去选模板。",
+          "action": "点击去选模板",
+          "after": "进入带货模板列表。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "meSection": "favorites",
+            "state": "empty"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-favorites-empty"
+        },
+        {
+          "id": "me-switch",
+          "title": "列表切换和位置恢复",
+          "condition": "进入我的相应子页",
+          "display": "作品与任务／我的收藏两个Tab。",
+          "action": "切换或返回",
+          "after": "各自恢复滚动位置。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "mePreview": "1"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-switch"
+        },
+        {
+          "id": "me-account",
+          "title": "登录入口",
+          "condition": "进入我的相应子页",
+          "display": "未登录头像显示登录／注册；演示已登录显示创作用户。",
+          "action": "点击头像",
+          "after": "未登录去手机号页；已登录去账号与安全。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-account"
+        },
+        {
+          "id": "me-read-error",
+          "title": "记录读取失败",
+          "condition": "进入我的相应子页",
+          "display": "暂时无法读取记录与重新读取。",
+          "action": "重新读取",
+          "after": "记录未被清空，恢复后重新展示。",
+          "preserve": "任务与收藏独立存储；登出演示账号不删除本机记录。",
+          "cancel": "读取失败不能当成无记录；取消收藏写入失败保持原列表。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo"
+          },
+          "setup": "read-error",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=me-read-error"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "设置与帮助",
+      "purpose": "提供账号、存储、权限及帮助说明；明确未接入服务。",
+      "flow": "我的右上设置 → 详情 → 返回设置／我的。",
+      "source": [
+        "commerce-settings.js"
+      ],
+      "states": [
+        {
+          "id": "settings-home",
+          "title": "设置首页",
+          "condition": "我的 → 设置",
+          "display": "账号与安全、数据与存储、隐私与权限、意见反馈、关于、协议、政策。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:home",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=settings-home"
+        },
+        {
+          "id": "settings-account",
+          "title": "账号与安全",
+          "condition": "我的 → 设置",
+          "display": "未登录可去登录；已登录只展示演示信息。手机号绑定、注销未接。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:account",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "正式协议、主体、账号安全与系统权限接入尚未完成。",
+          "prototype": "查看.html?state=settings-account"
+        },
+        {
+          "id": "settings-data",
+          "title": "数据与存储",
+          "condition": "我的 → 设置",
+          "display": "说明本机保存；缓存清理未接，不提供假清理。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:data",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=settings-data"
+        },
+        {
+          "id": "settings-permissions",
+          "title": "隐私与权限",
+          "condition": "我的 → 设置",
+          "display": "仅读取主动所选图片；原型不读取完整相册，不使用相机麦克风。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:permissions",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "正式协议、主体、账号安全与系统权限接入尚未完成。",
+          "prototype": "查看.html?state=settings-permissions"
+        },
+        {
+          "id": "settings-feedback",
+          "title": "意见反馈",
+          "condition": "我的 → 设置",
+          "display": "最多500字，保存本机草稿；尚未提交到服务。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:feedback",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=settings-feedback"
+        },
+        {
+          "id": "settings-about",
+          "title": "关于我们",
+          "condition": "我的 → 设置",
+          "display": "版本、产品介绍；正式产品名称与主体待定。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:about",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=settings-about"
+        },
+        {
+          "id": "settings-terms",
+          "title": "用户协议",
+          "condition": "我的 → 设置",
+          "display": "结构占位，正式内容待补。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:terms",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "正式协议、主体、账号安全与系统权限接入尚未完成。",
+          "prototype": "查看.html?state=settings-terms"
+        },
+        {
+          "id": "settings-privacy",
+          "title": "隐私政策",
+          "condition": "我的 → 设置",
+          "display": "结构占位，正式内容待补。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:privacy",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "正式协议、主体、账号安全与系统权限接入尚未完成。",
+          "prototype": "查看.html?state=settings-privacy"
+        },
+        {
+          "id": "settings-logout",
+          "title": "退出登录确认",
+          "condition": "我的 → 设置",
+          "display": "确认退出／暂不退出；本机任务、收藏与对话保留。",
+          "action": "点击对应条目，返回或关闭",
+          "after": "反馈保存本机；登出仅清演示登录态；返回恢复我的位置。",
+          "preserve": "反馈草稿单独保存，不等于已发送。",
+          "cancel": "保存失败提示复制内容；协议内容未定不能当已验收。",
+          "query": {
+            "surface": "home",
+            "tab": "me",
+            "type": "photo",
+            "panel": "settings"
+          },
+          "setup": "settings:logout",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "",
+          "prototype": "查看.html?state=settings-logout"
+        }
+      ]
+    },
+    {
+      "id": "login",
+      "title": "手机号登录／注册",
+      "purpose": "演示登录交互与返回来源，不发送真实短信。",
+      "flow": "手机号 → 获取验证码 → 同意协议 → 登录 → 返回来源。",
+      "source": [
+        "commerce-login.js"
+      ],
+      "states": [
+        {
+          "id": "login-empty",
+          "title": "初始禁用",
+          "condition": "登录页",
+          "display": "手机号、6位验证码、协议勾选；资料不足登录不可用。",
+          "action": "输入手机号",
+          "after": "校验格式。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-empty"
+        },
+        {
+          "id": "login-phone-error",
+          "title": "手机号不正确／非演示号",
+          "condition": "登录页",
+          "display": "11位大陆手机号校验；演示仅13800000000。",
+          "action": "获取验证码",
+          "after": "格式错误或非演示号提示，不发送短信。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "phone-error",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-phone-error"
+        },
+        {
+          "id": "login-sent",
+          "title": "验证码倒计时",
+          "condition": "登录页",
+          "display": "演示验证码123456；60秒后可重新获取。",
+          "action": "获取验证码，等待或修改手机号",
+          "after": "修改手机号清空验证码与发送态。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "sent",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-sent"
+        },
+        {
+          "id": "login-agreement",
+          "title": "协议未勾选",
+          "condition": "登录页",
+          "display": "登录禁用；可打开协议。",
+          "action": "填入演示信息，勾选协议",
+          "after": "登录启用。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "filled",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-agreement"
+        },
+        {
+          "id": "login-code-error",
+          "title": "验证码不匹配",
+          "condition": "登录页",
+          "display": "错误提示。",
+          "action": "使用错误6位验证码提交",
+          "after": "保留手机号，可改验证码再试。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "code-error",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-code-error"
+        },
+        {
+          "id": "login-policy",
+          "title": "协议弹层",
+          "condition": "登录页",
+          "display": "标题与正式内容待补说明。",
+          "action": "点击协议；关闭／Esc",
+          "after": "回登录并恢复焦点。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "policy",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-policy"
+        },
+        {
+          "id": "login-success",
+          "title": "登录成功及返回",
+          "condition": "登录页",
+          "display": "演示账号保存到session。",
+          "action": "有效资料并勾协议后登录",
+          "after": "回同源白名单来源，无效来源兜底我的。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "filled",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-success"
+        },
+        {
+          "id": "login-cancel",
+          "title": "返回取消",
+          "condition": "登录页",
+          "display": "顶部返回。",
+          "action": "点击返回",
+          "after": "回来源，不创建真实账号。",
+          "preserve": "手机号修改会清验证码；任务收藏不随登录清空。",
+          "cancel": "登录态保存失败允许重试；验证码发送频率和真实风控待接。",
+          "query": {
+            "surface": "login"
+          },
+          "setup": "",
+          "steps": "",
+          "level": "当前原型行为",
+          "gap": "此页为演示账号，短信、账号服务、正式协议未接。",
+          "prototype": "查看.html?state=login-cancel"
+        }
+      ]
+    }
+  ]
+}

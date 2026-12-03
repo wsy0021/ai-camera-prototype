@@ -1,0 +1,176 @@
+/* Detail audit 59: neutral product surfaces; keep media immersive. */
+.phone[data-product-page]{--bg:#fff;--fg:#242426;--text:#242426;--muted:#66666c;--surface:#f7f7f8;--panel:#f7f7f8;--line:#e5e5e8;--accent:#f2b64e;--product-accent:#f2b64e;--product-action-text:#242426;background:#fff!important;color:#242426!important;color-scheme:light}
+.phone[data-product-page]>.status{background:#fff!important;color:#242426!important}
+.phone[data-product-page]>.nav{left:12px!important;right:88px!important;bottom:22px!important;height:64px!important;padding:4px 6px!important;border:1px solid #e5e5e8!important;border-radius:20px!important;background:#f7f7f8!important;box-shadow:0 4px 16px #00000008!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.phone[data-product-page]>.nav button{min-height:54px!important;gap:3px!important;font-size:12px!important;line-height:18px!important;color:#66666c!important;background:transparent!important;border-radius:14px!important}
+.phone[data-product-page]>.nav button[aria-current=page]{background:#fff!important;color:#242426!important;font-weight:600}
+.phone[data-product-page]>.activity-entry{right:12px!important;bottom:22px!important;width:64px!important;height:64px!important;gap:3px!important;border:0!important;border-radius:20px!important;background:#f2b64e!important;color:#242426!important;box-shadow:0 4px 12px #0000000d!important}
+.phone[data-product-page]>.activity-entry span{font-size:12px!important;line-height:18px!important}
+.phone[data-product-page=create]>.product-studio-host{margin-bottom:100px!important}
+.phone[data-product-page]>.view{padding-bottom:112px!important}
+.phone[data-product-page] button:focus-visible{outline:2px solid #505056!important;outline-offset:3px}
+.phone .product-explore-tabs{background:#fff;border-color:#e5e5e8}
+.phone .product-explore-tabs button{font-size:17px;line-height:24px;min-height:48px}
+.phone .product-section-heading h2,.phone .theme-heading h2{font-size:17px;line-height:24px}
+.phone .commerce-category-bar,.phone .topic-navigation{background:#fff!important;backdrop-filter:none!important}
+.phone .commerce-category-bar .topic-navigation{padding-top:4px;padding-bottom:4px}
+.phone .topic-navigation button{min-height:44px!important;font-size:13px!important;line-height:20px;border-color:#e5e5e8!important;background:#f7f7f8!important;color:#66666c!important}
+.phone .topic-navigation button[aria-selected=true]{background:#fff4da!important;color:#242426!important;border-color:#f2b64e!important;font-weight:600}
+.phone .commerce-all-categories{min-height:44px;color:#66666c;border-color:#e5e5e8;background:#fff}
+.phone .commerce-category-bar:has(.commerce-all-categories[aria-expanded=true]),.phone .commerce-categories{background:#fff!important;color:#242426!important;border-color:#e5e5e8!important;box-shadow:0 8px 18px #0000000d}
+.phone .commerce-category-heading{color:#242426!important}
+.phone .commerce-category-grid button{min-height:44px;font-size:12px;color:#66666c;border-color:#e5e5e8;background:#f7f7f8}
+.phone .commerce-category-grid button[aria-pressed=true]{background:#fff4da;color:#242426;border-color:#f2b64e}
+.phone .commerce-selling-hero{padding-bottom:16px}
+.phone .product-feature strong,.phone .product-feature small{color:#fff}
+.phone .product-feature:after{background:linear-gradient(0deg,#0009,transparent 85%),linear-gradient(90deg,#0004,transparent)}
+.phone .product-campaign-dots button{width:44px;height:44px}
+.phone .product-campaign-dots{bottom:0}
+.phone .product-workspace-action.commerce-entry{box-shadow:none;border:1px solid #e5e5e8;border-radius:16px;background:#f7f7f8;color:#242426}
+.phone .commerce-entry-copy strong{font-size:17px;line-height:24px}
+.phone .commerce-entry-copy small{font-size:12px;line-height:18px;opacity:1;color:#66666c}
+.phone .commerce-tile>button{border-radius:14px}
+.phone .commerce-tile>button>span{font-size:15px;line-height:22px;padding:32px 12px 12px;color:#fff}
+.phone .commerce-card-type{font-size:11px;line-height:16px;border-radius:6px}
+.phone .discovery-entry-block .product-task strong{font-size:12px;line-height:18px;color:#242426}
+.phone .discovery-icon-tile{background:#f7f7f8;border-color:#e5e5e8;border-radius:16px}
+.phone .discovery-entry-block .product-task svg{stroke:#505056}
+.phone .discovery-featured-copy small{font-size:12px;line-height:18px;color:#e5e5e8;white-space:normal}
+.phone .discovery-featured-copy{width:70%}
+.phone .discovery-featured-card{height:112px}
+.phone .ideas-tool strong{font-size:13px;line-height:20px}
+.phone .ideas-tool>span,.phone .ideas-image-grid button>span{color:#505056}
+.phone[data-product-page=ideas] #top h1{font-size:20px!important;line-height:28px;letter-spacing:0}
+.phone .ideas-grid,.phone .ideas-featured,.phone .ideas-image-grid{gap:12px}
+.phone .ideas-group+.ideas-group{margin-top:28px}
+.phone[data-product-page=me] .cm-account-row{padding:20px 0 24px!important}
+.phone[data-product-page=me] .cm-work>strong{color:#242426!important}
+.phone .settings-panel,.phone .settings-rows{background:#fff;color:#242426;border-color:#e5e5e8}
+.phone .settings-row{font-size:15px;border-color:#e5e5e8}
+.phone .settings-group h3,.phone .settings-row .end{color:#66666c;font-size:13px;line-height:20px}
+/* The whole feature card is tappable; secondary copy stays readable. */
+.visual-selling small,.visual-mini-copy small{font-size:12px!important;line-height:18px!important;white-space:normal!important}
+.visual-mini-copy{right:28px}
+.visual-cta{background:#f2b64e;font-size:13px;line-height:20px}
+.visual-tag{font-size:11px;line-height:18px}
+body:has(> #composer) .composer-input-row .add,body:has(> #composer) .composer-input-row .send{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+body:has(> #composer) #message{font-size:15px!important;line-height:24px!important}
+body:has(> #composer) .parameter-chip{min-height:44px;font-size:13px}
+body:has(> #composer)>#composer:focus-within{border-color:#505056!important;box-shadow:0 0 0 2px #ededf0!important}
+@media(max-width:380px){.phone .ideas-directory{padding-left:16px;padding-right:16px}.phone .commerce-entry-copy small{font-size:12px;white-space:normal}.phone .discovery-quick{column-gap:0}}
+@media(prefers-reduced-motion:reduce){.phone *,body:has(> #composer) *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Media captions retain inverse text when the surrounding page becomes white. */
+.phone .template-mosaic .tile-name,.phone .template-mosaic .hero .use-pill,.phone .product-look-rail>button>span,.phone .video-name{color:#fff!important}
+.phone .template-mosaic .tile-name{font-size:12px!important;line-height:18px!important;background:linear-gradient(transparent,#000d)}
+.phone .template-mosaic .hero .tile-name{padding-bottom:44px}
+.phone .home-template-feed .template-theme{margin-bottom:28px}
+.phone .template-themes .card h3{font-size:13px;line-height:20px}
+/* Review chrome is outside the product canvas and stays neutral too. */
+body:has(.phone[data-product-page]){background:#f5f5f7!important;background-image:none!important;color:#242426!important}
+body:has(.phone[data-product-page]) .review{color:#66666c!important}
+body:has(.phone[data-product-page]) .review h2,body:has(.phone[data-product-page]) .review h3{color:#242426!important}
+body:has(.phone[data-product-page]) .review button,body:has(.phone[data-product-page]) .review select{background:#fff!important;color:#242426!important;border:1px solid #e5e5e8!important}
+
+/* Shared generation surfaces follow the same neutral system; media stays inverse. */
+body:has(.phone.flow-form),body:has(.phone.muse-task),body:has(.phone.effect-detail){background:#f5f5f7;color:#242426}
+.phone:is(.flow-form,.muse-task,.task-detail-page){--bg:#fff;--panel:#f7f7f8;--text:#242426;--muted:#66666c;--line:#e5e5e8;--accent:#f2b64e;color-scheme:light;background:#fff;color:#242426;border-color:#e5e5e8}
+.phone:is(.flow-form,.muse-task,.task-detail-page) #header,.phone:is(.flow-form,.muse-task,.task-detail-page) footer{background:#fff}
+.phone:is(.flow-form,.muse-task,.task-detail-page) .primary{background:#f2b64e;color:#242426;min-height:48px}
+.phone:is(.flow-form,.muse-task,.task-detail-page) .primary:disabled{opacity:1;background:#ededf0;color:#929298}
+.phone:is(.flow-form,.muse-task,.task-detail-page) .secondary{background:#f7f7f8;color:#242426;border-color:#e5e5e8}
+.phone.flow-form :is(input,textarea,select){background:#f7f7f8;border-color:#e5e5e8;color:#242426}
+.phone.flow-form :is(input,textarea)::placeholder{color:#85858b}
+.phone.flow-form :is(.field>span,.upload-heading>label,.description-label,.creation-settings summary strong,.shot-top b){color:#242426}
+.phone.flow-form .product-upload{background:#f7f7f8;border-color:#c9c9cf;color:#242426}
+.phone.flow-form .product-upload :is(small,.upload-limit){color:#66666c}
+.phone.flow-form .product-upload .upload-limit.has-image{color:#fff}
+.phone.flow-form :is(.description-editor,.setting-control,.setting-grid label,.shot,.shot textarea){background:#f7f7f8;border-color:#e5e5e8}
+.phone.flow-form .description-editor textarea{background:transparent;font-size:15px;line-height:24px}
+.phone.flow-form .description-editor:focus-within{border-color:#85858b;box-shadow:0 0 0 2px #ededf0}
+.phone.flow-form :is(.description-icon,.description-actions .text-button){min-height:44px;background:#ededf0;color:#505056}
+.phone.flow-form .description-icon{width:44px}
+.phone.flow-form :is(.hot-example span,.template-context,.creation-settings summary>span){color:#66666c}
+.phone.flow-form .hot-example img{border-radius:12px}
+.phone.flow-form .setting-sheet{background:#fff;color:#242426;box-shadow:0 -8px 32px #00000014}
+.phone.flow-form .sheet-options>button{background:#f7f7f8;color:#505056}
+.phone.flow-form .sheet-options>button[aria-pressed=true]{background:#fff4da;color:#242426;border-color:#f2b64e}
+.phone.flow-form :is(.prompt-suggestion,.sample-replace-confirm){background:#fff9ed;border-color:#ead5aa}
+.phone.flow-form .text-button{color:#505056}
+.phone:is(.flow-form,.muse-task) .error-text{color:#b83932!important}
+.phone.muse-task #header .result-save{color:#242426}
+.phone.muse-task .muse-issue p,.phone.task-detail-page :is(p,dt){color:#66666c}
+.phone.muse-task .muse-wait-copy h2{color:#fff}
+.phone.muse-task .muse-wait-copy p{color:#e5e5e8}
+.phone:is(.flow-form,.muse-task,.task-detail-page) #toast:not(:empty){background:#242426;color:#fff;border:0}
+body:has(.layout>.phone) .review{color:#66666c}
+body:has(.layout>.phone) .review h2{color:#242426}
+body:has(.layout>.phone) .review :is(button,select){background:#fff;color:#242426;border:1px solid #e5e5e8}
+@media(max-width:760px){body:has(.phone.flow-form),body:has(.phone.muse-task){background:#fff}}
+.phone.flow-form #footer .primary[data-action="submit"]:disabled{background:#ededf0;color:#929298}
+/* All five navigation labels share one baseline and text treatment. */
+.phone[data-product-page]>.nav button,.phone[data-product-page]>.activity-entry{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:0!important}
+.phone[data-product-page]>.nav button>svg,.phone[data-product-page]>.activity-entry>svg{display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;margin:0!important}
+.phone[data-product-page]>.nav button>span,.phone[data-product-page]>.activity-entry>span{display:block!important;flex:0 0 18px!important;margin:0!important;padding:0!important;font-family:"PingFang SC","Microsoft YaHei",sans-serif!important;font-size:12px!important;line-height:18px!important;font-weight:500!important;letter-spacing:0!important}
+.phone[data-product-page]>.nav button[aria-current=page]>span,.phone[data-product-page]>.activity-entry[aria-current=page]>span{font-weight:600!important}
+.phone[data-product-page]>.activity-entry{padding-top:1px!important}
+
+.phone.muse-failed .muse-failure .failure-copy p{color:#ffffffe0}
+.phone.muse-failed .failure-actions .secondary{background:#ffffff18;border:1px solid #ffffff65;color:#fff}
+
+/* AI优化：编辑建议在底部弹层内确认，采用前不覆盖原文。 */
+.phone .prompt-layer{position:absolute;inset:0;z-index:45;display:flex;align-items:flex-end;color:#242426}
+.phone .prompt-backdrop{position:absolute;inset:0;background:#25213966;width:100%;height:100%;border:0;border-radius:0}
+.phone .prompt-sheet{position:relative;width:100%;box-sizing:border-box;max-height:80%;padding:10px 20px max(22px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#fff;display:flex;flex-direction:column;box-shadow:0 -8px 30px #2424260a;animation:sheet-up .2s ease-out}
+.phone .prompt-handle{width:32px;height:4px;flex-shrink:0;background:#e8e4dd;border-radius:3px;margin:0 auto 22px}
+.phone .prompt-sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.phone .prompt-sheet-heading h2{margin:0;font-size:17px;font-weight:600;line-height:28px}
+.phone .prompt-sheet-heading h2 span{color:#bd861f;margin-right:4px}
+.phone .prompt-sheet-heading button{width:32px;height:32px;font-size:24px;font-weight:300;color:#949197;background:none;border:0;padding:0}
+.phone .prompt-sheet-status{font-size:12px;color:#ad7b24;margin:0 0 10px;line-height:20px}
+.phone .prompt-sheet textarea{display:block;box-sizing:border-box;width:100%;height:236px;min-height:100px;resize:none;overflow-y:auto;flex-shrink:1;border:1px solid #e8dfce;border-top:2px solid #d6ad60;border-radius:14px 14px 0 0;background:#fdfcf9;padding:14px 12px;color:#45434a;font:14px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;outline:none}
+.phone .prompt-sheet textarea:focus{border-color:#c79a45}
+.phone .prompt-sheet-actions{display:flex;gap:12px;flex-shrink:0;padding-top:14px}
+.phone .prompt-sheet-actions button{flex:1;min-height:50px;border-radius:13px;font-size:14px;margin:0}
+.phone .prompt-sheet-actions .secondary{background:#fff;color:#946a24;border:1px solid #e8dfce}
+.phone .prompt-sheet-actions .primary{background:#f2b64e;color:#242426;border:1px solid #f2b64e}
+@media(prefers-reduced-motion:reduce){.phone .prompt-sheet{animation:none}}
+
+/* 商品图片：预览与操作分层，完整保留图片比例。 */
+.phone.flow-form .upload-heading{min-height:32px;margin-bottom:8px}
+.phone.flow-form .upload-heading-actions{display:flex;align-items:center;gap:12px}
+.phone.flow-form .upload-heading-actions .text-button{min-height:32px;padding:0 3px;font-size:12px;color:#69696f}
+.phone.flow-form .upload-heading-actions .text-button:first-child{color:#242426}
+.phone.flow-form .upload-heading-actions>span{height:12px;width:1px;background:#e2e2e6}
+.phone.flow-form .product-upload.has-image{height:184px;padding:12px;background:#f7f7f8;border:1px solid #e9e9ed;border-radius:14px;gap:0}
+.phone.flow-form .product-upload.has-image img{width:100%;height:100%;object-fit:contain;background:transparent;border-radius:6px}
+.phone.flow-form .product-upload+.product-selling-field,
+.phone.flow-form .product-upload~.product-selling-field{margin-top:20px}
+.phone.flow-form .product-upload:focus-visible{outline:2px solid #d99c36;outline-offset:3px}
+
+/* 图片内替换提示与独立删除入口。 */
+.phone.flow-form .product-image-frame{position:relative}
+.phone.flow-form .product-image-frame .product-upload.has-image{padding:12px 12px 38px;height:184px}
+.phone.flow-form .product-image-frame .product-replace{bottom:9px;left:50%;transform:translateX(-50%);padding:2px 8px;border:0;background:transparent;color:#69696f;font-size:12px;line-height:18px;white-space:nowrap}
+.phone.flow-form .product-image-delete{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:7px;border:1px solid #e8e8ec;border-radius:9px;background:#fffffff2;color:#69696f;cursor:pointer}
+.phone.flow-form .product-image-delete svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.phone.flow-form .product-image-frame~.product-selling-field{margin-top:20px}
+.phone.flow-form .product-image-delete:focus-visible{outline:2px solid #d99c36;outline-offset:2px}
+
+/* 悬浮创作入口缩小并上移，与底部导航保持间距。 */
+.phone[data-product-page]>.activity-entry[data-product-studio]{right:16px!important;bottom:124px!important;width:52px!important;height:56px!important;min-width:44px!important;min-height:44px!important;border-radius:18px!important;gap:2px!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]>svg{width:20px!important;height:20px!important;flex-basis:20px!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]>span{font-size:11px!important;line-height:16px!important;flex-basis:16px!important}
+
+/* 悬浮创作入口仅显示图标，保留可访问名称。 */
+.phone[data-product-page]>.activity-entry[data-product-studio]{width:48px!important;height:48px!important;border-radius:16px!important;gap:0!important;padding:0!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]>span{display:none!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]>svg{width:22px!important;height:22px!important;flex-basis:22px!important}
+
+.phone>.activity-entry[data-product-studio]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:none!important}
+.phone>.activity-entry[data-product-studio][data-dragging=true]{cursor:grabbing;will-change:transform}
+
+/* 替换操作依附图片底部，以局部蒙版保证深浅素材上的可读性。 */
+.phone.flow-form .product-image-frame .product-upload.has-image{padding:12px;height:184px}
+.phone.flow-form .product-image-preview{position:relative;display:inline-flex;justify-content:center;height:100%;max-width:100%;overflow:hidden;border-radius:8px}
+.phone.flow-form .product-upload.has-image .product-image-preview img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:0}
+.phone.flow-form .product-image-frame .product-image-preview .product-replace{position:absolute;inset:auto 0 0;transform:none;display:flex;align-items:flex-end;justify-content:center;height:46px;padding:0 8px 9px;background:linear-gradient(180deg,transparent,#000000a6);border:0;border-radius:0;color:#fff;font-size:12px;line-height:18px;text-shadow:0 1px 2px #0003;pointer-events:none}

@@ -1,0 +1,53 @@
+.phone[data-product-page=ideas] #view{padding:4px 18px 110px!important}
+.inspiration-events{padding:4px 0 28px}
+.inspiration-event{display:block;width:100%;padding:0;margin:0 0 24px;overflow:hidden;border:1px solid #eaeaec;border-radius:20px;background:#fff;text-align:left;color:#26272c}
+.event-cover{position:relative;height:238px;overflow:hidden;background:#ece9e1}
+.event-cover>img,.event-detail-hero>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.event-shade{position:absolute;inset:0;background:linear-gradient(180deg,#00000015 10%,transparent 25%,#0009 100%)}
+.event-tag{position:absolute;top:16px;left:16px;border:1px solid #ffffff80;border-radius:6px;padding:4px 9px;font-size:11px;line-height:17px;color:#fff;background:#29292535;backdrop-filter:blur(8px)}
+.event-copy{position:absolute;left:18px;right:18px;bottom:20px;color:#fff}
+.phone .event-copy h2,.phone .event-copy h1{font-size:23px;line-height:31px;font-weight:650;letter-spacing:-.5px;margin:0 0 7px;color:#fff}
+.event-copy p{font-size:12px;line-height:19px;margin:0;color:#ffffffe0}
+.event-foot{display:flex;align-items:center;gap:9px;padding:13px 14px}
+.event-thumbs{display:flex;padding-left:0;flex-shrink:0}
+.event-thumbs img{width:29px;height:35px;object-fit:cover;border-radius:5px;border:2px solid #fff;margin-left:-8px}
+.event-thumbs img:first-child{margin-left:0}
+.event-foot>span{font-size:11px;line-height:18px;color:#888990}
+.event-foot>strong{margin-left:auto;font-size:12px;font-weight:550;white-space:nowrap}
+.event-foot i{font-style:normal;margin-left:3px}
+.event-back{font-size:14px;color:#55565e;padding:8px 0 16px;min-height:44px}
+.event-detail-hero{position:relative;height:230px;border-radius:16px;overflow:hidden}
+.event-detail-hero .event-copy>span{display:block;font-size:12px;margin-bottom:9px;color:#ffffffc9}
+.event-filters{display:flex;gap:20px;overflow-x:auto;padding:18px 0;scrollbar-width:none}
+.event-filters button{padding:6px 0;font-size:13px;white-space:nowrap;color:#919198;border-bottom:2px solid transparent}
+.event-filters [aria-selected=true]{color:#26262b;border-color:#26262b;font-weight:600}
+.event-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding-bottom:30px}
+.event-material{display:block;padding:0;min-width:0;background:none;text-align:left;color:#292a2e}
+.event-material>div{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:#f3f3f5}
+.event-material img{width:100%;height:100%;object-fit:cover;display:block}
+.event-material>div span{position:absolute;top:9px;right:9px;width:25px;height:25px;border-radius:50%;background:#fffd;display:grid;place-items:center}
+.event-material strong{display:block;margin:9px 0 4px;font-size:14px;line-height:21px;font-weight:600}
+.event-material small{display:block;color:#888990;font-size:11px;line-height:17px}
+.inspiration-events button:focus-visible,.inspiration-detail button:focus-visible{outline:2px solid #d99d40;outline-offset:3px}
+@media(max-width:380px){.event-cover{height:218px}.event-foot{gap:6px;padding:12px}.phone .event-copy h2,.phone .event-copy h1{font-size:21px}.event-foot>span{font-size:10px}}
+
+/* 合集入口融入封面，取消无内容的独立底栏。 */
+.inspiration-event{position:relative;border:0;margin-bottom:20px}
+.inspiration-event .event-cover{height:270px}
+.inspiration-event .event-copy{bottom:54px}
+.inspiration-event .event-foot{position:absolute;right:18px;bottom:17px;padding:0;color:#fff}
+.inspiration-event .event-foot>strong{font-size:12px;line-height:19px;color:#fff}
+.inspiration-event .event-shade{background:linear-gradient(180deg,#00000015 10%,transparent 25%,#000a 100%)}
+@media(max-width:380px){.inspiration-event .event-cover{height:250px}}
+
+/* 活动文案与合集入口共用底部基线。 */
+.inspiration-event .event-copy{bottom:22px}
+.inspiration-event .event-copy p{padding-right:86px;font-size:11px;line-height:18px}
+.inspiration-event .event-foot{bottom:22px;line-height:18px}
+.inspiration-event .event-foot>strong{line-height:18px}
+
+/* 合集入口：轻量半透明胶囊，与副文案垂直居中。 */
+.inspiration-event .event-foot{bottom:14px}
+.inspiration-event .event-foot>strong{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 11px;border:1px solid #ffffff66;border-radius:18px;background:#ffffff24;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:11px;font-weight:550;line-height:18px}
+.inspiration-event .event-foot i{display:inline-block;margin:0;font-size:14px;font-weight:400}
+.inspiration-event .event-copy p{padding-right:105px}

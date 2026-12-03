@@ -46,5 +46,10 @@
     "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=85",
     "bytes": 121133,
     "usage": "原型占位摄影，非生成效果或已授权商用素材结论"
+  },
+  {
+    "file": "cafe-interior.jpg",
+    "url": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85",
+    "usage": "探店入口原型场景摄影，非AI生成结果"
   }
 ]

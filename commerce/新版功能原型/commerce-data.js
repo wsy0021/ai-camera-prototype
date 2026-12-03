@@ -17,3 +17,13 @@ const commerceItems=[
  ['c-portrait','周末的光','portrait.svg','portrait','写真灵感'],
  ['c-id','新的开始','idphoto.svg','idphoto','简洁人像']
 ].map(([id,title,file,group,sub])=>({id,title,img:'../assets/commerce/'+file,group,sub,type:'video'}));
+
+// 模板自带的制作配置；功能入口使用独立默认值。
+const commerceTemplateDescriptions={
+ 'c-skin':'柔和晨光下展示精华瓶身，镜头缓慢推进，特写滴管与包装细节，再切换到晨间护肤场景。',
+ 'c-coffee':'从忙碌的通勤早晨切入，展示咖啡冲泡与杯中细节，以拿起第一杯咖啡的轻松片刻收尾。',
+ 'c-perfume':'以光影呈现香水瓶身与包装，特写瓶盖和喷洒动作，最后切换到出门前的日常场景。',
+ 'c-shoe':'以出门前挑选鞋子的生活情节开场，展示鞋面、鞋底与上脚细节，最后以出门的动作收尾。',
+ 'c-chair':'先展示椅子在居家空间中的全貌，再特写材质与结构，以坐下阅读的生活场景收尾。'
+};
+commerceItems.forEach(t=>{t.creationConfig={name:t.title,image:t.img,selling:(commerceTemplateDescriptions[t.id]||`围绕「${t.title}」呈现场景与主体细节，保持参考图的主体外观与画面风格。`)+' 保持商品外观、颜色与包装一致。',model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:true,shots:[]};});

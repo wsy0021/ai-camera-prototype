@@ -1,0 +1,6 @@
+/* Opt-in review frames only; never alters a normal prototype visit. */
+(()=>{if(window._commerceReviewStorage)return;let host=window,mark='';try{for(let i=0;i<5;i++){if(host.name?.startsWith('commerce-review-r113|')){mark=host.name;break}if(host===host.parent)break;host=host.parent;}}catch{}if(!mark)return;window._commerceReviewStorage=true;
+const prefix=mark.split('|')[1];for(const type of ['localStorage','sessionStorage']){const native=window[type];Object.defineProperty(window,type,{value:{getItem:k=>native.getItem(prefix+k),setItem:(k,v)=>native.setItem(prefix+k,v),removeItem:k=>native.removeItem(prefix+k),clear:()=>{throw Error('请使用评审重置')},key:()=>null,length:0}});}
+const style=document.createElement('style');style.textContent='html,body{margin:0!important;padding:0!important;min-width:0!important;background:#fff!important}main.stage,.stage{display:block!important;margin:0!important;padding:0!important}.phone{width:100%!important;max-width:none!important;height:100dvh!important;min-height:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important}aside.review{display:none!important}';document.head.append(style);
+window.addEventListener('load',()=>{try{parent.postMessage({type:'review-navigated',url:location.href},location.origin)}catch{}});
+})();

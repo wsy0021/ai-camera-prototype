@@ -73,7 +73,7 @@ body:has(> #composer) .sheet .hint,body:has(> #composer) .sheet small,body:has(>
 body:has(> #composer) .sheet input,body:has(> #composer) .sheet textarea{border-color:#8b8b91!important;font-size:15px;line-height:24px}
 body:has(> #composer) .primary{min-height:48px;background:#f2b64e!important;color:#242426!important;font-size:15px}
 body:has(> #composer) .template-categories button{min-height:44px;color:#66666c!important}
-body:has(> #composer) .history-sidebar{border-radius:0 24px 24px 0}
+body:has(> #composer) .history-sidebar{border-radius:24px 0 0 24px}
 /* Me: one account row, two content tabs, media first and explicit three-state labels. */
 .phone[data-product-page=me] .commerce-library{padding:0 20px 32px!important}
 .phone[data-product-page=me] .cm-account-row{padding:24px 0 32px!important;margin:0;gap:12px}
