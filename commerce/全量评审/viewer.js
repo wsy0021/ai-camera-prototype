@@ -63,6 +63,10 @@ if(target)parent.postMessage({type:'review-state',id:target.id},location.origin)
 }catch{}}
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#surface').contentWindow||e.data?.type!=='review-navigated')return;const w=$('#surface').contentWindow;w.document.addEventListener('click',()=>setTimeout(()=>follow(w),80));follow(w);});
 function start(){const setup=fixture();for(const key of Object.keys(localStorage))if(key.startsWith(setup.prefix))localStorage.removeItem(key);window.reviewSetup=setup;window.name='commerce-review-r113|'+setup.prefix;$('#surface').name='commerce-review-r113|'+setup.prefix;const u=new URL('surface.html',location.href);for(const [k,v] of Object.entries(setup.query))u.searchParams.set(k,v);u.searchParams.set('load',++serial);$('#error').textContent='';$('#surface').src=u.href;}
-$('#restart').onclick=start;$('#size').onchange=e=>{const [width,height]=e.target.value.split(' × ').map(Number);$('#canvas').style.width=width+'px';$('#canvas').style.height=height+'px'};
+$('#restart').onclick=start;$('#size').onchange=e=>{const [width,height]=e.target.value.split(' × ').map(Number);$('#canvas').style.width=width+'px';$('#canvas').style.height=height+'px';fitCanvas()};
+const embedded=new URL(location.href).searchParams.get('embed')==='1';
+if(embedded){document.body.classList.add('embedded');const stage=document.createElement('div');stage.className='canvas-stage';$('#canvas').before(stage);stage.append($('#canvas'));}
+function fitCanvas(){if(!embedded)return;const canvas=$('#canvas'),stage=document.querySelector('.canvas-stage'),width=parseFloat(canvas.style.width)||402,height=parseFloat(canvas.style.height)||874;const availableHeight=window.innerHeight-document.querySelector('.tools').offsetHeight-18;const scale=Math.min(1,(window.innerWidth-24)/width,availableHeight/height);stage.style.height=Math.max(0,availableHeight)+'px';canvas.style.transform=`translateX(-50%) scale(${Math.max(.1,scale)})`;}
+window.addEventListener('resize',fitCanvas);fitCanvas();
 start();
 })();
