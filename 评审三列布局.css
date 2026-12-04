@@ -1,0 +1,41 @@
+/* 1.0.0 review shell: directory / interactive prototype / requirements. */
+body{height:100dvh;overflow:hidden}
+main{max-width:1920px;height:100dvh;padding:20px 24px;display:flex;flex-direction:column}
+main>header{flex:none;margin-bottom:8px;align-items:center}
+main>header h1{font-size:22px;margin:0}
+main>header p{font-size:12px;margin:4px 0;color:#aaa8b0}
+.view-bar{flex:none;margin:8px 0 16px;gap:16px}
+.view-bar p{font-size:12px;margin:0}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(300px,450px) minmax(320px,1fr);gap:20px;min-width:0;align-items:stretch}
+.directory-pane,.preview-pane,.notes-pane{position:static;min-width:0;width:auto;height:100%;max-height:none;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff20;border-radius:12px;background:#202123;padding:16px}
+.directory-pane h2{font-size:16px;margin:0 0 16px}
+.directory-search{display:block;font-size:12px;color:#bcb8c3;margin-bottom:16px}
+.directory-search input{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #ffffff30;border-radius:8px;background:#171819;color:#f2f0eb;font:inherit;min-height:40px}
+.directory-pane nav{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;border:0}
+.directory-pane nav button{width:100%;text-align:left;display:block;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;min-height:44px;background:transparent;border:1px solid transparent;color:#ccc8d1}
+.directory-pane nav button>span{display:block;font-size:10px;color:#a39ba9;margin-bottom:3px}
+.directory-pane nav button[aria-current=true]{background:#e5dbef;color:#30263a;border-color:#e5dbef;font-weight:600}
+.directory-pane nav button[aria-current=true]>span{color:#685976}
+.preview-tools{font-size:12px;gap:8px;align-items:center;margin-bottom:12px}
+.preview-tools button,.preview-tools a{font-size:12px}
+.prototype-viewport{width:100%;overflow:hidden;position:relative}
+.preview-pane .prototype-viewport iframe{display:block;width:402px;max-width:none;height:874px;min-height:874px;transform-origin:top left;background:#171819}
+.preview-size{display:flex;gap:6px;margin-bottom:12px;align-items:center;font-size:12px;color:#bcb8c3}
+.preview-size select{font:inherit;background:#303133;color:#eee;border:1px solid #ffffff30;border-radius:6px;padding:6px;min-height:36px}
+.preview-pane .controls-pane{position:static;max-height:none;margin-top:16px;padding:14px 0 0;border:0;border-top:1px solid #ffffff20;border-radius:0;background:none;overflow:visible}
+.controls-pane h2{font-size:14px;margin-bottom:12px}.prototype-control{margin-bottom:12px}
+.notes-tabs{position:sticky;top:-16px;background:#202123;z-index:1;padding:0 0 12px;margin:0 0 20px;border-bottom:1px solid #ffffff20}
+.notes-pane .speech h2,.notes-pane #stage h2{font-size:22px;line-height:1.4;margin:0 0 20px}
+.notes-pane .speech h3{font-size:16px}.notes-pane .speech p,.notes-pane .speech li{font-size:14px;line-height:1.8}
+main>footer{flex:none;margin-top:12px;padding:0;font-size:12px}
+main>details{flex:none;max-height:18vh;overflow:auto;font-size:12px;margin-top:8px}
+.full-view .workspace{display:grid;grid-template-columns:220px minmax(0,1fr);width:100%;max-width:none;margin:0}
+.full-view .directory-pane{display:block}.full-view .preview-pane{display:none}.full-view .notes-pane{grid-column:2;max-width:none;margin:0;padding:20px}.full-view .view-bar{max-width:none;margin:8px 0 16px}
+@media(max-width:1150px){main{padding:16px}.workspace{grid-template-columns:180px minmax(265px,.9fr) minmax(300px,1fr);gap:12px;min-width:0}.directory-pane,.preview-pane,.notes-pane{padding:12px}.notes-tabs{top:-12px}.view-bar{align-items:center;flex-direction:row}.notes-pane .speech h2{font-size:20px}}
+@media(max-width:800px){body{height:auto;overflow:auto}main{height:auto;min-height:100dvh}.workspace{display:flex;flex-direction:column}.directory-pane{max-height:240px}.preview-pane,.notes-pane{height:auto;overflow:visible}.prototype-viewport{max-width:440px;margin:auto}.view-bar{align-items:start;flex-direction:column}.full-view .workspace{display:flex}.full-view .notes-pane{display:block}.notes-tabs{position:static}main>header{align-items:start;gap:12px}}
+:focus-visible{outline:2px solid #c9aae8;outline-offset:3px}
+
+.directory-pane nav button[hidden]{display:none}
+main>header{padding-bottom:12px}
+main>.scope{flex:none;margin:8px 0 0;font-size:11px}
+main>details{padding-top:8px}
