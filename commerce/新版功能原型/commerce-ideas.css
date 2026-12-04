@@ -123,3 +123,17 @@
 .phone.tools-secondary-page #view{padding-bottom:24px!important}
 
 .phone[data-product-page]>.nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* 热门工具底部面板，保留上方浏览页作为上下文。 */
+.tools-sheet-layer{position:absolute;inset:0;z-index:350;display:flex;align-items:flex-end}
+.tools-sheet-mask{position:absolute;inset:0;width:100%;height:100%;background:#0006;border:0;padding:0}
+.tools-sheet{position:relative;width:100%;height:78%;display:flex;flex-direction:column;background:#fff;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -8px 32px #00000012;padding-bottom:20px}
+.tools-sheet-handle{width:32px;height:4px;border-radius:3px;background:#d8d8dd;margin:10px auto 4px;flex-shrink:0}
+.tools-sheet-heading{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 12px;flex-shrink:0}
+.tools-sheet-heading h2{font-size:19px;line-height:28px;margin:0;font-weight:650}
+.tools-sheet-heading button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3f3f5;color:#717179;font-size:24px;line-height:1;border:0;padding:0}
+.tools-sheet-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 24px}
+.tools-sheet .ideas-directory{padding:0!important}
+.tools-sheet .ideas-group:first-child h2{margin-top:2px}
+
+.phone .tools-sheet-heading button{width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;flex:0 0 30px;border-radius:50%;outline-offset:3px}
