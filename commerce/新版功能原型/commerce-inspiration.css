@@ -51,3 +51,12 @@
 .inspiration-event .event-foot>strong{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 11px;border:1px solid #ffffff66;border-radius:18px;background:#ffffff24;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:11px;font-weight:550;line-height:18px}
 .inspiration-event .event-foot i{display:inline-block;margin:0;font-size:14px;font-weight:400}
 .inspiration-event .event-copy p{padding-right:105px}
+
+/* 主题二级页直接浏览素材，不重复展示主题宣传封面。 */
+.phone.topic-detail-page #top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone.topic-detail-page #top .topic-title{flex:1;text-align:center;font-size:18px;line-height:26px;margin:0;font-weight:600}
+.topic-back,.topic-header-spacer{width:36px;flex:0 0 36px}
+.topic-back{height:40px;padding:0;font-size:30px;line-height:40px;color:#292a2e;background:none;border:0}
+.phone.topic-detail-page #nav{display:none!important}
+.phone.topic-detail-page #view{padding-bottom:24px!important}
+.topic-detail-page .event-filters{padding:4px 0 14px}
