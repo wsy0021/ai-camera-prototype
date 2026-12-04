@@ -51,3 +51,17 @@ main>details{padding-top:8px}
 .preview-state-controls .controls-pane h2{display:none}
 @media(max-width:1150px){.preview-state-controls{left:12px;right:12px}}
 @media(max-width:800px){.preview-pane{height:calc(100dvh - 32px);min-height:360px;overflow:hidden}.prototype-viewport{width:100%;margin:0 auto}}
+/* Navigate pages, features and states from the directory. */
+.preview-pane{padding-bottom:16px}
+.preview-pane>.controls-pane,.review-legacy-scenes,#follow-prototype{display:none!important}
+.directory-pane nav{gap:4px}
+.directory-pane nav details{margin:0;padding:0;border:0;max-height:none;overflow:visible}
+.directory-page>summary{padding:11px 8px;font-size:14px;font-weight:600;line-height:1.5;border-radius:6px;color:#e8e5ed}
+.directory-page[open]>summary{background:#ffffff08}
+.directory-feature{margin:4px 0 8px 10px!important;border-left:1px solid #ffffff18!important;padding-left:8px!important}
+.directory-feature>summary{padding:8px 4px;font-size:12px;line-height:1.5;color:#b9b3c4}
+.directory-pane nav .directory-feature button{font-size:12px;line-height:1.5;min-height:34px;padding:7px 9px;border-radius:6px}
+.directory-pane nav [hidden]{display:none!important}
+.review-state-context{position:sticky;top:32px;background:#202123;z-index:1;font-size:12px;line-height:1.6;color:#baa6d0;margin:-8px 0 20px;padding:8px 0;border-bottom:1px solid #ffffff14}
+.review-section-active{color:#dfc8f1}
+@media(max-width:800px){.directory-pane{height:320px;max-height:320px;overflow:auto}.review-state-context{position:static}}
