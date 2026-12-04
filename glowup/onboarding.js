@@ -2,26 +2,27 @@
 (() => {
   const key = 'glowup-onboarding-v1';
   const slides = [
-    { title: 'Your photo. A whole new look.', lines: 'Your photo.<br>A whole new look.', description: 'One photo. Explore every version of you.', image: 'assets/compare-editorial-after.jpg', alt: 'Editorial portrait inspiration' },
-    { title: 'Make every moment picture-worthy.', lines: 'Make every moment<br>picture-worthy.', description: 'Reimagine your photos for birthdays, weddings, and dream getaways.', image: 'assets/onboarding-birthday.png', alt: 'Birthday portrait with candles and a celebration cake' },
-    { title: 'Two photos. One unforgettable kiss.', lines: 'Two photos.<br>One unforgettable kiss.', description: 'Add a photo of each of you.<br>Create your kiss video.', image: 'assets/compare-golden-kiss-after.jpg', alt: 'A couple sharing a romantic kiss in golden light' }
+    { title: 'Own your look.', lines: 'Own your look.', description: 'One photo. A whole new look.', image: 'assets/men-directions/day-out.jpg', alt: 'A relaxed male portrait with a natural smile' },
+    { title: 'Feel the spark.', lines: 'Feel the spark.', description: 'Upload two photos. Bring a kiss to life.', image: 'assets/compare-golden-kiss-after.jpg', alt: 'Two people sharing a kiss outdoors' },
+    { title: 'Your photo. Your style.', lines: 'Your photo. Your style.', description: 'Pick a style. Make it yours.', image: 'assets/men-directions/day-out.jpg', alt: 'Male portrait reference for personal celebrations and retro styles' }
   ];
   const scenes = [
-    { name: 'Golden hour', image: 'assets/compare-golden-kiss-after.jpg', inputs: ['assets/onboarding-person-1.jpg', 'assets/onboarding-person-2.jpg'], video: null },
-    { name: 'Rainy night', image: 'assets/compare-rainy-kiss-after.jpg', inputs: ['assets/onboarding-rainy-person-1.jpg', 'assets/onboarding-rainy-person-2.jpg'], video: null }
+    { name: 'Golden hour', image: 'assets/compare-golden-kiss-after.jpg', inputs: ['assets/onboarding-person-1.jpg', 'assets/onboarding-person-2.jpg'], video: null }
   ];
   let selectedScene = 0;
+  let selectedLifestyle = 2;
   let step = 0;
   let shell;
   let sceneTimer;
+  let lifestyleTimer;
   const playPortraitEntrance = () => {
     if (step !== 0 || !shell?.isConnected) return;
     shell.querySelector('.portrait-discovery')?.classList.add('is-playing');
   };
   document.addEventListener('glowup-startup-ready', playPortraitEntrance);
-  const stopSceneRotation = () => { clearInterval(sceneTimer); sceneTimer = undefined; };
+  const stopSceneRotation = () => { clearInterval(sceneTimer); clearInterval(lifestyleTimer); sceneTimer = undefined; lifestyleTimer = undefined; };
   const rotateScene = () => {
-    if (document.hidden || step !== 2 || !shell?.isConnected) return;
+    if (document.hidden || step !== 1 || !shell?.isConnected) return;
     const art = shell.querySelector('.onboarding-art');
     const image = art.querySelector('img');
     if (!image) return;
@@ -41,30 +42,63 @@
     stopSceneRotation();
     const slide = slides[step];
     shell.dataset.step = String(step);
-    document.body.style.setProperty('--intro-backdrop', `url("${step === 2 ? scenes[selectedScene].image : slide.image}")`);
+    document.body.style.setProperty('--intro-backdrop', `url("${step === 1 ? scenes[selectedScene].image : slide.image}")`);
     const scene = scenes[selectedScene];
     const kissProcess = `<div class="kiss-inputs" aria-label="Two individual photos used for the kiss scene"><figure><img src="${scene.inputs[0]}" alt="First person’s input photo"></figure><figure><img src="${scene.inputs[1]}" alt="Second person’s input photo"></figure></div>`;
-    const media = step === 2 ? scene : slide;
+    const media = step === 1 ? scene : slide;
     const collections = [
       [
-        { image: 'assets/onboarding-soft-portrait.jpg', label: 'Fashion', alt: 'Fashion portrait in a black outfit' },
-        { image: 'assets/onboarding-studio-portrait.jpg', label: 'Studio', alt: 'Portrait with blue and violet studio lighting' },
-        { image: 'assets/onboarding-warm-portrait.jpg', label: 'Golden hour', alt: 'Warm outdoor portrait in golden light' },
-        { image: 'assets/compare-editorial-after.jpg', label: 'Editorial', alt: 'Editorial portrait inspiration' }
+        { image: 'assets/men-directions/day-out.jpg', label: 'Your style', alt: 'A man smiling in a relaxed outfit' },
+        { image: 'assets/men-directions/city-walk.jpg', label: 'Everyday', alt: 'A man outdoors in natural daylight' },
+        { image: 'assets/men-directions/outdoor-casual.jpg', label: 'Fresh profile', alt: 'A natural male portrait in a casual T-shirt' },
+        { image: 'assets/compare-golden-kiss-after.jpg', label: 'Couple kiss', alt: 'Two people sharing a kiss outdoors', kiss: true }
       ],
       [
-        { image: 'assets/onboarding-birthday.png', label: 'Birthday', alt: 'Birthday portrait with a cake and candlelight' },
-        { image: 'assets/compare-wedding-after.jpg', label: 'Wedding', alt: 'A couple celebrating their wedding in a garden' },
-        { image: 'assets/compare-summer-after.jpg', label: 'Getaway', alt: 'A sunlit vacation portrait by the sea' }
+        { image: 'assets/men-directions/weekend.jpg', label: 'Birthday portrait', alt: 'Male birthday portrait composition reference', theme: 'birthday' },
+        { image: 'assets/compare-golden-kiss-after.jpg', label: 'Time for two', alt: 'A couple sharing a romantic moment outdoors', theme: 'romance' },
+        { image: 'assets/men-directions/day-out.jpg', label: 'Back to the ’80s', alt: 'Male retro portrait layout reference', theme: 'retro' },
+        { image: 'assets/men-directions/city-walk.jpg', label: 'Days out', alt: 'A man enjoying a sunny day outdoors', theme: 'everyday' },
+        { image: 'assets/men-directions/outdoor-casual.jpg', label: 'Your own style', alt: 'A relaxed male portrait in a casual T-shirt', theme: 'casual' }
       ]
     ];
-    const styleCard = (item, duplicate = false) => `<figure><img src="${item.image}" alt="${duplicate ? '' : item.alt}"><figcaption>${item.label}</figcaption></figure>`;
-    const styleColumns = [
-      [collections[0][3], collections[0][0]],
-      [collections[0][1], collections[0][2]]
-    ];
-    const collage = step === 0 ? `<div class="portrait-discovery"><div class="portrait-opening" aria-hidden="true"><img src="assets/compare-editorial-after.jpg" alt=""></div><figure class="source-portrait"><img src="assets/compare-editorial-before.jpg" alt="Original portrait"></figure><div id="intro-looks" class="intro-gallery styles-gallery" aria-label="Portrait styles to explore">${styleColumns.map((items, column) => `<div class="style-column style-column-${column}"><div class="style-track"><div class="style-loop">${items.map(item => styleCard(item)).join('')}</div><div class="style-loop" aria-hidden="true">${items.map(item => styleCard(item, true)).join('')}</div></div></div>`).join('')}</div></div>` : step === 1 ? `<div class="intro-gallery moments-gallery" aria-label="Birthday, wedding and vacation scene inspiration">${collections[1].map(item => `<figure><img src="${item.image}" alt="${item.alt}"><figcaption>${item.label}</figcaption></figure>`).join('')}</div>` : '';
-    shell.innerHTML = `<figure class="onboarding-art">${step === 2 && scene.video ? `<video src="${scene.video}" poster="${scene.image}" autoplay muted loop playsinline controls aria-label="${scene.name} kiss video"></video>` : `<img src="${media.image}" alt="${step === 2 ? scene.name + ' kiss scene reference' : slide.alt}">`}</figure><div class="onboarding-top">${step ? '<button type="button" class="onboarding-back" aria-label="Previous introduction">‹</button>' : ''}<span class="onboarding-brand">GlowUp</span></div>${collage}<div class="onboarding-copy">${step === 2 ? kissProcess : ''}<h1 id="onboarding-title" tabindex="-1" aria-label="${slide.title}">${slide.lines}</h1><p>${slide.description}</p><button class="onboarding-next" type="button">${step === slides.length - 1 ? 'Get started' : 'Continue'}</button><div class="onboarding-dots" role="img" aria-label="Step ${step + 1} of ${slides.length}">${slides.map((_, i) => `<i class="${i === step ? 'active' : ''}"></i>`).join('')}</div></div>`;
+    const lifestyleMedia = item => `<img src="${item.image}" alt="${item.alt}">${item.theme === 'birthday' ? '<img class="lifestyle-cake" src="assets/men-directions/birthday-cake.jpg" alt="Birthday cake photography reference">' : item.theme === 'retro' ? '<span class="lifestyle-year" aria-hidden="true">1986</span>' : ''}`;
+    const lifestyle = collections[1];
+    const selected = lifestyle[selectedLifestyle];
+    const collage = step === 0 ? `<div id="intro-looks" class="intro-gallery portrait-gallery" aria-label="Male portrait gallery">${[collections[0].slice(0, 2), collections[0].slice(2)].map(column => `<div class="portrait-column"><div class="portrait-track">${[false, true].map(duplicate => `<div class="portrait-group"${duplicate ? ' aria-hidden="true"' : ''}>${column.map(item => `<figure class="${item.kiss ? 'portrait-kiss' : 'portrait-photo'}"><img src="${item.image}" alt="${item.alt}">${item.kiss ? `<div class="portrait-kiss-originals" aria-label="Two individual source photos"><img src="${scene.inputs[0]}" alt="First person’s original photo"><img src="${scene.inputs[1]}" alt="Second person’s original photo"></div>` : ''}<figcaption>${item.label}</figcaption></figure>`).join('')}</div>`).join('')}</div></div>`).join('')}</div>` : step === 2 ? `<div id="intro-moments" class="lifestyle-gallery" aria-label="Lifestyle theme gallery"><figure class="lifestyle-preview theme-${selected.theme}">${lifestyleMedia(selected)}</figure><div class="lifestyle-thumbnails" aria-label="Choose a lifestyle theme">${lifestyle.map((item, i) => `<button type="button" class="lifestyle-thumbnail theme-${item.theme}" aria-label="${item.label}" aria-pressed="${i === selectedLifestyle}" data-lifestyle="${i}">${lifestyleMedia(item)}</button>`).join('')}</div></div>` : '';
+    shell.innerHTML = `<figure class="onboarding-art">${step === 1 && scene.video ? `<video src="${scene.video}" poster="${scene.image}" autoplay muted loop playsinline controls aria-label="${scene.name} kiss video"></video>` : `<img src="${media.image}" alt="${step === 1 ? scene.name + ' kiss scene reference' : slide.alt}">`}</figure><div class="onboarding-top">${step ? '<button type="button" class="onboarding-back" aria-label="Previous introduction">‹</button>' : ''}<span class="onboarding-brand">GlowUp</span></div>${collage}<div class="onboarding-copy">${step === 1 ? kissProcess : ''}<h1 id="onboarding-title" tabindex="-1" aria-label="${slide.title}">${slide.lines}</h1><p>${slide.description}</p><button class="onboarding-next" type="button">${step === slides.length - 1 ? 'Get started' : 'Continue'}</button><div class="onboarding-dots" role="img" aria-label="Step ${step + 1} of ${slides.length}">${slides.map((_, i) => `<i class="${i === step ? 'active' : ''}"></i>`).join('')}</div></div>`;
+    const selectLifestyle = index => {
+      selectedLifestyle = index;
+      const item = lifestyle[index];
+      const preview = shell.querySelector('.lifestyle-preview');
+      preview.getAnimations().forEach(animation => animation.cancel());
+      preview.className = `lifestyle-preview theme-${item.theme}`;
+      preview.innerHTML = lifestyleMedia(item);
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) preview.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      shell.querySelectorAll('[data-lifestyle]').forEach(thumb => thumb.setAttribute('aria-pressed', String(Number(thumb.dataset.lifestyle) === index)));
+      const rail = shell.querySelector('.lifestyle-thumbnails');
+      const button = rail.querySelector(`[data-lifestyle="${index}"]`);
+      rail.scrollTo({ left: button.offsetLeft + button.offsetWidth / 2 - rail.clientWidth / 2, behavior: reduceMotion ? 'instant' : 'smooth' });
+    };
+    const startLifestyleRotation = () => {
+      clearInterval(lifestyleTimer);
+      lifestyleTimer = setInterval(() => {
+        if (document.hidden || document.body.classList.contains('startup-active') || step !== 2 || !shell?.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        selectLifestyle((selectedLifestyle + 1) % lifestyle.length);
+      }, 1000);
+    };
+    shell.querySelectorAll('[data-lifestyle]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectLifestyle(Number(button.dataset.lifestyle));
+        startLifestyleRotation();
+      });
+    });
+    if (step === 2) {
+      const rail = shell.querySelector('.lifestyle-thumbnails');
+      const active = rail.querySelector('[aria-pressed="true"]');
+      rail.scrollLeft = active.offsetLeft + active.offsetWidth / 2 - rail.clientWidth / 2;
+      startLifestyleRotation();
+    }
     shell.querySelector('.onboarding-back')?.addEventListener('click', () => { step--; render(); });
     shell.querySelector('.onboarding-next').addEventListener('click', () => {
       if (step < slides.length - 1) { step++; render(); return; }
@@ -80,7 +114,7 @@
     shell.querySelector('h1').focus({ preventScroll: true });
     window.scrollTo(0, 0);
     if (!document.body.classList.contains('startup-active')) playPortraitEntrance();
-    if (step === 2) sceneTimer = setInterval(rotateScene, 1300);
+    if (step === 1 && scenes.length > 1) sceneTimer = setInterval(rotateScene, 1300);
   };
   window.startGlowUpOnboarding = () => {
     if (modal.open) closeModal();
@@ -88,7 +122,7 @@
     closeAccount();
     document.getElementById('glowup-onboarding')?.remove();
     const entry = new URLSearchParams(location.search).get('onboardingStep');
-    step = entry === 'birthday' ? 1 : entry === 'scenes' || entry === 'kiss' ? 2 : 0;
+    step = entry === 'kiss' || entry === 'scenes' ? 1 : entry === 'birthday' || entry === 'moments' ? 2 : 0;
     shell = document.createElement('section');
     shell.id = 'glowup-onboarding';
     shell.className = 'onboarding-shell';
@@ -107,13 +141,13 @@
   const replayEntrance = document.createElement('button');
   replayEntrance.type = 'button';
   replayEntrance.className = 'onboarding-replay';
-  replayEntrance.textContent = '重播首屏大片展开';
+  replayEntrance.textContent = '重看个人形象页';
   replayEntrance.onclick = () => { step = 0; render(); };
   review.append(replayEntrance);
   const note = document.createElement('p');
-  note.textContent = '新人流程：自动原图展开个人风格 → 特别时刻 → Kiss输入输出与场景切换 → 当前订阅页；关闭或购买完成后可浏览双人模板。第一屏以成片拉近开场，约1.3秒内收进主列，两侧造型带透视展开，接入9／10秒错向循环；原图以右下圆框辅助说明，不放大原图；当前使用既有不同人物风格图演示交互，同一人多造型素材待补，不代表当前照片已生成这些造型。Kiss A方案展示全屏成片上叠加两张输入照片的对应关系；人物小图仅作示意，不是实际上传控件。Kiss页每1.3秒自动切换日落／雨夜封面与对应输入示例；不显示场景按钮；对应真实Kiss视频待补充，暂不演示靠近到亲吻动作。新人页均为静态参考图，未接入真实视频。完成状态仅保存在本浏览器，不继承 MuseMe 免费体验规则。';
+  note.textContent = '面向海外25–50岁男性：个人形象 → Kiss → 生日写真、情侣浪漫时刻与80年代复古。生活主题采用大图预览＋底部叠放横向缩略图，选中项放大并以淡紫色描边，点击切换。采用写真画廊构图与自然日常摄影，不再采用电影角色或电影光影。Kiss为重要引流卖点，当前为户外亲吻静态参考，真实视频待补；生日卡由男性生活照和蛋糕参考图组合，复古卡为男性肖像加年代图形，真实男性生日及80年代模板成片待补；其余摄影图也仅作风格参考，非同一人的生成前后效果。当前末页仍直接进入订阅，已确认的先登录承接尚待实现。';
   review.append(note);
-  ['assets/compare-editorial-before.jpg', 'assets/onboarding-soft-portrait.jpg', 'assets/onboarding-studio-portrait.jpg', 'assets/onboarding-warm-portrait.jpg', ...slides.map(slide => slide.image), ...scenes.flatMap(scene => [scene.image, ...scene.inputs])].forEach(source => { const image = new Image(); image.src = source; });
+  ['assets/men-directions/birthday-cake.jpg', 'assets/men-directions/weekend.jpg', 'assets/men-directions/outdoor-casual.jpg', ...slides.map(slide => slide.image), ...scenes.flatMap(scene => [scene.image, ...scene.inputs])].forEach(source => { const image = new Image(); image.src = source; });
   const query = new URLSearchParams(location.search);
   if (query.get('onboarding') === '1' || (!readSeen() && query.get('onboarding') !== '0' && !query.has('preview'))) window.startGlowUpOnboarding();
 })();
