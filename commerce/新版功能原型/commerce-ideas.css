@@ -115,3 +115,11 @@
 @media(prefers-reduced-motion:reduce){.discovery-skills-toggle svg{transition:none}}
 
 .phone[data-product-page=discover] .discovery-case-section{padding-top:16px}
+
+/* 悬浮创作承接完整工具目录，目录作为二级页面返回来源。 */
+.phone.tools-secondary-page #top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone.tools-secondary-page #top .topic-title{flex:1;text-align:center;font-size:18px;line-height:26px;margin:0;font-weight:600}
+.phone.tools-secondary-page #nav,.phone.tools-secondary-page>.activity-entry[data-product-studio]{display:none!important}
+.phone.tools-secondary-page #view{padding-bottom:24px!important}
+
+.phone[data-product-page]>.nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}

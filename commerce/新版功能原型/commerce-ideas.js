@@ -2,9 +2,11 @@
 labels.ideas='创意馆';ids.ideas='创意馆';pageStates.ideas='normal';
 labels.functions='热门工具';ids.functions='热门工具';pageStates.functions='normal';
 const ideasIcon='<path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>';
-productNav=function(){return [['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['functions','热门工具',productIcon('<path d="m3 10 9-7 9 7M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M9 21v-7h6v7"/>')],['ideas','创意馆',productIcon(ideasIcon)],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
+productNav=function(){return [['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['ideas','创意馆',productIcon(ideasIcon)],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
 const ideasBaseHeader=header;
-header=function(){return ['ideas','functions'].includes(tab)?`<div class="brand-heading"><h1>${labels[tab]}</h1></div>`:ideasBaseHeader();};
+let toolOrigin=new URLSearchParams(location.search).get('toolOrigin')||'discover';
+if(!['discover','templates','ideas','me'].includes(toolOrigin))toolOrigin='discover';
+header=function(){if(tab==='functions')return `<button class="topic-back" data-tools-back aria-label="返回">‹</button><h1 class="topic-title">热门工具</h1><span class="topic-header-spacer" aria-hidden="true"></span>`;return ['ideas'].includes(tab)?`<div class="brand-heading"><h1>${labels[tab]}</h1></div>`:ideasBaseHeader();};
 const ideasCards={
  '视频带货':['commerce/skincare.jpg','让商品动起来','sand','c-skin'],
  '剧情带货':['commerce/coffee.jpg','把卖点写进故事','blue','c-coffee'],
@@ -31,7 +33,8 @@ function ideasPage(){return `<div class="ideas-directory">${[
  ].map(([title,names])=>`<section class="ideas-group"><h2>${title}</h2><div class="ideas-promo-grid">${names.map(ideasTool).join('')}</div></section>`).join('')}</div>`;}
 // All functions is a primary destination; retain the public entry for existing shortcuts.
 function closeCommerceFunctions(){}
-function openCommerceFunctions(){go('functions');}
+function openCommerceFunctions(){if(['discover','templates','ideas','me'].includes(tab))toolOrigin=tab;const u=new URL(location.href);u.searchParams.set('toolOrigin',toolOrigin);history.replaceState(history.state,'',u);go('functions');}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tools-back]')){e.stopImmediatePropagation();go(toolOrigin);}},true);
 const directoryBaseContent=content;
 content=function(){if(tab!=='functions')return directoryBaseContent();if(pageStates.functions==='loading')return '<div class="state" role="status"><span class="spinner"></span><p>正在加载功能</p></div>';if(pageStates.functions==='error')return emptyView('功能加载失败','请稍后重试','重试','retry');return ideasPage();};
 document.addEventListener('click',e=>{
@@ -44,4 +47,4 @@ document.addEventListener('click',e=>{
  u.searchParams.set(featureId?'function':'id',featureId||templateId);u.searchParams.set('v','85');u.searchParams.set('stage','product');u.searchParams.set('entry','all-functions');u.searchParams.set('return',origin.href);location.href=u.href;
 },true);
 const functionsBaseRender=render;
-render=function(){if(new URLSearchParams(location.search).get('functions')==='all'){tab='functions';const u=new URL(location.href);u.searchParams.delete('functions');u.searchParams.set('tab','functions');history.replaceState(history.state,'',u);}functionsBaseRender();productFloatingEntry.hidden=tab==='create';productFloatingEntry.setAttribute('aria-label','创作');productFloatingEntry.querySelector('span').textContent='创作';};
+render=function(){if(new URLSearchParams(location.search).get('functions')==='all'){tab='functions';const u=new URL(location.href);u.searchParams.delete('functions');u.searchParams.set('tab','functions');history.replaceState(history.state,'',u);}functionsBaseRender();document.querySelector('.phone').classList.toggle('tools-secondary-page',tab==='functions');productFloatingEntry.hidden=['create','functions'].includes(tab);productFloatingEntry.setAttribute('aria-label','创作');productFloatingEntry.querySelector('span').textContent='创作';};
