@@ -39,3 +39,15 @@ main>details{flex:none;max-height:18vh;overflow:auto;font-size:12px;margin-top:8
 main>header{padding-bottom:12px}
 main>.scope{flex:none;margin:8px 0 0;font-size:11px}
 main>details{padding-top:8px}
+
+/* Keep the entire interactive canvas inside the middle column. */
+.preview-pane{position:relative;top:auto;display:flex;flex-direction:column;overflow:hidden;min-height:0;padding-bottom:60px}
+.preview-tools,.preview-size,.selection-scenes{flex:none}
+.prototype-viewport{flex:1;min-height:0}
+.preview-pane .prototype-viewport iframe{position:absolute}
+.preview-state-controls{position:absolute;bottom:12px;left:16px;right:16px;margin:0;padding:0;border:1px solid #ffffff26;border-radius:8px;background:#252628;z-index:2;max-height:70%;overflow:auto}
+.preview-state-controls>summary{font-size:12px;font-weight:600;padding:10px 12px}
+.preview-state-controls .controls-pane{margin:0;padding:0 12px 12px;border:0}
+.preview-state-controls .controls-pane h2{display:none}
+@media(max-width:1150px){.preview-state-controls{left:12px;right:12px}}
+@media(max-width:800px){.preview-pane{height:calc(100dvh - 32px);min-height:360px;overflow:hidden}.prototype-viewport{width:100%;margin:0 auto}}
