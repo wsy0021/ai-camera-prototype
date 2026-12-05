@@ -12,4 +12,4 @@ function notify(t){$('.toast').textContent=t;$('.toast').hidden=false;clearTimeo
 function render(){$('.photo').classList.toggle('repair-ready',tool==='repair');if(photoURL)$('#original').src=photoURL;$('#hint').hidden=true;$('#generate').disabled=loading}
 $('#back').onclick=()=>location.href=tool==='repair'&&$('.phone').dataset.state==='ready'?'制作页面_并排配对_v0.1.html?flow=product&style=hair-bob&studioPick=repair&sourceTab='+origin:'首页功能探索_v0.1.html?tab='+origin;
 const generationReady=(async()=>{try{const id=q.get('photo');if(id){const p=await ProductPhotos.get(id);if(p){photo={id};photoURL=ProductPhotos.url(p.blob)}}}catch{notify('Couldn’t restore your photo. Choose it again.')}finally{loading=false;render()}})();
-</script><script src="图片任务共享.js?v=repair-1"></script><script src="照片编辑恢复.js"></script><script src="照片制作接入.js?v=repair-1"></script><script src="发型生成流程.js?v=repair-clean-success-1"></script></body></html>
+</script><script src="图片任务共享.js?v=analysis-2"></script><script src="照片编辑恢复.js"></script><script src="照片制作接入.js?v=analysis-2"></script><script src="发型生成流程.js?v=repair-clean-success-1"></script></body></html>
