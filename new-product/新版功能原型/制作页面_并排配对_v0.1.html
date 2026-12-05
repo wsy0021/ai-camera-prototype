@@ -100,16 +100,16 @@ header{position:relative}header h1{position:absolute;left:64px;right:64px;top:50
 <dialog id="camera" class="camera-dialog" aria-labelledby="camera-title"><div class="camera-header"><h2 id="camera-title">Take a selfie</h2><button class="icon" id="close-camera" aria-label="Cancel selfie"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="camera-view"><video id="camera-video" autoplay muted playsinline hidden></video><img id="camera-photo" alt="Your captured selfie" hidden><p class="camera-message" id="camera-message" role="status">Opening camera…</p></div><div class="camera-footer"><button class="shutter" id="shutter" aria-label="Take photo" disabled></button><button class="primary" id="use-selfie" hidden>Use photo</button><div class="secondary-actions"><button id="retake" hidden>Retake</button><button id="retry-camera" hidden>Try again</button><button id="native-camera" hidden>Open camera app</button><button id="camera-library" hidden>Photo library</button></div></div></dialog>
 <dialog id="preview" aria-label="Photo preview"><button class="icon close" id="close-preview" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><img alt="Full size photo" id="preview-image"></dialog>
 <dialog id="info" class="info-dialog" aria-labelledby="info-title"><h2 id="info-title">Choose a clear photo</h2><p>Use a photo of one person with their face clearly visible.</p><button class="primary" id="close-info">Got it</button></dialog>
-<script src="图片任务共享.js?v=shared-tools-1"></script>
+<script src="图片任务共享.js?v=repair-1"></script>
 <script src="照片编辑恢复.js"></script>
-<script src="照片制作接入.js?v=shared-tools-1"></script>
+<script src="照片制作接入.js?v=repair-1"></script>
 <script>
 const $=s=>document.querySelector(s),asset='../assets/portraits-v3/';
 const files=['soft-portrait.jpg','studio-portrait.jpg','selfie-portrait.jpg','avatar-portrait.jpg','city-portrait.jpg','warm-portrait.jpg','city-film-still.jpg','dark-studio-still.jpg'];
 const samples=files.map(f=>asset+f);
 const params=new URLSearchParams(location.search),requestedTask=params.get('task')||params.get('retryTask');
 let task=CameraPhotoTasks.read().find(t=>t.id===requestedTask)||null;
-const studioTool=['hairstyle','beauty','outfit','figurine'].includes(params.get('studioPick'))?params.get('studioPick'):null,studioPick=!!studioTool;
+const studioTool=['hairstyle','beauty','outfit','figurine','repair'].includes(params.get('studioPick'))?params.get('studioPick'):null,studioPick=!!studioTool;
 const styleId=task?.styleId||params.get('style')||'golden-hour',style=CameraPhotoTasks.styles[styleId];
 const unsupported=!style||style.mediaType==='video',historyEntry=params.get('entry')==='history';
 if(task?.sourceParams)for(const [key,value] of Object.entries(task.sourceParams))if(!params.has(key))params.set(key,value);
@@ -267,7 +267,7 @@ let studioSelecting=false;
 async function continueToStyling(){
  if(studioSelecting||!ready())return;
  studioSelecting=true;const src=slots[0];$('#generate').disabled=true;$('#generate').textContent='Opening…';$('#content').inert=true;$('#back').disabled=true;
- try{const response=await fetch(src);if(!response.ok)throw Error();const id=await ProductPhotos.add(await response.blob(),'Your photo');sessionStorage.setItem('tool-studio-photo',id);location.href='功能工作室_v0.1.html?'+new URLSearchParams({tool:studioTool,entry:params.get('sourceTab')==='discover'?'discover':'events',photo:id})}
+ try{const response=await fetch(src);if(!response.ok)throw Error();const id=await ProductPhotos.add(await response.blob(),'Your photo');sessionStorage.setItem('tool-studio-photo',id);location.href=(studioTool==='repair'?'造型室生成页_v0.1.html?ready=1&':'功能工作室_v0.1.html?')+new URLSearchParams({tool:studioTool,entry:params.get('sourceTab')==='discover'?'discover':'events',photo:id})}
  catch{studioSelecting=false;$('#content').inert=false;$('#back').disabled=false;render();notify('Couldn’t open this photo. Please try again.')}
 }
 function stopCamera(){cameraAttempt++;if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;$('#camera-video').srcObject=null}
@@ -349,6 +349,7 @@ $('#camera').addEventListener('cancel',event=>{event.preventDefault();closeCamer
 function syncSmall(){if(matchMedia('(max-width:480px)').matches)$('.phone').dataset.small=String(innerHeight<720);else $('.phone').dataset.small=String(parseInt(getComputedStyle($('.phone')).getPropertyValue('--h'))<720)}
 window.addEventListener('resize',syncSmall);
 window.addEventListener('pagehide',()=>{clearTimeout(timer);clearTimeout(sheetWheelTimer);stopCamera();uploaded.forEach(url=>URL.revokeObjectURL(url))});
+if(studioTool==='repair'){$('#info-title').textContent='Choose your old photo';$('#info p').textContent='Upload a clear scan or a well-lit photo of the original. Keep the whole picture in frame and avoid glare.'}
 if(studioPick){
  document.title='Upload photo · AI Styling Studio';
  document.querySelector('.review h2').textContent='造型室 · 复用模板上传页';

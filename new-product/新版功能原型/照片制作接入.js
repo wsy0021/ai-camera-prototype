@@ -1,7 +1,7 @@
 /* Local prototype task integration. No AI service or server job is involved. */
 window.CameraPhotoCreation=(()=>{
  const page='制作页面_并排配对_v0.1.html';
- function url(task,entry='history'){if(task.toolStudio&&['hairstyle','beauty','outfit','figurine'].includes(task.sourceParams?.hubTool))return '造型室生成页_v0.1.html?'+new URLSearchParams({tool:task.sourceParams.hubTool,entry:task.browseOrigin?.tab||'events',task:task.id});return page+'?'+new URLSearchParams({flow:'product',style:task.styleId,task:task.id,entry})}
+ function url(task,entry='history'){if(task.toolStudio&&['hairstyle','beauty','outfit','figurine','repair'].includes(task.sourceParams?.hubTool))return '造型室生成页_v0.1.html?'+new URLSearchParams({tool:task.sourceParams.hubTool,entry:task.browseOrigin?.tab||'events',task:task.id});return page+'?'+new URLSearchParams({flow:'product',style:task.styleId,task:task.id,entry})}
  function context(params){
   let origin=null,collection=null;
   try{collection=JSON.parse(sessionStorage.getItem('camera-collection-origin-'+params.get('collection')));origin=JSON.parse(sessionStorage.getItem('camera-creation-origin'))}catch{}

@@ -34,21 +34,25 @@ function paint(){
  const action=$('#generate');
  action.disabled=['checking','submitting','generating'].includes(flow)||loading;
  action.textContent=({checking:'Checking photo…',submitting:'Submitting…',generating:'Generating…',failed:'Try again',success:'Try another style',unknown:'Check status',missing:'Start again'})[flow]||(loading?'Loading photo…':photo?'Generate':'Upload photo');
+ if(tool==='repair'&&flow==='ready')action.textContent='Restore photo';
+ if(tool==='repair'&&flow==='generating')action.textContent='Restoring…';
  action.setAttribute('aria-busy',String(['checking','submitting','generating'].includes(flow)||loading));
  if(flow==='success'){
  action.textContent='Save photo';$('.foot').classList.add('hair-success-footer');
- const another=document.createElement('button');another.id='hair-try-another';another.className='hair-footer-secondary';another.textContent='Try another style';another.dataset.hair='edit';$('.foot').append(another);
+ const another=document.createElement('button');another.id='hair-try-another';another.className='hair-footer-secondary';another.textContent=tool==='repair'?'Try another photo':'Try another style';another.dataset.hair='edit';$('.foot').append(another);
  }
  $('.photo').classList.toggle('has-error',!!inputError);
  if(inputError){$('#hint').textContent=inputError;$('#hint').hidden=false;$('#hint').classList.add('hair-error')}else $('#hint').classList.remove('hair-error');
- layer.hidden=flow==='pick';layer.className='hair-flow-layer'+(flow==='success'?' success':'');
- if(flow==='pick')return;
+ layer.hidden=flow==='pick'||flow==='ready';layer.className='hair-flow-layer'+(flow==='success'?' success':'');
+ if(flow==='pick'||flow==='ready')return;
  if(['checking','submitting','generating'].includes(flow)){
  layer.innerHTML='<div role="status" aria-live="polite"><div class="hair-flow-track" role="progressbar" aria-label="In progress"></div><h2>'+({checking:'Checking photo…',submitting:'Submitting…',generating:'Creating your look…'})[flow]+'</h2><p>'+(flow==='generating'?'You can leave and find your result in Me.':'Please wait a moment.')+'</p></div>';
+ if(tool==='repair'&&flow==='generating')layer.innerHTML='<div class="repair-example" role="status" aria-live="polite"><div class="repair-comparison"><figure><img src="../assets/restoration-demo/before.jpg" alt="Restoration example with fading and scratches"><figcaption>Before</figcaption></figure><figure><img src="../assets/restoration-demo/after.jpg" alt="Clearer black-and-white restoration example"><figcaption>After</figcaption></figure></div><p class="example-label">Restoration example · Not your photo</p><div class="hair-flow-track" role="progressbar" aria-label="Restoring photo"></div><h2>Bringing your memories back</h2><p>Your photo is being restored.<br>You can find your result in Me when it’s ready.</p></div>';
  }else if(flow==='success'){
  layer.innerHTML='<button class="hair-result-button" data-hair="preview" aria-label="Preview result"><img src="'+task.resultImage+'" alt="Illustrative demo sample"></button><span class="hair-result-caption">Ready · Demo sample</span>';
  }else if(flow==='failed'){
  layer.innerHTML='<div role="status"><h2>Your new look is worth another try</h2><p>We couldn’t create it this time.<br>Your photo and style are still here—ready when you are.</p></div>';
+ if(tool==='repair')layer.innerHTML='<div role="status"><h2>Your memories deserve another try</h2><p>We couldn’t restore it this time.<br>Your photo is still here. Let’s try again when you’re ready.</p></div>';
  }else if(flow==='unknown'){
  layer.innerHTML='<h2>Waiting for confirmation</h2><p>Check this request before trying again.</p>';
  }else{
@@ -63,21 +67,24 @@ render=function(){if(flow==='pick')inputError='';paint()};
 function goTools(){location.href='首页功能探索_v0.1.html?tab='+origin}
 async function begin(retry=false){if(submitting||flow==='checking'||flow==='submitting')return;const other=unresolved();if(other){notify('A request is still in progress. Open Me to check it.');return}if(!photo||!photoURL)return;submitting=true;const token=++operation;const old=retry?task:null;
 if(!retry)snapshot={photoId:photo.id,src:photoURL,styleId:c.items[selected][1],outcome:$('#hair-outcome').value};
-flow='checking';minimized=false;paint();checkTimer=setTimeout(async()=>{if(token!==operation)return;const check=$('#hair-check').value;if(check!=='pass'){flow='failed';inputError=check==='fail'?'Photo check failed. Choose a clearer, front-facing photo.':'Couldn’t check your photo. Please try again.';submitting=false;paint();return}
+if(tool==='repair'&&!retry)snapshot.styleId='repair-old';
+flow='checking';minimized=false;paint();checkTimer=setTimeout(async()=>{if(token!==operation)return;const check=$('#hair-check').value;if(check!=='pass'){flow='failed';inputError=check==='fail'?'Photo check failed. Choose a clearer photo.':'Couldn’t check your photo. Please try again.';submitting=false;paint();return}
 flow='submitting';paint();let made=null;try{made=CameraPhotoTasks.create(snapshot.styleId,old?.id);const recovery=await CameraEditorRecovery.save(made.id,[{src:snapshot.src,name:'Your photo',zoom:1,x:0,y:0}],0);if(!recovery)throw Error('storage');const browse=new URL('首页功能探索_v0.1.html',location.href);browse.searchParams.set('tab',origin);task=CameraPhotoTasks.update(made.id,{status:'generating',photoFlow:true,toolStudio:true,inputCount:1,resultImage:CameraPhotoTasks.styles[snapshot.styleId].image,inputRecovery:true,sourceParams:{hubTool:tool,sourceTab:origin},backgroundReturn:browse.href,browseOrigin:{tab:origin,type:'photo'},previewOutcome:snapshot.outcome,previewFinishAt:Date.now()+6500,hubPhoto:snapshot.photoId});flow='generating';setURL();paint();}catch{if(made)CameraPhotoTasks.remove(made.id);flow='failed';notify('Couldn’t submit. Your photo and style are kept. Please try again.');paint()}finally{submitting=false}},1200);}
 $('#generate').onclick=()=>{if($('#generate').disabled)return;if(flow==='success'){save();return}if(flow==='missing'){edit();return}if(flow==='unknown'){CameraPhotoCreation.tick();sync();if(flow==='unknown')notify('Still waiting for confirmation. No new request was submitted.');return}if(flow==='failed'){edit();return}if(!photo){$('#file').click();return}begin()};
 function retry(){if(task?.previewOnly){showState('generating');previewTimer=setTimeout(()=>showState($('#hair-outcome').value==='failed'?'failed':'success'),6500);return}if(!snapshot){notify('Choose your photo again to retry.');edit();return}snapshot.outcome=$('#hair-outcome').value;begin(true)}
 async function save(){if(flow!=='success')return;const buttons=[...layer.querySelectorAll('[data-hair=save]'),$('#generate')];buttons.forEach(b=>b.disabled=true);try{const r=await fetch(task.resultImage);if(!r.ok)throw Error();const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=task.styleId+'-demo.'+(blob.type.includes('svg')?'svg':'jpg');a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Download started.')}catch{notify('Couldn’t save this photo. Try saving again.')}finally{buttons.forEach(b=>b.disabled=false)}}
 async function edit(){
+ if(tool==='repair'&&(flow==='success'||flow==='missing')){location.href='制作页面_并排配对_v0.1.html?flow=product&style=hair-bob&studioPick=repair&sourceTab='+origin;return}
  clearTimeout(previewTimer);operation++;clearTimeout(checkTimer);
  try{let id=snapshot?.photoId||photo?.id;const src=snapshot?.src||photoURL;if(!id&&src){const r=await fetch(src);if(!r.ok)throw Error();id=await ProductPhotos.add(await r.blob(),'Your photo')}
  const params=new URLSearchParams({tool,entry:origin,preset:snapshot?.styleId||c.items[selected][1]});if(id){params.set('photo',id);sessionStorage.setItem('tool-studio-photo',id)}
- location.href='功能工作室_v0.1.html?'+params;
+ location.href=(tool==='repair'?'造型室生成页_v0.1.html?ready=1&':'功能工作室_v0.1.html?')+params;
  }catch{notify('Couldn’t restore your photo. Try again.')}
 }
 phone.addEventListener('click',async e=>{const b=e.target.closest('[data-hair]');if(!b||b.disabled)return;const a=b.dataset.hair;if(a==='explore')goTools();if(a==='minimize'){minimized=true;paint()}if(a==='reopen'){minimized=false;paint()}if(a==='save')save();if(a==='edit')edit();if(a==='retry')retry();if(a==='query'){CameraPhotoCreation.tick();sync();if(flow==='unknown')notify('Still waiting for confirmation. No new request was submitted.')}if(a==='preview'){const p=document.createElement('div');p.className='hair-full-preview';p.innerHTML='<button aria-label="Close preview">×</button><img src="'+task.resultImage+'" alt="Illustrative demo sample">';phone.append(p);p.querySelector('button').onclick=()=>{p.remove();layer.focus()};p.querySelector('button').focus();p.onkeydown=e=>{if(e.key==='Escape')p.querySelector('button').click()}}});
 window.addEventListener('camera-task-change',sync);window.addEventListener('storage',e=>{if(e.key==='camera-photo-tasks-preview-v1')sync()});
 (async()=>{await generationReady;const preview=q.get('previewState');if(['generating','failed','success'].includes(preview)){showState(preview);return}const id=q.get('task');if(!id){
+ if(tool==='repair'&&q.get('ready')==='1'&&photo&&photoURL){flow='ready';paint();return}
  const intent=q.get('intent');
  if(intent&&photo&&photoURL&&!sessionStorage.getItem('styling-intent-'+intent)){
  const pending=unresolved();if(pending){location.replace(CameraPhotoCreation.url(pending));return}
