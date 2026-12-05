@@ -280,3 +280,12 @@
 .hub-create-row>svg{flex:none;width:16px;height:16px;color:#ffffff50}
 .hub-tool-grid .product-task:hover,.hub-create-row:hover{background:#ffffff0d}
 @media(max-width:380px){.product-tools-hub{padding-left:16px;padding-right:16px}.hub-create-row{padding:14px;gap:10px}}
+
+/* Grouped current and planned tool entries. */
+.hub-group+.hub-group{margin-top:28px;padding-top:24px;border-top:1px solid #ffffff0c}
+.hub-tool-grid{margin-top:12px;row-gap:12px}
+.hub-tool-grid .product-task{min-height:92px;justify-content:flex-start;padding-top:12px;gap:8px}
+.hub-tool-grid .hub-planned{opacity:1;cursor:default}
+.hub-tool-grid .hub-planned svg,.hub-tool-grid .hub-planned strong{color:#9b9692}
+.hub-planned small{font-size:9px;line-height:12px;color:var(--product-accent);font-weight:400}
+.hub-create{margin-top:28px;padding-top:24px;border-top:1px solid #ffffff0c}
