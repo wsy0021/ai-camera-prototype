@@ -52,7 +52,7 @@ function paint(){
 }
 // Completed states yield to a deliberate photo or style change; in-flight snapshots stay locked.
 phone.addEventListener('click',e=>{
- if(['success','failed'].includes(flow)&&e.target.closest('#tabs,#presets,#library,#remove'))edit();
+ if(['success','failed'].includes(flow)&&e.target.closest('#tabs,#presets,#library,#remove')&&!e.target.closest('[data-tool=hairstyle]'))edit();
 },true);
 render=function(){if(flow==='pick')inputError='';paint()};
 function goTools(){location.href='首页功能探索_v0.1.html?tab='+origin}
