@@ -1,7 +1,7 @@
 /* Local prototype task integration. No AI service or server job is involved. */
 window.CameraPhotoCreation=(()=>{
  const page='制作页面_并排配对_v0.1.html';
- function url(task,entry='history'){return page+'?'+new URLSearchParams({flow:'product',style:task.styleId,task:task.id,entry})}
+ function url(task,entry='history'){if(task.toolStudio&&task.sourceParams?.hubTool==='hairstyle')return '功能工作室_v0.1.html?'+new URLSearchParams({tool:'hairstyle',entry:task.browseOrigin?.tab||'events',task:task.id});return page+'?'+new URLSearchParams({flow:'product',style:task.styleId,task:task.id,entry})}
  function context(params){
   let origin=null,collection=null;
   try{collection=JSON.parse(sessionStorage.getItem('camera-collection-origin-'+params.get('collection')));origin=JSON.parse(sessionStorage.getItem('camera-creation-origin'))}catch{}
