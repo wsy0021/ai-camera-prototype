@@ -10,7 +10,7 @@ function backToSelection(){if(!photoURL){upload();return}location.href=selection
 function action(label,handler,secondary=false){const b=document.createElement('button');b.className=secondary?'secondary':'primary';b.textContent=label;b.onclick=handler;$('#footer').append(b);return b}
 function sourceImage(){const img=$('[data-input]');if(img)img.src=photoURL||'../assets/portraits-v3/'+selected.image}
 function renderSelection(){
- state='select';$('.top h1').textContent='AI Image Analysis';
+ state='select';$('.top h1').hidden=false;$('.top h1').textContent='AI Image Analysis';
  $('#content').innerHTML='<div class="selection"><div class="hero"><img src="../assets/portraits-v3/'+selected.image+'" alt="'+selected.title+' template preview"><div class="hero-copy"><h2>'+selected.title+'</h2><p>'+selected.desc+'</p></div></div><div class="rail" role="group" aria-label="Analysis templates">'+templates.map(t=>'<button class="thumb" data-template="'+t.id+'" aria-pressed="'+(selected.id===t.id)+'"><img src="../assets/portraits-v3/'+t.image+'" alt=""><span>'+t.title+'</span></button>').join('')+'</div></div>';
  $('#footer').replaceChildren();action('Analyze',start);$('#content').querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{const rail=$('.rail'),left=rail.scrollLeft;selected=templates.find(t=>t.id===b.dataset.template);const u=new URL(location.href);u.searchParams.set('template',selected.id);history.replaceState(null,'',u);renderSelection();$('.rail').scrollLeft=left;$('.thumb[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})});
 }
