@@ -33,7 +33,7 @@ function paint(){
  $('#library').disabled=busy;$('#upload').disabled=busy;$('#remove').hidden=flow!=='pick'||!photo;
  const action=$('#generate');
  action.disabled=['checking','submitting','generating'].includes(flow)||loading;
- action.textContent=({checking:'Checking photo…',submitting:'Submitting…',generating:'Generating…',failed:'Change photo or style',success:'Try another style',unknown:'Check status',missing:'Start again'})[flow]||(loading?'Loading photo…':photo?'Generate':'Upload photo');
+ action.textContent=({checking:'Checking photo…',submitting:'Submitting…',generating:'Generating…',failed:'Try again',success:'Try another style',unknown:'Check status',missing:'Start again'})[flow]||(loading?'Loading photo…':photo?'Generate':'Upload photo');
  action.setAttribute('aria-busy',String(['checking','submitting','generating'].includes(flow)||loading));
  if(flow==='success'){
  action.textContent='Save photo';$('.foot').classList.add('hair-success-footer');
@@ -48,7 +48,7 @@ function paint(){
  }else if(flow==='success'){
  layer.innerHTML='<button class="hair-result-button" data-hair="preview" aria-label="Preview result"><img src="'+task.resultImage+'" alt="Illustrative hairstyle sample"></button><span class="hair-result-caption">Ready · Demo sample</span>';
  }else if(flow==='failed'){
- layer.innerHTML='<div role="status"><h2>Generation failed</h2><p>Your photo and hairstyle are kept.</p></div>';
+ layer.innerHTML='<div role="status"><h2>Your new look is worth another try</h2><p>We couldn’t create it this time.<br>Your photo and style are still here—ready when you are.</p></div>';
  }else if(flow==='unknown'){
  layer.innerHTML='<h2>Waiting for confirmation</h2><p>Check this request before trying again.</p>';
  }else{
