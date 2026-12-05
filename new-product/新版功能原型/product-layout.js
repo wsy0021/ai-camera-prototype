@@ -41,7 +41,7 @@ function productEvents(){
  const planned=(title,icon)=>['Beauty','Outfit swap','3D figurine','Photo repair'].includes(title)?productTask(title,icon,'data-product-link="制作页面_并排配对_v0.1.html?flow=product&style=hair-bob&studioPick='+({Beauty:'beauty','Outfit swap':'outfit','3D figurine':'figurine','Photo repair':'repair'})[title]+'&sourceTab=events"'):`<button class="product-task hub-planned" data-product-link="功能工作室_v0.1.html?tool=${({Beauty:'beauty','Outfit swap':'outfit','Photo effects':'effects',Lighting:'lighting','Photo repair':'repair',Sketch:'sketch','3D figurine':'figurine'})[title]}&entry=events" aria-label="${title}, preview">${productIcon(icon)}<strong>${title}</strong><small>Coming soon</small></button>`;
  const group=(title,items)=>`<section class="hub-group"><h2>${title}</h2><div class="hub-tool-grid">${items.join('')}</div></section>`;
  const groups=[
- group('AI Styling Studio',[existing[0],existing[1],existing[4],planned('Beauty',icons.face),planned('Outfit swap',icons.shirt),productTask('Image analysis',icons.spark,'data-product-link="制作页面_并排配对_v0.1.html?flow=product&style=hair-bob&studioPick=analysis&sourceTab=events"')]),
+ group('AI Styling Studio',[existing[0],existing[1],existing[4],planned('Beauty',icons.face),planned('Outfit swap',icons.shirt),productTask('AI Image Analysis',icons.spark,'data-product-link="制作页面_并排配对_v0.1.html?flow=product&style=hair-bob&studioPick=analysis&sourceTab=events"')]),
  group('Photo editing',[existing[3],planned('Photo effects',icons.spark),planned('Lighting',icons.light),planned('Photo repair',icons.repair)]),
  group('Styles & effects',[existing[2],existing[5],planned('Sketch',icons.pen),planned('3D figurine',icons.cube)])
  ];
