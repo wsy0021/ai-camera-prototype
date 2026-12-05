@@ -29,7 +29,7 @@ function sync(){const t=current();if(!t)return;if(t.status===task.status)return;
 function paint(){
  baseRender();phone.dataset.state=flow;
  const busy=['checking','submitting','generating','unknown'].includes(flow);
- $('.top').inert=false;$('.preview').inert=false;$('.foot').inert=false;$('.options').inert=busy;
+ $('.top').inert=false;$('.preview').inert=false;$('.foot').inert=false;$('.options').inert=false;$('#tabs').inert=busy;$('#presets').inert=busy;
  $('#library').disabled=busy;$('#upload').disabled=busy;$('#remove').hidden=flow!=='pick'||!photo;
  $('#generate').disabled=busy||!photo;
  if(flow==='generating')$('#generate').textContent='Generating…';
@@ -52,7 +52,7 @@ function paint(){
 }
 // Completed states yield to a deliberate photo or style change; in-flight snapshots stay locked.
 phone.addEventListener('click',e=>{
- if(['success','failed'].includes(flow)&&e.target.closest('.options,#library,#remove'))edit();
+ if(['success','failed'].includes(flow)&&e.target.closest('#tabs,#presets,#library,#remove'))edit();
 },true);
 render=function(){if(flow==='pick')inputError='';paint()};
 function goTools(){location.href='首页功能探索_v0.1.html?tab='+origin}
