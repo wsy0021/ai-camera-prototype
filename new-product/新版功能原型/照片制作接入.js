@@ -13,6 +13,7 @@ window.CameraPhotoCreation=(()=>{
  }
  function detailURL(params,styleId){
   let page='模板详情页_v0.2.html',p=new URLSearchParams({style:styleId});
+  if(params.get('hubTool'))return '功能工作室_v0.1.html?'+new URLSearchParams({tool:params.get('hubTool'),preset:styleId,entry:params.get('sourceTab')||'events'});
   if(params.get('avatarEntry')==='1'){page='AI头像工作室_v0.1.html';p.set('detail','1')}
   else if(params.get('hairEntry')==='1'){page='发型详情页_v0.1.html';p.set('filter',params.get('filter')||'bob')}
   else if(params.get('retroEntry')==='1'){page='主题合集页_v0.1.html';p.set('collection','back-to-80s');p.set('filter',params.get('filter')||'film80');p.set('filterCategory',params.get('filterCategory')||'all')}

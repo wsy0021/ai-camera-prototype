@@ -74,7 +74,7 @@ header{position:relative}header h1{position:absolute;left:64px;right:64px;top:50
 @media(prefers-reduced-motion:reduce){.processing-track:after{left:25%;animation:none}.processing-mark:before{animation:none}}
 
 </style>
-</head>
+<script src="../recent-photos.js"></script></head>
 <body>
 <main class="stage">
 <section class="phone" aria-label="Template creation">
@@ -211,7 +211,7 @@ async function startGeneration(outcome){
   const retryOf=task?.status==='failed'?task.id:null;
   integrationReady=false;
   task=CameraPhotoTasks.create(styleId,retryOf);
-  const sourceParams=Object.fromEntries(['sourceTab','collection','group','avatarEntry','hairEntry','filter','retroEntry','filterCategory','transformEntry','look'].filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
+  const sourceParams=Object.fromEntries(['sourceTab','collection','group','avatarEntry','hairEntry','filter','retroEntry','filterCategory','transformEntry','look','hubTool'].filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
   task=CameraPhotoTasks.update(task.id,{backgroundReturn:flowContext.backgroundReturn,browseOrigin:flowContext.browseOrigin,status:'generating',id:task.id,styleId,mediaType:'photo',photoFlow:true,inputCount,resultImage:example,sourceParams,previewOutcome:outcome,previewFinishAt:Date.now()+6500});
   const fresh=CameraPhotoTasks.read().find(t=>t.id===task.id);
   taskStatus='generating';writeTaskURL();change('generating');integrationReady=true;
@@ -252,6 +252,11 @@ async function initialize(){
   $('.phone').inert=false;
  }
  integrationReady=true;render();
+ if(!requestedTask&&params.get('hubPhoto')){
+  const id=params.get('hubPhoto'),auto=params.get('hubSubmit')==='1';
+  const clean=new URL(location.href);clean.searchParams.delete('hubPhoto');clean.searchParams.delete('hubSubmit');history.replaceState(null,'',clean);
+  try{const p=await ProductPhotos.get(id);if(!p)throw Error();const ok=await importPhoto(p.blob,0);if(ok&&auto)submit();}catch{notify('Choose your photo again to continue.');}
+ }
 }
 window.addEventListener('camera-task-change',syncTask);
 window.addEventListener('storage',event=>{if(event.key==='camera-photo-tasks-preview-v1')syncTask()});

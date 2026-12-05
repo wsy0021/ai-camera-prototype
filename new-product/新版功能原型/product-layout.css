@@ -289,3 +289,5 @@
 .hub-tool-grid .hub-planned svg,.hub-tool-grid .hub-planned strong{color:#9b9692}
 .hub-planned small{font-size:9px;line-height:12px;color:var(--product-accent);font-weight:400}
 .hub-create{margin-top:28px;padding-top:24px;border-top:1px solid #ffffff0c}
+
+.hub-tool-grid .hub-planned{cursor:pointer}

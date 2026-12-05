@@ -37,11 +37,11 @@ function productHome(){return `<div class="product-home">
 <section class="product-browse" aria-label="Featured photo and video collections"><div class="editorial home-v4">${catalogue('photo',true)}</div></section></div>`;}
 function productEvents(){
  const icons={spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',face:'<circle cx="12" cy="10" r="7"/><path d="M5 21a7 7 0 0 1 14 0M9 10h.01M15 10h.01m-6 4q3 2 6 0"/>',shirt:'<path d="m8 3-5 3-2 5 4 2 2-3v11h10V10l2 3 4-2-2-5-5-3q-4 4-8 0Z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',repair:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 4 4m2-8h5m-2.5-2.5v5"/>',pen:'<path d="m15 3 6 6L9 21H3v-6Z M12 6l6 6"/>',cube:'<path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/>'};
- const existing=productToolItems().slice(0,6);
- const planned=(title,icon)=>`<button class="product-task hub-planned" disabled aria-label="${title}, coming soon">${productIcon(icon)}<strong>${title}</strong><small>Coming soon</small></button>`;
+ const existing=productToolItems().slice(0,6).map((item,i)=>{const key=['avatar','headshots','transform','background','hairstyle','filters'][i];return item.replace(/data-product-(?:link|studio)="[^"]*"/,`data-product-link="功能工作室_v0.1.html?tool=${key}&entry=events"`);});
+ const planned=(title,icon)=>`<button class="product-task hub-planned" data-product-link="功能工作室_v0.1.html?tool=${({Beauty:'beauty','Outfit swap':'outfit','Photo effects':'effects',Lighting:'lighting','Photo repair':'repair',Sketch:'sketch','3D figurine':'figurine'})[title]}&entry=events" aria-label="${title}, preview">${productIcon(icon)}<strong>${title}</strong><small>Coming soon</small></button>`;
  const group=(title,items)=>`<section class="hub-group"><h2>${title}</h2><div class="hub-tool-grid">${items.join('')}</div></section>`;
  const groups=[
- group('Portrait & style',[existing[0],existing[1],existing[4],planned('Beauty',icons.face),planned('Outfit swap',icons.shirt)]),
+ group('AI Styling Studio',[existing[0],existing[1],existing[4],planned('Beauty',icons.face),planned('Outfit swap',icons.shirt)]),
  group('Photo editing',[existing[3],planned('Photo effects',icons.spark),planned('Lighting',icons.light),planned('Photo repair',icons.repair)]),
  group('Styles & effects',[existing[2],existing[5],planned('Sketch',icons.pen),planned('3D figurine',icons.cube)])
  ];
@@ -120,3 +120,5 @@ function productMountCampaigns(){
 
 // Review-only direct view; does not add unapproved editing functions.
 if(new URLSearchParams(location.search).get("toolsPanel")==="1")window.addEventListener("load",()=>productOpenTools());
+
+if(new URLSearchParams(location.search).has('hubBackground'))window.addEventListener('load',()=>{const p=new URLSearchParams(location.search);productStudioOrigin=p.get('sourceTab')==='discover'?'discover':'events';productStudioIntent={scene:'background',photoId:p.get('hubBackground')};const u=new URL(location.href);u.searchParams.delete('hubBackground');history.replaceState(null,'',u);productApplyStudio();});
