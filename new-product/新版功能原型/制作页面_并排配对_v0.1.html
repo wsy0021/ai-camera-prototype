@@ -109,6 +109,7 @@ const files=['soft-portrait.jpg','studio-portrait.jpg','selfie-portrait.jpg','av
 const samples=files.map(f=>asset+f);
 const params=new URLSearchParams(location.search),requestedTask=params.get('task')||params.get('retryTask');
 let task=CameraPhotoTasks.read().find(t=>t.id===requestedTask)||null;
+const studioPick=params.get('studioPick')==='hairstyle';
 const styleId=task?.styleId||params.get('style')||'golden-hour',style=CameraPhotoTasks.styles[styleId];
 const unsupported=!style||style.mediaType==='video',historyEntry=params.get('entry')==='history';
 if(task?.sourceParams)for(const [key,value] of Object.entries(task.sourceParams))if(!params.has(key))params.set(key,value);
@@ -189,7 +190,7 @@ function render(){
  headerAction.innerHTML=state==='success'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>';
  let body='',foot='';
  if(state==='pick'||processing){
-  body=pair()+gallery();foot=processingMinimized?'<button class="processing-compact" id="show-processing"><span class="spinner" aria-hidden="true"></span>Generating…</button><div class="secondary-actions"><button id="explore">Continue exploring</button></div>':`<button class="primary" id="generate" ${ready()&&!processing?'':'disabled'}>Generate ${icons.arrow}</button>`;
+  body=pair()+gallery();foot=processingMinimized?'<button class="processing-compact" id="show-processing"><span class="spinner" aria-hidden="true"></span>Generating…</button><div class="secondary-actions"><button id="explore">Continue exploring</button></div>':`<button class="primary" id="generate" ${ready()&&!processing?'':'disabled'}>${studioPick?'Continue':'Generate'} ${icons.arrow}</button>`;
  }else if(state==='success'){
   body=`<button class="result-photo" data-preview="result" aria-label="Preview result"><img src="${example}" alt="Demonstration result"></button><section class="result-caption" role="status"><h2>Your new look is ready.</h2><p>Made for you. Make it yours.</p></section>`;
   foot='<div class="success-tools"><button class="secondary" id="remake">Create another</button><button class="primary" id="explore">Continue exploring</button></div>';
@@ -236,7 +237,7 @@ function syncTask(){
  change(next);
 }
 function explore(){location.href=CameraCreationFlow.browseURL(task||flowContext,state==='generating')}
-function back(){location.href=historyEntry&&task?CameraCreationFlow.taskBackURL(task):state==='pick'?CameraPhotoCreation.detailURL(params,styleId):CameraCreationFlow.browseURL(task||flowContext)}
+function back(){if(studioPick){location.href='首页功能探索_v0.1.html?tab='+(params.get('sourceTab')==='discover'?'discover':'events');return}location.href=historyEntry&&task?CameraCreationFlow.taskBackURL(task):state==='pick'?CameraPhotoCreation.detailURL(params,styleId):CameraCreationFlow.browseURL(task||flowContext)}
 async function initialize(){
  if(unsupported||requestedTask&&!task){state='missing';integrationReady=true;render();return}
  if(task){
@@ -262,6 +263,13 @@ window.addEventListener('camera-task-change',syncTask);
 window.addEventListener('storage',event=>{if(event.key==='camera-photo-tasks-preview-v1')syncTask()});
 function openPreview(which,index=activeSlot){const src=which==='result'?example:(state==='pick'?slots:submitted||slots)[index];if(!src)return;$('#preview-image').src=src;$('#preview').showModal()}
 async function importPhoto(file,target=uploadTarget){if(!file)return false;if(file.type&&!file.type.startsWith('image/')){notify('Choose a photo file.');return false}const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();uploaded.unshift(url);fillSlot(url,target);return true}catch{URL.revokeObjectURL(url);notify('This photo couldn’t be opened. Try another.');return false}}
+let studioSelecting=false;
+async function continueToStyling(){
+ if(studioSelecting||!ready())return;
+ studioSelecting=true;const src=slots[0];$('#generate').disabled=true;$('#generate').textContent='Opening…';$('#content').inert=true;$('#back').disabled=true;
+ try{const response=await fetch(src);if(!response.ok)throw Error();const id=await ProductPhotos.add(await response.blob(),'Your photo');sessionStorage.setItem('tool-studio-photo',id);location.href='功能工作室_v0.1.html?'+new URLSearchParams({tool:'hairstyle',entry:params.get('sourceTab')==='discover'?'discover':'events',photo:id})}
+ catch{studioSelecting=false;$('#content').inert=false;$('#back').disabled=false;render();notify('Couldn’t open this photo. Please try again.')}
+}
 function stopCamera(){cameraAttempt++;if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;$('#camera-video').srcObject=null}
 function clearCapture(){if(captured)URL.revokeObjectURL(captured.url);captured=null;$('#camera-photo').removeAttribute('src')}
 function closeCamera(){stopCamera();if($('#camera').open)$('#camera').close();clearCapture()}
@@ -313,7 +321,7 @@ document.addEventListener('click',e=>{
  if('selfie'in d){selfieTarget=activeSlot;openCamera();return}
  if('choose'in d){$('[data-upload]')?.focus();return}
  if(d.preview){openPreview(d.preview,Number(d.index||0));return}
- if(b.id==='generate'||b.id==='retry')submit();
+ if(b.id==='generate'||b.id==='retry'){if(studioPick)continueToStyling();else submit();}
  else if(b.id==='remake'){clearTask();slots=[null,null];slotErrors=[false,false];activeSlot=0;submitted=null;change('pick')}
  else if(b.id==='change-photo'||b.id==='again'){if(submitted)submitted.forEach((src,i)=>slots[i]=src);change('pick')}
  else if(b.id==='check'){if(task){CameraPhotoCreation.tick();syncTask();if(task.status==='timeout'){const outcome=$('#outcome').value;if(outcome==='unknown')notify('This request is still waiting for confirmation.');else CameraPhotoTasks.update(task.id,{status:outcome==='failed'?'failed':'completed'})}}else{const result=$('#outcome').value;if(result==='unknown')notify('This request is still waiting for confirmation.');else change(result)}}
@@ -341,6 +349,12 @@ $('#camera').addEventListener('cancel',event=>{event.preventDefault();closeCamer
 function syncSmall(){if(matchMedia('(max-width:480px)').matches)$('.phone').dataset.small=String(innerHeight<720);else $('.phone').dataset.small=String(parseInt(getComputedStyle($('.phone')).getPropertyValue('--h'))<720)}
 window.addEventListener('resize',syncSmall);
 window.addEventListener('pagehide',()=>{clearTimeout(timer);clearTimeout(sheetWheelTimer);stopCamera();uploaded.forEach(url=>URL.revokeObjectURL(url))});
+if(studioPick){
+ document.title='Upload photo · AI Styling Studio';
+ document.querySelector('.review h2').textContent='造型室 · 复用模板上传页';
+ document.querySelector('.review .note').textContent='与素材模板共用上传页面、相册／自拍入口、图库及预览交互。选好照片后Continue进入造型室款式选择，不在此提交生成任务。';
+ document.querySelectorAll('.review [data-count],.review [data-state]').forEach(b=>{if(!['empty','pick'].includes(b.dataset.state))b.disabled=true});
+}
 syncSmall();
 render();
 initialize();
