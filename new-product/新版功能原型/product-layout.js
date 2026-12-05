@@ -12,7 +12,7 @@ function productToolItems(){return [productTask('Profile photo','<circle cx="12"
 productTask('Headshots','<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/>','data-product-link="创作功能预览_v0.1.html?feature=headshots"'),
 productTask('Transform','<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>','data-product-link="创作功能预览_v0.1.html?feature=transform"'),
 productTask('Background','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 5 5 3-3 4 4"/>','data-product-studio="background"'),
-productTask('Hairstyle','<path d="M5 17V9a7 7 0 0 1 14 0v8M8 9c4 0 5-3 5-3s0 4 4 5M8 13v2a4 4 0 0 0 8 0v-2"/>','data-product-link="发型详情页_v0.1.html?v=me-tabs-full-74"'),
+productTask('Hairstyle','<path d="M5 17V9a7 7 0 0 1 14 0v8M8 9c4 0 5-3 5-3s0 4 4 5M8 13v2a4 4 0 0 0 8 0v-2"/>','data-product-link="造型室照片上传_v0.1.html?entry=discover"'),
 productTask('Filters','<circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/>','data-product-link="主题合集页_v0.1.html?collection=back-to-80s&filterCategory=all&v=me-tabs-full-74"'),
 ...(new URLSearchParams(location.search).get('toolsDemo')==='8'?[
 productTask('Tool 7','<path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 12h8m-4-4v8"/>','disabled title="Layout placeholder"'),
@@ -37,7 +37,7 @@ function productHome(){return `<div class="product-home">
 <section class="product-browse" aria-label="Featured photo and video collections"><div class="editorial home-v4">${catalogue('photo',true)}</div></section></div>`;}
 function productEvents(){
  const icons={spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',face:'<circle cx="12" cy="10" r="7"/><path d="M5 21a7 7 0 0 1 14 0M9 10h.01M15 10h.01m-6 4q3 2 6 0"/>',shirt:'<path d="m8 3-5 3-2 5 4 2 2-3v11h10V10l2 3 4-2-2-5-5-3q-4 4-8 0Z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',repair:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 4 4m2-8h5m-2.5-2.5v5"/>',pen:'<path d="m15 3 6 6L9 21H3v-6Z M12 6l6 6"/>',cube:'<path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/>'};
- const existing=productToolItems().slice(0,6).map((item,i)=>{const key=['avatar','headshots','transform','background','hairstyle','filters'][i];return item.replace(/data-product-(?:link|studio)="[^"]*"/,`data-product-link="功能工作室_v0.1.html?tool=${key}&entry=events"`);});
+ const existing=productToolItems().slice(0,6).map((item,i)=>{const key=['avatar','headshots','transform','background','hairstyle','filters'][i];return item.replace(/data-product-(?:link|studio)="[^"]*"/,`data-product-link="${key==='hairstyle'?'造型室照片上传_v0.1.html?entry=events':'功能工作室_v0.1.html?tool='+key+'&entry=events'}"`);});
  const planned=(title,icon)=>`<button class="product-task hub-planned" data-product-link="功能工作室_v0.1.html?tool=${({Beauty:'beauty','Outfit swap':'outfit','Photo effects':'effects',Lighting:'lighting','Photo repair':'repair',Sketch:'sketch','3D figurine':'figurine'})[title]}&entry=events" aria-label="${title}, preview">${productIcon(icon)}<strong>${title}</strong><small>Coming soon</small></button>`;
  const group=(title,items)=>`<section class="hub-group"><h2>${title}</h2><div class="hub-tool-grid">${items.join('')}</div></section>`;
  const groups=[
