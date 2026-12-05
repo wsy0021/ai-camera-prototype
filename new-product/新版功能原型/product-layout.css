@@ -259,3 +259,24 @@
 .product-tools-list .product-task:hover{background:#ffffff0b}
 @keyframes product-tools-enter{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.product-tools-sheet{animation:none}}
+
+/* Tools hub: compact tool grid followed by creation routes. */
+.phone[data-product-page="events"]{background:radial-gradient(ellipse at 80% 0%,#73544230,transparent 48%),var(--bg)}
+.phone[data-product-page="events"]>.top,.phone[data-product-page="events"]>.status{background:transparent}
+.product-tools-hub{padding:16px 20px 28px}
+.product-tools-hub h2{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.25px}
+.hub-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px;margin-top:20px}
+.hub-tool-grid .product-task{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:76px;padding:8px 0;gap:10px;border:0;background:none;border-radius:12px}
+.hub-tool-grid .product-task svg{width:25px;height:25px;color:var(--fg);stroke-width:1.6}
+.hub-tool-grid .product-task strong{font-size:11px;line-height:16px;font-weight:500;text-align:center;color:var(--fg)}
+.hub-create{margin-top:32px}
+.hub-create-list{display:grid;gap:8px;margin-top:16px}
+.hub-create-row{display:flex;align-items:center;gap:14px;width:100%;min-height:82px;padding:16px;border-radius:18px;background:#ffffff07;text-align:left;border:1px solid #ffffff05}
+.hub-create-icon{width:32px;flex:none;color:var(--product-accent)}
+.hub-create-icon svg{display:block;width:28px;height:28px}
+.hub-create-copy{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.hub-create-copy strong{font-size:16px;line-height:20px;font-weight:600}
+.hub-create-copy>span{font-size:12px;line-height:17px;color:var(--muted)}
+.hub-create-row>svg{flex:none;width:16px;height:16px;color:#ffffff50}
+.hub-tool-grid .product-task:hover,.hub-create-row:hover{background:#ffffff0d}
+@media(max-width:380px){.product-tools-hub{padding-left:16px;padding-right:16px}.hub-create-row{padding:14px;gap:10px}}
