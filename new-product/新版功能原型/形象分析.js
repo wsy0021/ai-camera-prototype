@@ -16,14 +16,15 @@ function renderSelection(){
 }
 function render(){
  if(state==='select'){renderSelection();return}
- $('.top h1').textContent=state==='success'?'Your analysis':'Image analysis';$('#footer').replaceChildren();
+ $('.top h1').hidden=true;$('#footer').replaceChildren();
  if(state==='success'){
   $('#content').innerHTML='<article class="report"><div class="report-head"><img data-input alt="Your analysis photo"><small>DEMO REPORT</small><h2>'+selected.title+'</h2><p>This example shows the report format. It isn’t an analysis of your photo.</p></div>'+selected.report.map(([title,text],i)=>'<section class="report-card"><span class="num">0'+(i+1)+'</span><h3>'+title+'</h3><p>'+text+'</p></section>').join('')+'<p class="report-note">Explore what feels right for you. These are styling ideas, not rules.</p></article>';
   sourceImage();action('Save report',save);action('Try another',backToSelection,true);return;
  }
- const copy={loading:['Opening your photo…',''],submitting:['Starting your analysis…','Please wait a moment.'],generating:['A fresh perspective is on its way','We’re exploring your '+selected.title.toLowerCase()+'. You can leave and find your report in Me.'],failed:['Your next idea is worth another try','We couldn’t complete this analysis. Your photo and template are still here—ready when you are.'],unknown:['Waiting for confirmation','Check this request before starting another analysis.'],missing:['This report is unavailable','Choose your photo again to get started.']}[state];
- $('#content').innerHTML='<div class="state"><img data-input alt="Your analysis photo">'+(['generating','submitting','loading'].includes(state)?'<div class="track" role="progressbar" aria-label="Analysis in progress"></div>':'')+'<h2>'+copy[0]+'</h2><p>'+copy[1]+'</p></div>';sourceImage();
- if(['loading','submitting','generating'].includes(state)){const b=action(state==='generating'?'Analyzing…':'Please wait…',()=>{});b.disabled=true}
+ const copy={loading:['Opening your photo…',''],submitting:['Starting your analysis…','Please wait a moment.'],generating:['A fresh perspective is on its way','Your analysis is in progress. Keep exploring and find your report in Me.'],failed:['Your next idea is worth another try','We couldn’t complete this analysis. Your photo and template are still here—ready when you are.'],unknown:['Waiting for confirmation','Check this request before starting another analysis.'],missing:['This report is unavailable','Choose your photo again to get started.']}[state];
+ $('#content').innerHTML='<div class="state'+(state==='generating'?' is-generating':'')+'"><img data-input alt="Your analysis photo">'+(['generating','submitting','loading'].includes(state)?'<div class="track" role="progressbar" aria-label="Analysis in progress"></div>':'')+'<h2>'+copy[0]+'</h2><p>'+copy[1]+'</p></div>';sourceImage();
+ if(state==='generating')action('Explore more',()=>{location.href='首页功能探索_v0.1.html?'+new URLSearchParams({tab:entry})});
+ else if(['loading','submitting'].includes(state)){const b=action('Please wait…',()=>{});b.disabled=true}
  else if(state==='failed')action('Try again',backToSelection);
  else if(state==='unknown')action('Check status',()=>{CameraPhotoCreation.tick();sync();if(state==='unknown')notify('Still waiting for confirmation. No new analysis was submitted.')});
  else action('Choose photo',upload);

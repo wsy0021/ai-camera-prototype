@@ -1,7 +1,7 @@
 {
   "version": "review-20261121-r2",
   "date": "2026-11-21",
-  "requirementsSHA256": "61bd842de3fa3f9ad5ff13b39e7c1b359995fccff487235f38c764000cd9da53",
+  "requirementsSHA256": "45e89189dcc671096242c4a8d8c0076f785946c82b542d5f7f4ce13db70f2bac",
   "modules": [
     "overview",
     "home",
