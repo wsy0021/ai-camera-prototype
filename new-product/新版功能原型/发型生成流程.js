@@ -33,7 +33,7 @@ function paint(){
  $('#library').disabled=busy;$('#upload').disabled=busy;$('#remove').hidden=flow!=='pick'||!photo;
  const action=$('#generate');
  action.disabled=['checking','submitting','generating'].includes(flow)||loading;
- action.textContent=({checking:'Checking photo…',submitting:'Submitting…',generating:'Generating…',failed:'Try again',success:'Try another style',unknown:'Check status',missing:'Start again'})[flow]||(loading?'Loading photo…':photo?'Generate':'Upload photo');
+ action.textContent=({checking:'Checking photo…',submitting:'Submitting…',generating:'Generating…',failed:'Change photo or style',success:'Try another style',unknown:'Check status',missing:'Start again'})[flow]||(loading?'Loading photo…':photo?'Generate':'Upload photo');
  action.setAttribute('aria-busy',String(['checking','submitting','generating'].includes(flow)||loading));
  if(flow==='success'){
  action.textContent='Save photo';$('.foot').classList.add('hair-success-footer');
@@ -48,7 +48,7 @@ function paint(){
  }else if(flow==='success'){
  layer.innerHTML='<button class="hair-result-button" data-hair="preview" aria-label="Preview result"><img src="'+task.resultImage+'" alt="Illustrative hairstyle sample"></button><span class="hair-result-caption">Ready · Demo sample</span>';
  }else if(flow==='failed'){
- layer.innerHTML='<div role="status"><h2>Generation failed</h2><p>Your photo and hairstyle are kept.</p></div><button data-hair="edit">Change photo or style</button>';
+ layer.innerHTML='<div role="status"><h2>Generation failed</h2><p>Your photo and hairstyle are kept.</p></div>';
  }else if(flow==='unknown'){
  layer.innerHTML='<h2>Waiting for confirmation</h2><p>Check this request before trying again.</p>';
  }else{
@@ -65,7 +65,7 @@ async function begin(retry=false){if(submitting||flow==='checking'||flow==='subm
 if(!retry)snapshot={photoId:photo.id,src:photoURL,styleId:c.items[selected][1],outcome:$('#hair-outcome').value};
 flow='checking';minimized=false;paint();checkTimer=setTimeout(async()=>{if(token!==operation)return;const check=$('#hair-check').value;if(check!=='pass'){flow='failed';inputError=check==='fail'?'Photo check failed. Choose a clearer, front-facing photo.':'Couldn’t check your photo. Please try again.';submitting=false;paint();return}
 flow='submitting';paint();let made=null;try{made=CameraPhotoTasks.create(snapshot.styleId,old?.id);const recovery=await CameraEditorRecovery.save(made.id,[{src:snapshot.src,name:'Your photo',zoom:1,x:0,y:0}],0);if(!recovery)throw Error('storage');const browse=new URL('首页功能探索_v0.1.html',location.href);browse.searchParams.set('tab',origin);task=CameraPhotoTasks.update(made.id,{status:'generating',photoFlow:true,toolStudio:true,inputCount:1,resultImage:CameraPhotoTasks.styles[snapshot.styleId].image,inputRecovery:true,sourceParams:{hubTool:'hairstyle',sourceTab:origin},backgroundReturn:browse.href,browseOrigin:{tab:origin,type:'photo'},previewOutcome:snapshot.outcome,previewFinishAt:Date.now()+6500,hubPhoto:snapshot.photoId});flow='generating';setURL();paint();}catch{if(made)CameraPhotoTasks.remove(made.id);flow='failed';notify('Couldn’t submit. Your photo and hairstyle are kept. Please try again.');paint()}finally{submitting=false}},1200);}
-$('#generate').onclick=()=>{if($('#generate').disabled)return;if(flow==='success'){save();return}if(flow==='missing'){edit();return}if(flow==='unknown'){CameraPhotoCreation.tick();sync();if(flow==='unknown')notify('Still waiting for confirmation. No new request was submitted.');return}if(flow==='failed'){retry();return}if(!photo){$('#file').click();return}begin()};
+$('#generate').onclick=()=>{if($('#generate').disabled)return;if(flow==='success'){save();return}if(flow==='missing'){edit();return}if(flow==='unknown'){CameraPhotoCreation.tick();sync();if(flow==='unknown')notify('Still waiting for confirmation. No new request was submitted.');return}if(flow==='failed'){edit();return}if(!photo){$('#file').click();return}begin()};
 function retry(){if(task?.previewOnly){showState('generating');previewTimer=setTimeout(()=>showState($('#hair-outcome').value==='failed'?'failed':'success'),6500);return}if(!snapshot){notify('Choose your photo again to retry.');edit();return}snapshot.outcome=$('#hair-outcome').value;begin(true)}
 async function save(){if(flow!=='success')return;const buttons=[...layer.querySelectorAll('[data-hair=save]'),$('#generate')];buttons.forEach(b=>b.disabled=true);try{const r=await fetch(task.resultImage);if(!r.ok)throw Error();const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=task.styleId+'-demo.'+(blob.type.includes('svg')?'svg':'jpg');a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Download started.')}catch{notify('Couldn’t save this photo. Try saving again.')}finally{buttons.forEach(b=>b.disabled=false)}}
 async function edit(){
