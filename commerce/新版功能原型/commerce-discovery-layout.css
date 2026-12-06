@@ -1,0 +1,134 @@
+/* 上层功能区由浅色承托，白色内容层向下延伸。 */
+.phone[data-product-page=discover]{background:#f4eddb}
+.phone[data-product-page=discover]>.status{background:#f4eddb}
+.phone[data-product-page=discover]>#top{display:none}
+.phone[data-product-page=discover]>.view{background:#fff}
+.phone[data-product-page=discover] .product-home{padding:0 0 80px;background:linear-gradient(130deg,#f4eddb 0%,#f4f1e8 46%,#edf0e7 100%)}
+.phone[data-product-page=discover] .product-start{padding:8px 16px 0;margin:0}
+.phone[data-product-page=discover] .discovery-entry-block{padding:0}
+.phone[data-product-page=discover] .discovery-skills{margin:0;padding:0 0 7px;background:transparent;border:0;border-radius:0;overflow:visible}
+.phone[data-product-page=discover] .discovery-skill{background:rgba(255,255,255,.83);box-shadow:none;border:1px solid rgba(255,255,255,.65)}
+.phone[data-product-page=discover] .discovery-skills-toggle{height:25px;color:#a49b87}
+.phone[data-product-page=discover] .discovery-content-surface{position:relative;background:#fff;border-radius:24px 24px 0 0;padding:20px 20px 0;min-height:400px}
+.phone[data-product-page=discover] .discovery-content-surface .discovery-case-section{padding:0;margin:0 0 24px;border:0}
+.phone[data-product-page=discover] .discovery-content-surface .product-browse{margin:0;padding:0}
+.phone[data-product-page=discover] .discovery-content-surface h2{margin-top:0}
+/* 状态栏与功能区共用嵌入式背景，避免顶部白色断层。 */
+.phone[data-product-page=discover]>.status{background:#f4eddb!important;background-image:none!important}
+.phone[data-product-page=discover] .product-home{background:#f4eddb}
+/* 顶部承托层 + 向上叠入的白色内容层。 */
+.phone[data-product-page=discover]{background:#f2dea9}
+.phone[data-product-page=discover]>.status{background:#f2dea9!important}
+.phone[data-product-page=discover] .product-home{background:#fff}
+.phone[data-product-page=discover] .product-start{position:relative;padding:10px 16px 25px;background:linear-gradient(180deg,#f2dea9 0%,#f5e7c5 66%,#f6ecd5 100%)}
+.phone[data-product-page=discover] .discovery-skills{padding-bottom:0}
+.phone[data-product-page=discover] .discovery-secondary-grid .discovery-skill{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.7)}
+.phone[data-product-page=discover] .discovery-skills-toggle{height:27px;color:#a39063}
+.phone[data-product-page=discover] .discovery-content-surface{z-index:1;margin-top:-16px;border-radius:27px 27px 0 0;padding:23px 20px 0;border-top:1px solid rgba(255,255,255,.95);box-shadow:0 -5px 18px rgba(104,82,30,.065)}
+.phone[data-product-page=discover] .discovery-content-surface .discovery-case-section>h2{font-size:19px;line-height:27px;margin-bottom:15px}
+
+/* 次要功能收进下层，图标在上、名称在下，五列两行。 */
+.phone[data-product-page=discover] .product-start{padding-bottom:35px}
+.phone[data-product-page=discover] .discovery-small-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:3px;row-gap:18px;margin:0 -7px 25px;padding:0 0 20px;border-bottom:1px solid #f1f0ed}
+.phone[data-product-page=discover] .discovery-small-tools .discovery-skill{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;height:auto;min-height:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none;overflow:visible;color:#4d4a43}
+.small-tool-icon{position:relative;display:grid;place-items:center;width:40px;height:37px}
+.small-tool-icon svg{display:block;width:31px;height:31px;fill:none;stroke:#57534c;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.small-tool-icon .small-tool-tint{fill:#f2dfab;stroke:none;transform:translate(1px,-1px)}
+.discovery-small-tools .discovery-skill:nth-child(3n+2) .small-tool-tint{fill:#d9e6e8}
+.discovery-small-tools .discovery-skill:nth-child(3n) .small-tool-tint{fill:#e5dff0}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-label{font-size:10px;line-height:16px;white-space:nowrap;font-weight:400;letter-spacing:0}
+.phone[data-product-page=discover] .discovery-small-tools .discovery-skill:active{opacity:.6}
+
+/* 热门营销玩法：轻量整体卡片，标题行 + 素材入口。 */
+.phone[data-product-page=discover] .discovery-small-tools{margin-bottom:4px;padding-bottom:10px;border-bottom:0}
+.material-shelf{margin:2px -5px 24px;padding:15px 12px 13px;border:1px solid #f1eee7;border-radius:20px;background:radial-gradient(ellipse at 5% 0%,#fbf0e9 0%,#fffdf8 40%,#fff 78%);overflow:hidden}
+.material-heading{display:flex;align-items:baseline;gap:9px;margin:0 0 13px;white-space:nowrap}
+.phone .material-heading h2{margin:0;font-size:16px;line-height:23px;font-weight:650;letter-spacing:-.4px;color:#302d28}
+.material-heading p{margin:0;font-size:11px;line-height:18px;color:#898278;letter-spacing:-.2px}
+.material-rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-12px;padding:0 12px 1px 0;overscroll-behavior-x:contain}
+.material-rail::-webkit-scrollbar{display:none}
+.material-effect{position:relative;display:block;flex:0 0 calc((100% - 28px)/3);height:auto;aspect-ratio:153/232;overflow:hidden;border-radius:12px;scroll-snap-align:start;color:#fff;text-decoration:none;background:#c3bcaa;isolation:isolate;transition:opacity 120ms ease-out}
+.material-art{position:absolute;inset:0;background:#e9e5dc}
+.material-art img{display:block;width:100%;height:100%;object-fit:cover}
+.material-effect:after{content:'';position:absolute;inset:36% 0 0;z-index:1;background:linear-gradient(180deg,transparent 0%,rgba(55,49,36,.12) 20%,rgba(85,77,58,.65) 58%,rgba(111,100,78,.94) 100%);pointer-events:none}
+.material-copy{position:absolute;z-index:2;left:7px;right:7px;bottom:7px;display:flex;flex-direction:column;gap:7px;min-width:0;text-align:left}
+.material-copy>strong{display:block;font-size:12px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 5px #0002}
+.material-use{display:flex;align-items:center;justify-content:center;min-height:29px;border:1px solid #ffffff12;border-radius:7px;background:#ffffff24;color:#fff;font-size:12px;line-height:18px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.material-effect:active{opacity:.75}
+.material-effect:focus-visible{outline:2px solid #a68440;outline-offset:2px}
+@media(max-width:380px){.phone .material-heading h2{font-size:15px}.material-heading{gap:7px}.material-heading p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.material-effect{transition:none}}
+
+/* 三项核心视频能力并列。 */
+.phone[data-product-page=discover] .discovery-primary-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill{height:130px;padding:10px 8px 13px;border-radius:12px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill>span{padding-right:0;gap:4px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill strong{font-size:14px;line-height:20px;letter-spacing:-.4px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill small{font-size:9px;line-height:14px;letter-spacing:-.3px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-entry-arrow{right:8px;bottom:44px;width:13px;height:13px;color:#ffffffd9}
+/* 主次拼版：左侧主功能，右侧两个紧凑入口。 */
+.phone[data-product-page=discover] .discovery-primary-grid{grid-template-columns:1.05fr 1fr;grid-template-rows:104px 74px;gap:9px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill{height:auto;min-height:0;display:block;padding:13px 11px;overflow:hidden;border:1px solid #ffffff70;border-radius:17px;text-align:left;isolation:isolate}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:after{display:none}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill>span{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;padding:0}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill strong{font-size:17px;line-height:24px;font-weight:650;color:#34362d;letter-spacing:-.4px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill small{font-size:10px;line-height:16px;color:#858579;letter-spacing:0}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill img{position:absolute;inset:auto;z-index:1;object-fit:cover;border:3px solid #ffffffb3;box-shadow:0 4px 12px #55563b0a}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(1){grid-row:1/3;background:#e1e9c9;border-top-right-radius:37px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(1) img{width:96px;height:111px;right:-4px;bottom:-5px;border-radius:17px;transform:rotate(-9deg);object-position:center}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(1):before{content:'';position:absolute;right:48px;bottom:6px;width:65px;height:83px;border-radius:14px;background:#f1f5de;border:2px solid #ffffff8c;transform:rotate(-20deg)}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(1) .discovery-entry-arrow{left:12px;right:auto;bottom:14px;width:40px;height:25px;background:#48563b;border-radius:16px;color:#fff;padding:4px 12px;z-index:3}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2){background:#eee1d8;padding-top:13px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2) img{width:70px;height:80px;right:-6px;bottom:-15px;border-radius:13px;transform:rotate(10deg)}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2)>span{max-width:117px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2) small{font-size:9px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2) .discovery-entry-arrow{left:12px;right:auto;bottom:12px;width:14px;height:14px;color:#8f7667;z-index:3}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3){background:#f2e9bc;padding-top:12px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3) strong{font-size:15px;line-height:21px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3) small{font-size:9px;line-height:14px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3) img{width:56px;height:63px;right:-6px;bottom:-8px;border-radius:12px;transform:rotate(10deg)}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3) .discovery-entry-arrow{display:none}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(1)>span{position:absolute;left:12px;top:16px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(2)>span{position:absolute;left:11px;top:13px}
+.phone[data-product-page=discover] .discovery-primary-grid .discovery-skill:nth-child(3)>span{position:absolute;left:11px;top:12px}
+
+/* 分区层级：功能、营销玩法、推荐内容由浅灰留白隔开。 */
+.phone[data-product-page=discover] .product-home{background:#f5f5f3}
+.phone[data-product-page=discover] .discovery-content-surface{background:#f5f5f3;padding:0;border-top:0;box-shadow:none;overflow:hidden}
+.phone[data-product-page=discover] .discovery-small-tools{margin:0 0 12px;padding:23px 13px 19px;background:#fff;border:0;border-radius:27px 27px 0 0}
+.phone[data-product-page=discover] .material-shelf{margin:0 12px 12px;padding:15px 12px 14px;border:1px solid #efede7;border-radius:18px;background:radial-gradient(ellipse at 5% 0%,#fcf4ed 0%,#fffdf9 38%,#fff 78%)}
+.phone[data-product-page=discover] .discovery-content-surface .product-browse{margin:0;padding:18px 20px 20px;background:#fff;border-radius:18px 18px 0 0}
+
+/* Compact launcher tiles, matching the shared light palette. */
+.phone[data-product-page=discover] .discovery-small-tools{column-gap:8px;row-gap:16px;margin-left:0;margin-right:0;padding:0 0 18px}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#fafafa,#f0f0f3);border:1px solid #e6e6ea;box-shadow:inset 0 1px 0 #fff}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon svg{width:27px;height:27px;stroke:#4e4e54;stroke-width:1.65}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-tint{display:none}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-label{font-size:10px;line-height:16px}
+.phone[data-product-page=discover] .discovery-small-tools [hidden]{display:none!important}
+.phone[data-product-page=discover] .discovery-tools-toggle .small-tool-icon{background:#fff7e6;border-color:#efdfb8}
+.phone[data-product-page=discover] .discovery-small-tools button:focus-visible{outline:2px solid #d99c36;outline-offset:4px;border-radius:16px}
+@media(max-width:380px){.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon{width:47px;height:47px;border-radius:14px}}
+
+.phone[data-product-page]>.nav#nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+/* Independent floating creation tab beside the three destinations. */
+.phone[data-product-page]>.nav#nav{left:12px!important;right:86px!important;bottom:22px!important;height:64px!important;border-radius:24px!important}
+.phone[data-product-page]>.activity-entry[data-product-studio]{left:auto!important;right:12px!important;top:auto!important;bottom:22px!important;width:64px!important;height:64px!important;border-radius:22px!important;transform:none!important;cursor:pointer;touch-action:manipulation}
+
+.phone[data-product-page]>.nav#nav button>span{display:block!important;flex:0 0 16px!important;font-size:11px!important;line-height:16px!important;margin:0!important}
+/* Keep the launcher clear of the curved section edges. */
+.phone[data-product-page=discover] .discovery-small-tools{padding:24px 20px 22px;column-gap:12px;row-gap:22px;margin-bottom:12px;align-items:start}
+.phone[data-product-page=discover] .discovery-small-tools .discovery-skill{gap:9px;min-width:0}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon{width:46px;height:46px;border-radius:14px}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon svg{width:25px;height:25px}
+.phone[data-product-page=discover] .discovery-small-tools .small-tool-label{font-size:10px;line-height:17px}
+@media(max-width:380px){.phone[data-product-page=discover] .discovery-small-tools{padding-left:16px;padding-right:16px;column-gap:8px}.phone[data-product-page=discover] .discovery-small-tools .small-tool-icon{width:44px;height:44px}}
+
+/* Commerce library cards use the same full-cover composition as marketing materials. */
+.phone[data-product-page=templates] .commerce-material-card{position:relative;overflow:hidden;border:0;border-radius:13px;background:#eee;box-shadow:none;padding:0}
+.phone[data-product-page=templates] .commerce-material-card>button{position:relative;display:block;width:100%;height:auto;aspect-ratio:153/232;padding:0;border:0;border-radius:13px;overflow:hidden;background:#eee;text-align:left}
+.phone[data-product-page=templates] .commerce-material-card>button>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.phone[data-product-page=templates] .commerce-material-card>button>.commerce-material-copy{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:10px;padding:35px 10px 10px;background:linear-gradient(transparent,#0008);color:#fff;transform:none;text-align:left}
+.phone[data-product-page=templates] .commerce-material-copy>strong{font-size:13px;line-height:19px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #0003}
+.phone[data-product-page=templates] .commerce-material-use{position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;padding:0;border:1px solid #ffffff24;border-radius:7px;background:#ffffff24;color:#fff;font-size:12px;line-height:18px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:none}

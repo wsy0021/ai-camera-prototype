@@ -1,5 +1,9 @@
 /* Function configurations are prototype proposals, not connected model capabilities. */
 const commerceFunctions=[
+ {id:'ai-makeover',title:'AI形象改造',media:'photo',image:true,upload:'上传人物照片',hint:'选择面部清晰、无遮挡的人物照片',description:'改造要求',placeholder:'描述想尝试的发型、妆容、穿搭风格，以及希望保留的特征。',examples:[]},
+ {id:'fashion-shoot',title:'服装商拍',media:'photo',image:true,upload:'上传服装图片',hint:'选择服装款式、颜色和细节清晰的图片',description:'商拍要求',placeholder:'描述想要的模特风格、拍摄场景、姿势与构图。',examples:[]},
+ {id:'emotional-talk',title:'情感口播',media:'video',image:true,upload:'上传人物照片',hint:'选择希望出镜的人物照片，面部清晰、无遮挡',description:'口播文案',placeholder:'输入想说的话，或描述情感主题，让 AI 帮你完善文案。',examples:[]},
+ {id:'video-remake',title:'视频复刻',media:'video',image:true,upload:'上传商品图',hint:'选择主体清晰、包装完整的商品图片',description:'补充要求',placeholder:'例如：保留参考视频的镜头节奏，突出商品外观和使用场景。',examples:[['商品展示','skincare.jpg','参考示例的商品展示节奏。']]},
  {id:'store-video',title:'探店视频',media:'video',image:true,upload:'上传门店图片',hint:'选择门店环境或特色商品的清晰图片',description:'探店描述',placeholder:'介绍门店特色、环境，以及想展示的探店路线。',examples:[['街角咖啡店','coffee.jpg','从门店外观切入，展示店内环境与咖啡制作，整体轻松自然。'],['午后茶饮','tea.jpg','从街景走进茶饮店，展示吧台与特色饮品。']]},
  {id:'text-video',title:'文生视频',media:'video',image:false,description:'画面描述',placeholder:'描述场景、主体动作、镜头变化和画面风格。',examples:[['午后光影','chair.jpg','午后的阳光透过窗户，镜头缓慢掠过安静的房间。'],['雨夜故事','novel.svg','雨夜街头，两位久别重逢的朋友在路灯下相遇，电影质感。']]},
  {id:'product-detail',title:'电商详情页',media:'photo',image:true,upload:'上传商品图',hint:'选择主体清晰、包装完整的图片',description:'详情页描述',placeholder:'描述商品特点、要展示的信息和页面风格。',examples:[['护肤品详情','skincare.jpg','白色简洁背景，展示瓶身、质地和包装细节，预留商品信息排版区域。'],['通勤包详情','bag.jpg','分区展示包袋外观、收纳空间和材质细节，简洁电商风格。']]},

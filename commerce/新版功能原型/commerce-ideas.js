@@ -2,14 +2,18 @@
 labels.ideas='创意馆';ids.ideas='创意馆';pageStates.ideas='normal';
 labels.functions='热门工具';ids.functions='热门工具';pageStates.functions='normal';
 const ideasIcon='<path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>';
-productNav=function(){return [['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['ideas','创意馆',productIcon(ideasIcon)],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
+productNav=function(){return [['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
 const ideasBaseHeader=header;
 let toolOrigin=new URLSearchParams(location.search).get('toolOrigin')||'discover';
-if(!['discover','templates','ideas','me'].includes(toolOrigin))toolOrigin='discover';
+if(!['discover','templates','me'].includes(toolOrigin))toolOrigin='discover';
 header=function(){if(tab==='functions')return `<button class="topic-back" data-tools-back aria-label="返回">‹</button><h1 class="topic-title">热门工具</h1><span class="topic-header-spacer" aria-hidden="true"></span>`;return ['ideas'].includes(tab)?`<div class="brand-heading"><h1>${labels[tab]}</h1></div>`:ideasBaseHeader();};
 const ideasCards={
- '视频带货':['commerce/skincare.jpg','让商品动起来','sand','c-skin'],
- '剧情带货':['commerce/coffee.jpg','把卖点写进故事','blue','c-coffee'],
+ '视频复刻':['commerce/skincare.jpg','一键复刻爆款视频','sand'],
+ 'AI形象改造':['portraits-v3/warm.jpg','发现不一样的自己','rose'],
+ '服装商拍':['commerce/shoes.jpg','为服装拍出上身质感','sand'],
+ '情感口播':['portraits-v3/studio-portrait.jpg','让照片说出心里话','blue'],
+ '视频带货':['commerce/skincare.jpg','一张商品图，生成带货视频','sand','c-skin'],
+ '剧情带货':['commerce/coffee.jpg','用好故事，让商品更好卖','blue','c-coffee'],
  '探店视频':['commerce/cafe-interior.jpg','记录店里的好时光','sage'],
  '电商详情页':['commerce/cosmetics.jpg','展示商品与卖点','blue'],
  '创意海报':['commerce/perfume.jpg','让好物更出彩','rose'],
@@ -27,14 +31,14 @@ function ideasTool(name){
  return `<button class="ideas-promo ideas-promo-${tone}" ${template?`data-ideas-template="${template}"`:`data-ideas-function="${feature.id}"`} aria-label="${name}"><img src="../assets/${image}" alt="" loading="lazy"><span class="ideas-promo-copy"><strong>${name}</strong><small>${description}</small></span><span class="ideas-promo-action" aria-hidden="true">去创作 <i>↗</i></span></button>`;
 }
 function ideasPage(){return `<div class="ideas-directory">${[
- ['商品营销',['视频带货','剧情带货','探店视频','电商详情页','创意海报']],
- ['视频创作',['文生视频','图生视频','AI漫剧','小说推文','唱歌跳舞']],
- ['图片创作',['AI写真','照片编辑']]
+ ['商品营销',['视频复刻','视频带货','剧情带货','服装商拍','探店视频','电商详情页','创意海报']],
+ ['视频创作',['文生视频','图生视频','情感口播','AI漫剧','小说推文','唱歌跳舞']],
+ ['图片创作',['AI形象改造','AI写真','照片编辑']]
  ].map(([title,names])=>`<section class="ideas-group"><h2>${title}</h2><div class="ideas-promo-grid">${names.map(ideasTool).join('')}</div></section>`).join('')}</div>`;}
 // Full tools open above the current page, preserving its position.
 let toolsPanel=null;
 function closeCommerceFunctions(){if(!toolsPanel)return;toolsPanel.remove();toolsPanel=null;const phone=document.querySelector('.phone');[...phone.children].forEach(e=>{if(e.dataset.toolsInert==='1'){e.inert=false;delete e.dataset.toolsInert;}});const u=new URL(location.href);u.searchParams.delete('toolsSheet');history.replaceState(history.state,'',u);productFloatingEntry.focus({preventScroll:true});}
-function openCommerceFunctions(){if(toolsPanel)return;if(['discover','templates','ideas','me'].includes(tab))toolOrigin=tab;const u=new URL(location.href);u.searchParams.set('toolOrigin',toolOrigin);u.searchParams.set('toolsSheet','1');history.replaceState(history.state,'',u);const phone=document.querySelector('.phone');toolsPanel=document.createElement('div');toolsPanel.className='tools-sheet-layer';toolsPanel.innerHTML=`<button class="tools-sheet-mask" aria-label="关闭工具面板" data-tools-close tabindex="-1"></button><section class="tools-sheet" role="dialog" aria-modal="true" aria-labelledby="tools-sheet-title"><div class="tools-sheet-handle" aria-hidden="true"></div><header class="tools-sheet-heading"><h2 id="tools-sheet-title">热门工具</h2><button data-tools-close aria-label="关闭工具面板">×</button></header><div class="tools-sheet-scroll">${pageStates.functions==='loading'?'<div class="state">正在加载功能</div>':pageStates.functions==='error'?'<div class="state">功能加载失败<button data-tools-retry>重试</button></div>':ideasPage()}</div></section>`;[...phone.children].forEach(e=>{if(!e.inert){e.inert=true;e.dataset.toolsInert='1';}});phone.append(toolsPanel);try{toolsPanel.querySelector('.tools-sheet-scroll').scrollTop=Number(sessionStorage.getItem('commerce-tools-sheet-top'))||0;}catch{}toolsPanel.querySelector('.tools-sheet-heading button').focus({preventScroll:true});}
+function openCommerceFunctions(){if(toolsPanel)return;if(['discover','templates','me'].includes(tab))toolOrigin=tab;const u=new URL(location.href);u.searchParams.set('toolOrigin',toolOrigin);u.searchParams.set('toolsSheet','1');history.replaceState(history.state,'',u);const phone=document.querySelector('.phone');toolsPanel=document.createElement('div');toolsPanel.className='tools-sheet-layer';toolsPanel.innerHTML=`<button class="tools-sheet-mask" aria-label="关闭工具面板" data-tools-close tabindex="-1"></button><section class="tools-sheet" role="dialog" aria-modal="true" aria-labelledby="tools-sheet-title"><div class="tools-sheet-handle" aria-hidden="true"></div><header class="tools-sheet-heading"><h2 id="tools-sheet-title">热门工具</h2><button data-tools-close aria-label="关闭工具面板">×</button></header><div class="tools-sheet-scroll">${pageStates.functions==='loading'?'<div class="state">正在加载功能</div>':pageStates.functions==='error'?'<div class="state">功能加载失败<button data-tools-retry>重试</button></div>':ideasPage()}</div></section>`;[...phone.children].forEach(e=>{if(!e.inert){e.inert=true;e.dataset.toolsInert='1';}});phone.append(toolsPanel);try{toolsPanel.querySelector('.tools-sheet-scroll').scrollTop=Number(sessionStorage.getItem('commerce-tools-sheet-top'))||0;}catch{}toolsPanel.querySelector('.tools-sheet-heading button').focus({preventScroll:true});}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tools-close]')){e.stopImmediatePropagation();closeCommerceFunctions();}if(e.target.closest('[data-tools-retry]')){e.stopImmediatePropagation();closeCommerceFunctions();pageStates.functions='normal';openCommerceFunctions();}},true);
 document.addEventListener('keydown',e=>{if(!toolsPanel)return;if(e.key==='Escape'){e.preventDefault();closeCommerceFunctions();}if(e.key==='Tab'){const buttons=[...toolsPanel.querySelectorAll('button')].filter(x=>x.tabIndex>=0);const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 const directoryBaseContent=content;

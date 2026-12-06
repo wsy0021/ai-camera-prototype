@@ -131,3 +131,5 @@ body:has(> #composer) .feature-inline-examples{margin-top:28px;padding-bottom:10
 /* Center all header icons independently of text baselines. */
 body:has(> #composer)>header .icon:not([hidden]){display:grid;place-items:center;padding:0;line-height:1;flex-shrink:0}
 body:has(> #composer)>header .icon svg{display:block;width:24px;height:24px}
+
+body:has(> #composer) .video-settings-icon{display:grid;place-items:center;padding:7px 10px;min-width:34px}.chat-settings-fields fieldset{border:0;margin:0 0 21px;padding:0}.chat-settings-fields legend{font-size:13px;font-weight:600;margin-bottom:9px;color:#777267}.chat-settings-fields fieldset>div{display:flex;gap:8px;flex-wrap:wrap}.chat-settings-fields button{border:1px solid #e6e2da;border-radius:10px;padding:9px 13px;background:#fff;color:#817969;font-size:12px}.chat-settings-fields button[aria-pressed=true]{background:#fff2d9;border-color:#d9b87b;color:#795a23}

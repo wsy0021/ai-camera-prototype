@@ -211,3 +211,18 @@ body:has(.layout>.phone) .review :is(button,select){background:#fff;color:#24242
 .phone[data-product-page=me] .cm-making-failure{display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffffa0;border-radius:50%;font-size:19px;line-height:26px;font-weight:400}
 .phone[data-product-page=me] .cm-cover.failed>img{filter:brightness(.42)}
 @media(prefers-reduced-motion:reduce){.phone[data-product-page=me] .cm-making-spinner{animation:none}}
+
+/* 描述框内紧凑、可识别的AI辅助按钮。 */
+.phone.flow-form .description-assist-inline{display:flex;align-items:center;justify-content:flex-start;gap:0;width:calc(100% - 24px);min-height:36px;margin:3px 12px 8px;padding:7px 9px;border:1px solid #e6d7b7;border-radius:8px;background:#faf4e6;text-align:left;cursor:pointer;box-shadow:0 1px 2px #6d542408;transition:background-color 120ms ease,border-color 120ms ease}
+.phone .description-assist-inline .assist-inline-title{flex-shrink:0;font-size:12px;line-height:20px;font-weight:600;color:#947032}
+.phone .description-assist-inline .assist-inline-hint{font-size:11px;line-height:20px;font-weight:400;color:#96856b}
+.assist-inline-chevron{flex:0 0 14px;width:14px;height:14px;margin-left:auto;color:#96743e}
+.phone.flow-form .description-assist-inline:active{background:#efe3c9;border-color:#c9ac75}
+.description-assist-inline:focus-visible{outline:2px solid #b9944b;outline-offset:2px}
+.phone.flow-form .description-editor .description-tools{padding-top:2px}
+@media(hover:hover) and (pointer:fine){.phone.flow-form .description-assist-inline:hover{background:#f5ecd8;border-color:#d6bc8a}}
+@media(prefers-reduced-motion:reduce){.phone.flow-form .description-assist-inline{transition:none}}
+
+/* 页顶浅色操作反馈，位置不随内容滚动。 */
+.phone #toast,.phone:is(.flow-form,.muse-task,.task-detail-page) #toast{position:absolute;top:106px;bottom:auto;left:16px;right:16px;z-index:100;pointer-events:none}
+.phone #toast:not(:empty),.phone:is(.flow-form,.muse-task,.task-detail-page) #toast:not(:empty){padding:11px 14px;background:#fff9ed;color:#6b5732;border:1px solid #eadcbf;border-radius:12px;box-shadow:0 5px 18px #59471e12;font-size:12px;line-height:19px;font-weight:500;text-align:center}

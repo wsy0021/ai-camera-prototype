@@ -114,6 +114,8 @@ if(new URLSearchParams(location.search).get("toolsPanel")==="1")window.addEventL
 
 // 可拖动创作入口：跟手移动，松手吸附最近侧边，拖动不触发创作。
 (function enableFloatingDrag(){
+ // The creation entry now stays beside the bottom navigation.
+ return;
  const button=productFloatingEntry,phone=button.closest('.phone');
  let drag=null,x=0,y=0,frame=0,last=0,vx=0,vy=0;
  const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));

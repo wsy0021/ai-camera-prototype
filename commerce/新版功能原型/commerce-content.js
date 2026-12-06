@@ -7,7 +7,7 @@ Object.assign(labels,{discover:'推荐',templates:'带货',videos:'灵感',creat
 templateTopics.photo=commerceCategories;templateTopics.video=commerceCategories;
 catalogueCategories.templates='recommend';catalogueCategories.videos='recommend';
 const commerceBaseCatalogue=catalogue;
-function commerceTile(t){return `<article class="topic-tile commerce-tile"><button data-commerce-template="${t.id}" aria-label="查看${t.title}"><img src="${t.img}" alt="${t.sub}封面占位" loading="lazy"><span>${t.title}</span></button><small class="commerce-card-type">${t.sub}</small></article>`;}
+function commerceTile(t){return `<article class="topic-tile commerce-tile commerce-material-card"><button data-commerce-template="${t.id}" aria-label="查看${t.title}并制作同款"><img src="${t.img}" alt="${t.title}模板封面" loading="lazy"><span class="commerce-material-copy"><strong>${t.title}</strong><span class="commerce-material-use">做同款</span></span></button></article>`;}
 function commerceFeed(){const key=selectedTopic(),items=commerceItems.filter(t=>key==='recommend'||t.group===key);return `<div class="theme-catalogue commerce-explore">${tab==='templates'?commerceSellingHero():''}${templateNavigation()}<div class="topic-content"><div class="topic-template-groups"><div class="topic-dual">${items.map(commerceTile).join('')}</div></div></div></div>`;}
 themedCatalogue=commerceFeed;aiVideos=commerceFeed;
 // The home feed keeps its existing section shapes, with commerce images and titles.
@@ -91,7 +91,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelec
 /* Compact illustrated skill cards; expansion stays on the recommendation page. */
 let discoverySkillsExpanded=false;
 function discoverySkillsSection(){
- const names=['视频带货','剧情带货','探店视频','图生视频','创意海报','电商详情页','文生视频','AI漫剧','小说推文','唱歌跳舞','AI写真','照片编辑'];
+ const names=['视频带货','剧情带货','探店视频','图生视频','创意海报','电商详情页','文生视频','AI漫剧','小说推文','唱歌跳舞','AI写真','照片编辑','AI形象改造','服装商拍','情感口播'];
  const card=(name,i)=>{const [image,description]=ideasCards[name];const cover=i===1?'commerce/cafe-interior.jpg':image;return `<button class="discovery-skill" data-discovery-skill="${name}" ${i>=6&&!discoverySkillsExpanded?'hidden':''}><span><strong>${name}</strong>${`<small>${description}</small>`}</span><img src="../assets/${cover}" alt="">${i<2?'<svg class="discovery-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>':''}</button>`;};
  return `<section class="discovery-skills" aria-label="AI带货创作与更多工具"><div id="discovery-skills-grid"><div class="discovery-commerce-hero"><div class="discovery-primary-grid">${names.slice(0,2).map(card).join('')}</div></div><div class="discovery-secondary-grid">${names.slice(2).map((name,i)=>card(name,i+2)).join('')}</div></div><button class="discovery-skills-toggle" data-skills-toggle aria-controls="discovery-skills-grid" aria-expanded="${discoverySkillsExpanded}" aria-label="${discoverySkillsExpanded?'收起工具':'展开更多工具'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></section>`;
 }
