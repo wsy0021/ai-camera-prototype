@@ -106,13 +106,13 @@
         }
         const meta=el('div','background-source-actions');
         if(d.photo.unavailable)meta.append(el('span','','Photo unavailable'));
-        const name=el('span','sr-only',d.photo.name),replace=btn('',()=>background?chooseBackgroundPhoto():$('editFile').click(),'background-replace');
-        replace.setAttribute('aria-label',d.photo.unavailable?'Choose photo':'Replace photo');replace.title=replace.getAttribute('aria-label');
-        replace.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 9a7 7 0 0 0-12-3L4 9m0-5v5h5M5 15a7 7 0 0 0 12 3l3-3m0 5v-5h-5"/></svg>';
+        const name=el('span','sr-only',d.photo.name),replace=btn('',()=>{chat().revision++;d.photo=null;d.sourceTaskId=null;renderDraft();error('');changed(true);$('editPhoto').focus();},'background-replace');
+        replace.setAttribute('aria-label','Remove photo');replace.title=replace.getAttribute('aria-label');
+        replace.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
         meta.append(name,replace);source.append(meta);
       }
       $('editPhoto').hidden=Boolean(d.photo);
-      $('editPhoto').setAttribute('aria-label',d.photo?'Replace photo to edit':'Add photo to edit');
+      $('editPhoto').setAttribute('aria-label','Add photo to edit');
       $('editPhoto').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 5 5 3-3 4 4"/></svg>';
       if(background){$('editGreeting').hidden=true;}
       const list=$('editStyles'),toggle=$('backgroundStylesToggle');
@@ -176,7 +176,7 @@
       parent.postMessage({type:'product-edit-photo-request',token},location.origin);
     }
     function finishPhotoReplacement(token,photo){
-      const pending=photoRequests.get(token);photoRequests.delete(token);if(!pending)return;if(!photo){if(currentScene&&chat()===pending.owner)$('editAttachment').querySelector('.background-replace')?.focus();return;}if(pending.owner.revision!==pending.revision)return;
+      const pending=photoRequests.get(token);photoRequests.delete(token);if(!pending)return;if(!photo){if(currentScene&&chat()===pending.owner)$('editPhoto').focus();return;}if(pending.owner.revision!==pending.revision)return;
       const owner=pending.owner;owner.revision++;owner.draft.photo=photo;owner.draft.sourceTaskId=null;owner.updatedAt=Date.now();host.trackURL(photo.url);
       if(currentScene&&chat()===owner){renderDraft();error('');}changed(true);
     }
