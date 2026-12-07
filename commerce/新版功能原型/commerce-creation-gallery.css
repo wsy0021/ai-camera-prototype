@@ -194,3 +194,26 @@ body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:204px}
 body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{min-height:44px;margin:11px 3px 9px}
 body.gallery-variant[data-creation-panel=inspiration] .cg-card .cg-try{padding:8px}
 @media(max-height:700px){body.gallery-variant[data-creation-panel=inspiration] .cg-intro{padding:8px 20px 12px}body.gallery-variant[data-creation-panel=inspiration] .cg-intro>svg{width:28px;height:28px;margin-bottom:3px}body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:140px}body.gallery-variant[data-creation-panel=inspiration] .cg-card{width:214px;flex-basis:214px;padding:10px}body.gallery-variant[data-creation-panel=inspiration] .cg-rail{padding:10px calc((100% - 214px)/2) 16px}body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{min-height:22px;margin:8px 2px}}
+
+/* Upload-first composition: title and illustration share one introductory area. */
+body.gallery-variant[data-creation-panel=selling] .creation-home{padding:12px 0 14px!important;gap:24px;justify-content:space-between}
+body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-intro{position:relative;display:flex;align-items:center;min-height:116px;padding:0 22px;isolation:isolate}
+body.gallery-variant[data-creation-panel=selling] #conversation .cg-intro p{position:relative;z-index:1;max-width:224px;font-size:22px!important;line-height:33px!important}
+body.gallery-variant[data-creation-panel=selling] .cg-intro .cg-creation-art{position:absolute;z-index:0;right:-8px;top:0;width:172px;height:116px;min-height:0;max-height:none;margin:0}
+body.gallery-variant[data-creation-panel=selling] .cg-intro .cg-creation-art svg{width:100%;height:auto;max-height:none}
+body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-start{padding:0 22px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload{position:relative;min-height:184px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px;text-align:center;border-radius:24px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-icon{width:46px;height:52px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-copy{flex:none}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-copy strong{font-size:17px;line-height:26px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-copy small{font-size:11px;line-height:20px;color:#777e90}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-arrow{position:absolute;right:16px;top:16px;width:32px;height:32px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload>img{width:62px;height:70px}
+body.gallery-variant[data-creation-panel=selling] .cg-flow{margin-top:18px;min-height:48px;align-items:center;font-size:11px;color:#858b99}
+body.gallery-variant[data-creation-panel=selling] .cg-flow li{flex-direction:column;gap:5px;line-height:18px}
+body.gallery-variant[data-creation-panel=selling] .cg-flow li>span{width:20px;height:20px;font-size:10px}
+body.gallery-variant[data-creation-panel=selling] .cg-flow>i{align-self:flex-start;padding-top:2px}
+body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-guides{margin:0;padding:0;flex:none}
+body.gallery-variant[data-creation-panel=selling] .cg-guides>p{margin-bottom:10px;color:#787f8d}
+@media(max-width:385px){body.gallery-variant[data-creation-panel=selling] #conversation .cg-intro p{font-size:20px!important;line-height:31px!important;max-width:200px}body.gallery-variant[data-creation-panel=selling] .cg-intro .cg-creation-art{width:150px;right:-4px}}
+@media(max-height:700px){body.gallery-variant[data-creation-panel=selling] .creation-home{padding:4px 0 10px!important;gap:16px}body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-intro{min-height:94px;padding-left:18px;padding-right:18px}body.gallery-variant[data-creation-panel=selling] .cg-intro .cg-creation-art{height:94px}body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-start{padding:0 18px}body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:144px;padding:16px;gap:8px}body.gallery-variant[data-creation-panel=selling] .cg-upload-icon{width:36px;height:40px}body.gallery-variant[data-creation-panel=selling] .cg-flow{margin-top:12px;min-height:42px}body.gallery-variant[data-creation-panel=selling] .cg-upload>img{width:44px;height:48px}}
