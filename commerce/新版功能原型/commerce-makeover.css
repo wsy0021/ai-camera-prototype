@@ -6,7 +6,7 @@
 .makeover-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 12px}.phone .makeover-section-title h3{margin:0;font-size:16px;font-weight:500}.makeover-section-title>span{font-size:11px;color:#929298}
 .makeover-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.phone .makeover-modes button{min-width:0;padding:0;background:transparent;color:#66666c}.makeover-mode-image{position:relative;display:block;height:82px;border:2px solid transparent;border-radius:12px;padding:2px;overflow:hidden}.makeover-mode-image img{width:100%;height:100%;object-fit:cover;border-radius:8px}.makeover-mode-image i{display:none;position:absolute;right:5px;bottom:5px;width:17px;height:17px;border-radius:50%;background:#f2b64e;color:#242426;font-size:11px;font-style:normal;place-items:center}.makeover-modes [aria-pressed=true] .makeover-mode-image{border-color:#f2b64e}.makeover-modes [aria-pressed=true] i{display:grid}.makeover-modes strong{display:block;font-size:12px;font-weight:400;margin-top:7px}.makeover-modes [aria-pressed=true] strong{color:#242426;font-weight:500}
 .phone .makeover-tip{font-size:10px;line-height:18px;color:#929298;text-align:center;margin:20px 0 0}.makeover-page button:focus-visible{outline:2px solid #d99c36;outline-offset:3px}
-.makeover-analysis-state{text-align:center;padding:20px 0}.makeover-analysis-state img{width:180px;height:230px;object-fit:contain;border-radius:14px;background:#f7f7f8}.makeover-analysis-state h2{font-size:20px;margin-top:28px}.makeover-analysis-state p,.makeover-analysis-state small{font-size:12px;color:#66666c}.makeover-report{padding:12px 0}.makeover-report>span{font-size:11px;color:#929298}.makeover-report h2{font-size:25px}.makeover-report p{font-size:13px;line-height:23px;color:#66666c}.makeover-report section{border-top:1px solid #e5e5e8;margin-top:24px;padding-top:16px}.makeover-report h3{font-size:16px}
+.makeover-analysis-state{text-align:center;padding:20px 0}.makeover-analysis-state img{width:180px;height:230px;object-fit:contain;border-radius:14px;background:#f7f7f8}.makeover-analysis-state h2{font-size:20px;margin-top:28px}.makeover-analysis-state p,.makeover-analysis-state small{font-size:12px;color:#66666c}
 
 /* Give the photo the main share of available height, with templates below. */
 .phone.makeover-page #screen{display:flex;flex-direction:column;padding-bottom:24px}
@@ -16,3 +16,34 @@
 .makeover-page .makeover-intro{flex:none}.makeover-page .makeover-section-title{flex:none;margin-top:24px}.makeover-page .makeover-modes{flex:none}
 .makeover-page .makeover-mode-image{height:114px}.phone .makeover-upload .makeover-tip{margin:12px 0 0;font-size:10px;line-height:17px;color:#929298}
 @media(max-height:740px){.makeover-page .makeover-photo{flex-basis:210px;min-height:210px}.phone.flow-form.makeover-page .makeover-photo>.product-upload{min-height:210px}.makeover-page .makeover-mode-image{height:90px}}
+
+/* Analysis waiting state: shared white surface and yellow accents. */
+.phone.makeover-analyzing #screen{padding:24px 24px 20px;background:#fff}
+.makeover-analysis-state{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 0;gap:0}
+.makeover-analysis-portrait{position:relative;flex:none;width:min(100%,280px);height:340px;padding:7px;background:#f7f7f8;border:1px solid #ebebee;border-radius:22px;box-sizing:border-box}
+.makeover-analysis-portrait>img{display:block;width:100%;height:100%;object-fit:contain;background:#f0f0f2;border-radius:15px}
+.makeover-analysis-badge{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:7px 13px;border:1px solid #f0d89e;border-radius:20px;background:#fff6df;color:#78591e;font-size:12px;line-height:18px}
+.makeover-loading{display:block;width:12px;height:12px;border:2px solid #e6d4a7;border-top-color:#9c711e;border-radius:50%;animation:makeover-spin 1s linear infinite}
+.phone .makeover-analysis-copy h2{font-size:21px;line-height:30px;font-weight:600;margin:33px 0 7px;color:#252529}
+.makeover-analysis-copy p{margin:0;color:#77777e;font-size:13px;line-height:21px}
+
+
+
+.makeover-analysis-actions{width:100%;margin-top:auto;padding-top:26px}
+.phone .makeover-analysis-actions button{width:100%;min-height:46px;border:1px solid #e5e5e9;border-radius:13px;background:#fff;color:#45454b;font-size:14px}
+.makeover-analysis-actions p{margin:10px 0 0;font-size:12px;line-height:19px;color:#77777e}
+
+@keyframes makeover-spin{to{transform:rotate(360deg)}}
+@media(max-height:740px){.phone.makeover-analyzing #screen{padding-top:16px}.makeover-analysis-portrait{width:min(100%,220px);height:260px}.phone .makeover-analysis-copy h2{margin-top:28px;font-size:20px}.makeover-analysis-actions{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.makeover-loading{animation:none}}
+@media(max-height:740px){.phone.makeover-analyzing #screen{padding-top:8px;padding-bottom:12px}.makeover-analysis-state{padding-top:0}.phone .makeover-analysis-copy h2{margin-top:24px}.makeover-analysis-actions{padding-top:14px}}
+
+/* Let the photo use the available space instead of separating copy and action. */
+.phone.makeover-analyzing #screen{display:flex;flex-direction:column}
+.makeover-analysis-state{flex:1;min-height:0;width:100%}
+.makeover-analysis-portrait{flex:1 1 0;width:100%;max-width:354px;height:auto;min-height:280px;max-height:520px}
+.makeover-analysis-copy{flex:none}
+.makeover-analysis-actions{flex:none;margin-top:28px;padding-top:0}
+.phone.makeover-analyzing .makeover-analysis-actions button.secondary{background:#f5bb4b;border-color:#f5bb4b;color:#3b2b10;font-weight:600}
+.phone.makeover-analyzing .makeover-analysis-actions button.secondary:active{background:#e9ac35;border-color:#e9ac35}
+@media(max-height:740px){.makeover-analysis-portrait{width:100%;height:auto;min-height:260px;max-height:400px}.makeover-analysis-actions{margin-top:24px;padding-top:0}}

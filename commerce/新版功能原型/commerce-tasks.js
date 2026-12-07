@@ -2,10 +2,12 @@
 (() => {
  const key='commerce-tasks-v1';
  function read(){const raw=localStorage.getItem(key),tasks=raw===null?[]:JSON.parse(raw);if(!Array.isArray(tasks))throw Error('Invalid task records');return tasks}
+ function makeoverImage(t){const name=t.templateTitle||'',mode=t.analysisTemplate||(['hair','makeup','outfit'][['发型','妆容','穿搭'].findIndex(label=>name.includes(label))])||'overall';return '../assets/commerce/makeover-'+(['overall','hair','makeup','outfit'].includes(mode)?mode:'overall')+'-demo.png'}
  function time(t){return Number(t.finishedAt)||Number(t.started)||0}
  function settle(now=Date.now()){
   const tasks=read();let changed=false;
   for(const t of tasks){
+   if(t?.functionId==='ai-makeover'&&t.state==='done'&&!t.resultImage){const image=makeoverImage(t);if(t.demoSource!==image||t.resultThumbnail!==image){t.mediaType='photo';t.demoResult=true;t.demoSource=image;t.resultThumbnail=image;changed=true}}
    if(t?.state==='unknown'){t.state='running';changed=true}
    const due=Number(t?.resumeAt||t?.started)+8000;
    if(t?.state!=='running'||!Number.isFinite(due)||now<due||!['success','input','failed'].includes(t.outcome))continue;
@@ -13,13 +15,14 @@
    if(t.outcome==='input')t.failureKind='input';
    // Demo resources remain explicitly separate from actual generated output.
    if(t.state==='done'&&!t.resultImage&&!t.resultVideo&&!t.videoUrl){t.demoResult=true;t.demoSource=(t.mediaType||t.type)==='photo'?(t.image||t.referenceImage):'../assets/commerce/product-demo.mp4'}
+   if(t.state==='done'&&t.functionId==='ai-makeover'&&!t.resultImage){t.mediaType='photo';t.demoSource=makeoverImage(t);t.resultThumbnail=t.demoSource}
    changed=true;
   }
   if(changed)localStorage.setItem(key,JSON.stringify(tasks));
   return {tasks,changed};
  }
  function acknowledge(t){try{const raw=JSON.parse(localStorage.getItem('commerce-task-notices-v1')||'{}'),seen=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};seen[t.id]=t.finishedAt;localStorage.setItem('commerce-task-notices-v1',JSON.stringify(seen));return true}catch{return false}}
- window.CommerceTasks={read,settle,time,acknowledge};
+ window.CommerceTasks={read,settle,time,acknowledge,makeoverImage};
  function mount(){
   const host=document.querySelector('.phone');if(!host)return;
   let notice=null,notified=null,hideTimer=null;
