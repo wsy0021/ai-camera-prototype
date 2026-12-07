@@ -19,3 +19,8 @@ body:has(>#composer) .chat-photo-request{background:#ffffffdb!important;border-c
 /* Restored gallery workspace uses the reference's pale photographic-light wash. */
 .phone[data-product-page=create]{background:linear-gradient(160deg,#eaf5fc 0%,#f0eff8 32%,#f7fafb 65%,#fff 100%)!important}
 .phone[data-product-page=create]::before{display:none}
+
+/* Match the shared neutral-white and warm-yellow product palette. */
+.phone[data-product-page=create]{background:#fff!important}
+.phone[data-product-page=create]>.status{background:#fff!important;color:#242426!important}
+.phone[data-product-page=create]>.nav#nav{box-shadow:0 5px 24px #2424260b!important}
