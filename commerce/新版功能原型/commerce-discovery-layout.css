@@ -159,3 +159,16 @@
 .phone[data-product-page]>.nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .phone[data-product-page=create]>.nav#nav{right:12px!important}
 .phone[data-product-page=create]>.product-studio-host{margin-bottom:98px!important}
+
+/* Center tool launcher between four primary destinations. */
+.phone[data-product-page]>.nav#nav{right:12px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:4px 6px!important}
+.phone[data-product-page]>.nav#nav>button:nth-child(1){grid-column:1}
+.phone[data-product-page]>.nav#nav>button:nth-child(2){grid-column:2}
+.phone[data-product-page]>.nav#nav>button:nth-child(3){grid-column:4}
+.phone[data-product-page]>.nav#nav>button:nth-child(4){grid-column:5}
+.phone[data-product-page]>.activity-entry[data-product-studio]{left:50%!important;right:auto!important;bottom:28px!important;transform:translateX(-50%)!important;width:52px!important;height:52px!important;min-height:52px!important;border-radius:17px!important;z-index:31!important;background:#f2b64e!important;color:#3c2e16!important;border:0!important;box-shadow:0 3px 10px #aa741c20!important;display:flex;align-items:center;justify-content:center}
+.phone[data-product-page]>.activity-entry[data-product-studio] svg{width:23px;height:23px}
+.phone[data-product-page]>.activity-entry[data-product-studio] span{display:none!important}
+.phone[data-product-page=create]>.activity-entry[data-product-studio]{display:flex!important}
+.phone[data-product-page=create]>.activity-entry[data-product-studio]:not([hidden]){display:flex!important}
+.phone[data-product-page=create]:has(#nav[inert])>.activity-entry[data-product-studio]{display:none!important}
