@@ -156,3 +156,20 @@ body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:245px;bor
 body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{font-size:15px;line-height:22px;margin:12px 3px}
 body.gallery-variant[data-creation-panel=inspiration] .cg-card .cg-try{font-size:13px;line-height:20px;padding:10px}
 @media(max-height:700px){body.gallery-variant[data-creation-panel=selling] .cg-start{padding-bottom:20px}body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:92px}body.gallery-variant[data-creation-panel=inspiration] .cg-gallery{padding-top:12px}body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:180px}}
+
+/* Integrate upload with the soft image-space palette; prompts lead into the composer. */
+body.gallery-variant[data-creation-panel=selling] .creation-home{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
+body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-intro,body.gallery-variant[data-creation-panel=selling] .creation-home>.cg-start{flex:none}
+body.gallery-variant[data-creation-panel=selling] #conversation .cg-intro p{max-width:310px;font-size:23px!important;line-height:34px!important;letter-spacing:-.5px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:136px;border:1px solid #ffffffeb;background:linear-gradient(125deg,#ffffffd9,#f7f7ff99);box-shadow:0 10px 25px #62718f09,inset 0 0 0 1px #e6e9f066;border-radius:23px;padding:20px;gap:14px;backdrop-filter:blur(14px)}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-icon{width:48px;height:56px;border-radius:12px;background:linear-gradient(145deg,#f1f4ff,#e7eaf5);color:#838eab;box-shadow:2px 4px 0 #fff;transform:rotate(-6deg)}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-icon svg{transform:rotate(6deg);width:26px;height:26px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-copy strong{font-size:16px;line-height:25px;color:#393e4a}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-copy small{color:#9b9ea9;font-size:10px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload-arrow{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff2d7;color:#bd9554;font-size:20px}
+body.gallery-variant[data-creation-panel=selling] .cg-start[data-has-image=true] .cg-upload{background:linear-gradient(125deg,#ffffffd9,#f7f7ff99);border-color:#ffffffeb}
+body.gallery-variant[data-creation-panel=selling] .cg-upload>img{width:54px;height:66px;border-radius:11px}
+body.gallery-variant[data-creation-panel=selling] .cg-guides{margin-top:auto;padding-top:28px;padding-bottom:10px;flex:none}
+@media(max-height:700px){body.gallery-variant[data-creation-panel=selling] #conversation .cg-intro p{font-size:21px!important;line-height:30px!important;max-width:290px}body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:112px;padding:16px}.cg-upload-copy{min-width:0}body.gallery-variant[data-creation-panel=selling] .cg-guides{padding-top:16px;padding-bottom:10px}}
+
+body.gallery-variant #conversation .cg-intro p>span{display:block}
