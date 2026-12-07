@@ -4,7 +4,7 @@ $('#outcome').onchange=()=>{const control=$('#surface').contentDocument?.querySe
 $('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
 const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
 function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
-const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r91',query:q,action:state.setup,stateId:state.id};
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r92',query:q,action:state.setup,stateId:state.id};
 if(surface==='agent'){
  if(state.setup==='gallery'||q.mode==='general')setup.file='创作助手_灵感卡片版.html';
  const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
@@ -20,7 +20,7 @@ if(q.draft){const f=seed['commerce-flow-v1'][q.draft],fid=q.function;if(['ai-mak
  if(q.draft){const f=seed['commerce-flow-v1'][q.draft];if(['remake-reference-only','fashion-model-only','fashion-applied'].includes(state.setup))f.image='';if(state.setup==='remake-product-only')delete f.referenceVideo;if(state.setup==='fashion-model-only')f.fashionModel={id:'model-02',name:'模特 02',image:'../assets/portraits-v3/city-portrait.jpg'};if(state.setup==='fashion-applied')f.sampleTitle='热门商拍模板';}
 }else if(surface==='home'){
  if(state.setup==='favorites')seed['commerce-favorites-v1']=['c-skin','c-coffee','c-perfume'];
- if(state.setup==='settings:logout')setup.signed=true;
+ if(['settings:logout','settings:account'].includes(state.setup))setup.signed=true;
 }
 
 if(surface==='agent'){const u=new URL(location.href);u.searchParams.set('chat',chat);history.replaceState(null,'',u);}
