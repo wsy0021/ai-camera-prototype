@@ -31,3 +31,9 @@ h2{font-size:20px}h3{margin-top:20px}.rule{padding:12px 0}.intro{margin:8px 0 16
 .function-section{padding:5px 0 14px;border-bottom:1px solid #eef0e9}.function-section h3{font-size:16px;color:#30372b}.rule-label{font-size:12px;color:#737969;margin-bottom:0}
 
 #requirements .guide-title{font-size:20px;margin:0 0 12px}
+
+/* State selection belongs to the review controls, outside the product canvas. */
+.preview-bar{flex:0 0 auto;min-height:43px;flex-wrap:wrap;white-space:normal}
+.state-switch-label{font-size:12px;color:#62675c;white-space:nowrap}
+#state-switch{flex:1;min-width:130px;max-width:100%;width:160px;padding:7px 25px 7px 9px;border:1px solid #d9ddd2;border-radius:8px;background:white;color:#30372b;font:inherit;text-overflow:ellipsis}
+.preview-bar a{white-space:nowrap}
