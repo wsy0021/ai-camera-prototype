@@ -2,8 +2,9 @@
 const $=s=>document.querySelector(s),mobile=$('#mobile'),code=$('#code'),agree=$('#agree'),submit=$('#submit'),send=$('#send');let sent=false,until=0,policyTrigger=null;
 function error(text){$('#error').textContent=text}
 function validate(){submit.disabled=!( /^1[3-9]\d{9}$/.test(mobile.value)&&/^\d{6}$/.test(code.value)&&agree.checked)}
-function back(){let url;try{url=new URL(new URLSearchParams(location.search).get('return'));if(url.origin!==location.origin||!decodeURI(url.pathname).endsWith('/首页功能探索_v0.1.html'))url=null}catch{}location.href=url?.href||'首页功能探索_v0.1.html?tab=me'}
+function back(){let url;try{url=new URL(new URLSearchParams(location.search).get('return'));const allowed=['首页功能探索_v0.1.html','带货模板与制作_v0.1.html','带货创作助手_v0.1.html','创作助手_灵感卡片版.html'];const page=decodeURIComponent(url.pathname).split('/').pop();const dir=new URL('.',location.href).pathname;if(url.origin!==location.origin||new URL('.',url).pathname!==dir||!allowed.includes(page))url=null}catch{}location.href=url?.href||'首页功能探索_v0.1.html?tab=me'}
 $('.back').onclick=back;
+if(new URLSearchParams(location.search).get('reason')==='generate')document.querySelector('main>p').textContent='登录后即可生成，已填写的内容会为你保留';
 mobile.addEventListener('input',()=>{mobile.value=mobile.value.replace(/\D/g,'');sent=false;code.value='';until=0;send.disabled=false;send.textContent='获取验证码';error('');validate()});
 code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'');error('');validate()});agree.onchange=validate;
 send.onclick=()=>{if(!/^1[3-9]\d{9}$/.test(mobile.value)){error('请输入正确的11位手机号');mobile.focus();return}if(mobile.value!=='13800000000'){error('当前为原型演示，请使用评审区的演示手机号');return}sent=true;until=Date.now()+60000;send.disabled=true;send.textContent='60秒后重试';$('#review-notice').textContent='演示验证码已准备：123456（未发送短信）';error('');code.focus()};

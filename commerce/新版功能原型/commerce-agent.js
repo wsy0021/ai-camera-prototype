@@ -8,7 +8,7 @@ const isPhoto=()=>['portrait','photoedit'].includes(chat.mode);
 modes.selling.prompts.push('围绕商品包装，写一个开箱视频方案','给家居好物设计三个展示镜头','拍一条适合新品上架的短视频');modes.drama.prompts.push('写一段下班回家的好物小故事','用室友之间的对话介绍商品','把一次出门前的小插曲写成带货剧情');modes.portrait.prompts.push('设计一组简洁的黑白棚拍写真','想拍一组日常街拍风格写真','给我一个春日花园人像拍摄方案');modes.photoedit.prompts.push('把背景换成海边，保留人物和衣服','试试自然的大波浪发型','换成柔和的室内背景，人物保持不变');
 let promptPage=0,templateCategory='recommend',templateCatalog=false;
 let chats=read(key,[]),chat,editing=null,busy=false,timer=null,modeChoice=null,lastFocus=null,uploading=false,directUpload=null;
-let wanted;try{wanted=new URL(parent.location.href).searchParams.get('chat')}catch{}
+let wanted=new URL(location.href).searchParams.get('chat');try{wanted=wanted||new URL(parent.location.href).searchParams.get('chat')}catch{}
 chat=chats.find(c=>c.id===wanted)||fresh();
 const linkedDraft=chat.handoff?.version===chat.version?read('commerce-flow-v1',{})[chat.handoff.slot]:null;if(!chat.inlineGeneration&&linkedDraft?.sourceChat===chat.id){Object.assign(chat,{name:linkedDraft.name,selling:linkedDraft.selling,image:linkedDraft.image,prepared:true,config:{...chat.config,model:linkedDraft.model,duration:linkedDraft.duration,resolution:linkedDraft.resolution,ratio:linkedDraft.ratio,voice:linkedDraft.voice,subtitle:linkedDraft.subtitle}});}
 // Older sessions keep their inputs and task links while using the current media flow.
@@ -86,12 +86,19 @@ function sheet(title,html,sidebar=false){if(!$('#layer').contains(document.activ
 function productSheet(){if(busy||runningTask()||uploading)return;directUpload=chat.id;$('#image-file').click()}
 
 
-function send(){if(busy||runningTask()||uploading||!chat.input.trim())return;const before=structuredClone(chat);chat.messages.push({role:'user',text:chat.input.trim(),image:chat.image});chat.prepared=Boolean(chat.image);chat.imagePending=false;chat.input='';if(!chat.image){chat.messages.push({role:'assistant',text:isPhoto()?'上传参考照片，就可以继续制作图片。':chat.mode==='general'?'添加一张参考图片，就可以继续生成视频。':'上传商品图，就可以继续制作视频。',needProduct:true});if(!save()){chat=before;render();return}render(true);return}
+function requireLogin(){
+ try{if(sessionStorage.getItem('commerce-login-demo')==='signed')return true}catch{}
+ if(!save())return false;
+ const origin=new URL(location.href);origin.searchParams.set('chat',chat.id);
+ const target=new URL('手机号登录_v0.1.html',location.href);target.searchParams.set('return',origin.href);target.searchParams.set('reason','generate');location.href=target.href;return false;
+}
+function send(){if(busy||runningTask()||uploading||!chat.input.trim())return;if(chat.image&&!requireLogin())return;const before=structuredClone(chat);chat.messages.push({role:'user',text:chat.input.trim(),image:chat.image});chat.prepared=Boolean(chat.image);chat.imagePending=false;chat.input='';if(!chat.image){chat.messages.push({role:'assistant',text:isPhoto()?'上传参考照片，就可以继续制作图片。':chat.mode==='general'?'添加一张参考图片，就可以继续生成视频。':'上传商品图，就可以继续制作视频。',needProduct:true});if(!save()){chat=before;render();return}render(true);return}
 if(!save()){chat=before;render();return}prepareCreation()}
 function prepareCreation(){busy=true;render(true);const id=chat.id;timer=setTimeout(()=>{if(chat.id!==id)return;busy=false;const before=structuredClone(chat);chat.plan=null;chat.prepared=true;chat.version++;if(!save()){chat=before;render();return}render(true);continueFlow()},1100)}
 function suspendPreparation(){clearTimeout(timer);busy=false;}
 function continueFlow(){
  if(busy||uploading||!chat.image||runningTask())return;
+ if(!requireLogin())return;
  if(!chat.messages.some(m=>m.role==='user'&&m.text.trim())){notify('请先描述你想制作的内容');return}
  if(localStorage.getItem('commerce-ai-consent-v1')!=='ai-generation-scope-v1'){
   sheet('使用须知','<div class="chat-consent-copy"><p>为生成你需要的内容，我们会将你提交的图片、文字及生成设置发送至第三方 AI 服务进行处理。</p><p>同意后，本次及后续使用相同服务的生成请求将按上述范围处理。</p></div><div class="chat-consent-actions"><button data-action="close">取消</button><button class="primary" data-action="chat-consent">同意并生成</button></div>');return;
