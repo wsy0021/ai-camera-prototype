@@ -1,0 +1,17 @@
+/* Creation only: a defocused photographic space, quiet readable surfaces. */
+.phone[data-product-page=create]{isolation:isolate;background:#e7e6e0!important}
+.phone[data-product-page=create]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(250,249,246,.80) 0%,rgba(247,247,242,.51) 32%,rgba(245,246,241,.48) 58%,rgba(250,249,246,.89) 100%),url('../assets/commerce/creation-space-blur-v1.jpg') center/cover no-repeat}
+.phone[data-product-page=create]>.status,.phone[data-product-page=create]>.product-studio-host{background:transparent!important}
+.phone[data-product-page=create]>.nav#nav{background:rgba(255,255,255,.78)!important;border-color:rgba(255,255,255,.9)!important;box-shadow:0 5px 24px #414b4520!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}
+html:has(body>#composer){background:#e7e6e0 url('../assets/commerce/creation-space-blur-v1.jpg') center/cover no-repeat}
+html:has(body>#composer)::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#faf9f6cc,#f7f7f27a 50%,#faf9f6e3);z-index:-1}
+html[data-creation-embedded]:has(body>#composer){background:transparent!important}
+html[data-creation-embedded]:has(body>#composer)::before{display:none}
+body:has(>#composer),body:has(>#composer)>header,body:has(>#composer)>#conversation{background:transparent!important}
+body:has(>#composer)>header .icon{background:#ffffff8c!important;border:1px solid #ffffffa6!important}
+body:has(>#composer)>#composer{background:rgba(255,255,255,.88)!important;border:1px solid #ffffffeb!important;box-shadow:0 8px 28px #283d3012!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body:has(>#composer)>#composer:focus-within{border-color:#cbb78c!important;box-shadow:0 0 0 2px #ffffff70,0 8px 28px #283d3012!important}
+body:has(>#composer) .assistant-copy{background:#ffffffdb!important;border:1px solid #ffffffb3!important;color:#292d2b!important}
+body:has(>#composer) .assistant-name{color:#525c56!important}
+body:has(>#composer) .user-message{background:#f6f7f0e8!important;color:#292d2b!important;border:1px solid #ffffffb3}
+body:has(>#composer) .chat-photo-request{background:#ffffffdb!important;border-color:#ffffffb3!important}
