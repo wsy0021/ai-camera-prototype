@@ -154,3 +154,8 @@
 .discovery-theme-badge{position:absolute;z-index:1;left:7px;top:7px;padding:2px 4px;border-radius:3px;background:#fffffff2;color:#35332d;font-size:8px;line-height:12px}
 
 .phone[data-product-page=discover] .home-template-feed{margin:0!important;padding:0!important}
+
+/* Restored conversation is the first primary destination. */
+.phone[data-product-page]>.nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.phone[data-product-page=create]>.nav#nav{right:12px!important}
+.phone[data-product-page=create]>.product-studio-host{margin-bottom:98px!important}
