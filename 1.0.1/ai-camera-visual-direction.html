@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 写真 · 初步视觉方向</title>
+  <style>
+    :root { color-scheme:light; --ink:#202124; --muted:#73777e; --line:#ececef; --canvas:#f4f4f5; --surface:#fff; --soft:#f3f3f4; --chip-active:#202124; --chip-active-text:#fff; --tabbar:#fffffff2; --tab-muted:#8d9095; --note:#74777d; }
+    body.dark { color-scheme:dark; --ink:#f3f1ed; --muted:#aaa9a5; --line:#343538; --canvas:#171819; --surface:#202123; --soft:#2d2e30; --chip-active:#f0eee9; --chip-active-text:#252628; --tabbar:#202123f2; --tab-muted:#929397; --note:#aaa9a5; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--canvas); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif; }
+    .stage { min-height:100vh; display:grid; place-items:center; padding:30px; }
+    .phone { width:390px; height:844px; background:var(--surface); color:var(--ink); border-radius:34px; overflow:hidden; box-shadow:0 26px 90px #20212426; position:relative; transition:background .2s,color .2s; }
+    .status { height:48px; padding:14px 25px 0; display:flex; justify-content:space-between; font-size:12px; font-weight:650; }
+    .screen { height:calc(100% - 48px); overflow:hidden; padding-bottom:82px; }
+    header { padding:7px 22px 14px; display:flex; align-items:center; justify-content:space-between; }
+    h1 { margin:0; font-size:27px; line-height:34px; font-weight:650; letter-spacing:0; }
+    .avatar { width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:15px; }
+    .lead { padding:0 22px 18px; color:var(--muted);font-size:13px; }
+    .hero { margin:0 18px 25px; height:332px; position:relative; overflow:hidden; border-radius:14px; background:#ddd; }
+    .hero img { width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block; }
+    .hero:after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0009); }
+    .eyebrow { position:absolute;left:18px;top:17px;z-index:1;color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase; }
+    .hero-copy { position:absolute;z-index:1;left:19px;right:16px;bottom:17px;color:white; }
+    .hero-copy h2 { font-family:Georgia,serif;font-weight:400;font-size:29px;line-height:33px;margin:0 0 6px; }
+    .hero-copy p { font-size:12px;margin:0;color:#ffffffd9; }
+    .hero-arrow { position:absolute;right:18px;bottom:19px;z-index:2;border:1px solid #ffffff9c;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:white;font-size:19px; }
+    .section { padding:0 22px; }
+    .section-head { display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px; }
+    .section-head h3 {font-size:17px;margin:0;font-weight:620;}
+    .more {font-size:12px;color:var(--muted);}
+    .chips { display:flex;gap:8px;overflow:hidden;padding-bottom:22px; }
+    .chip { white-space:nowrap;padding:9px 13px;background:var(--soft);border-radius:99px;font-size:12px;color:var(--ink); }
+    .chip:first-child {background:var(--chip-active);color:var(--chip-active-text);}
+    .grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .tile { min-width:0; }
+    .tile-image { width:100%;height:178px;border-radius:10px;object-fit:cover;display:block;background:#eee; }
+    .tile-title {font-size:13px;font-weight:580;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tile-sub {font-size:11px;color:var(--muted);margin-top:3px;}
+    .tabbar { position:absolute;bottom:0;left:0;right:0;height:79px;background:var(--tabbar);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:12px;backdrop-filter:blur(12px); }
+    .tab { width:25%;text-align:center;color:var(--tab-muted);font-size:10px; }
+    .tab-icon { height:23px;display:block;font-size:19px;line-height:21px;margin-bottom:4px;color:inherit; }
+    .tab.active {color:var(--ink);font-weight:620;}
+    .tab.active .tab-icon {font-size:20px;}
+    .note { position:fixed;left:28px;bottom:25px;color:var(--note);font-size:12px; }
+    .mode-switch { position:fixed;right:28px;bottom:18px;display:flex;gap:4px;padding:4px;background:#ffffffd9;border:1px solid #dedfe2;border-radius:99px;box-shadow:0 3px 14px #20212414; }
+    .mode-switch button {width:38px;height:34px;border:0;border-radius:99px;background:transparent;color:#585b61;font-size:16px;cursor:pointer;}
+    .mode-switch button[aria-pressed="true"] {background:#202124;color:white;}
+    body.dark .mode-switch {background:#292a2c;border-color:#45464a;}
+    body.dark .mode-switch button {color:#d0cfcb;}
+    body.dark .mode-switch button[aria-pressed="true"] {background:#efede7;color:#252628;}
+    @media(max-width:520px){.stage{padding:0}.phone{width:100vw;height:100dvh;border-radius:0}.note{display:none}}
+  </style>
+</head>
+<body class="dark">
+  <main class="stage">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●　◖　▰</span></div>
+      <div class="screen">
+        <header><h1>发现</h1><div class="avatar">♡</div></header>
+        <div class="lead">把此刻的你，拍成喜欢的样子。</div>
+        <section class="hero">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88" alt="秋日写真人像" />
+          <div class="eyebrow">EDITORS' PICK · 01</div>
+          <div class="hero-copy"><h2>Golden Hour<br/>Portraits</h2><p>把秋日光线，留在一组写真里</p></div>
+          <div class="hero-arrow">↗</div>
+        </section>
+        <section class="section">
+          <div class="section-head"><h3>找到你的氛围</h3><span class="more">全部主题　›</span></div>
+          <div class="chips"><span class="chip">为你精选</span><span class="chip">生日</span><span class="chip">日常</span><span class="chip">旅行</span><span class="chip">电影感</span></div>
+          <div class="section-head"><h3>最近很受欢迎</h3><span class="more">看更多　›</span></div>
+          <div class="grid">
+            <article class="tile"><img class="tile-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="时尚人像写真"/><div class="tile-title">都市漫游 · 胶片感</div><div class="tile-sub">一组 6 张写真</div></article>
+            <article class="tile"><img class="tile-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="时尚写真"/><div class="tile-title">周末画报 · 自然光</div><div class="tile-sub">一组 4 张写真</div></article>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar"><div class="tab active"><span class="tab-icon">⌂</span>发现</div><div class="tab"><span class="tab-icon">▦</span>模板</div><div class="tab"><span class="tab-icon">▧</span>作品</div><div class="tab"><span class="tab-icon">○</span>我的</div></nav>
+    </div>
+    <div class="note">初步视觉方向 · <span id="mode-label">深色</span>模式 · 390 × 844</div>
+    <div class="mode-switch" role="group" aria-label="切换界面模式"><button id="light-mode" aria-label="浅色模式" aria-pressed="false">☼</button><button id="dark-mode" aria-label="深色模式" aria-pressed="true">☾</button></div>
+  </main>
+  <script>
+    const light = document.querySelector('#light-mode');
+    const dark = document.querySelector('#dark-mode');
+    const label = document.querySelector('#mode-label');
+    function setMode(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      light.setAttribute('aria-pressed', String(!isDark));
+      dark.setAttribute('aria-pressed', String(isDark));
+      label.textContent = isDark ? '深色' : '浅色';
+    }
+    light.addEventListener('click', () => setMode(false));
+    dark.addEventListener('click', () => setMode(true));
+  </script>
+</body>
+</html>

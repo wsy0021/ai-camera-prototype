@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photo preparation · AI portraits</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--page:#141516;--surface:#202123;--raised:#2d2e30;--border:#414244;--text:#f3f1ed;--muted:#aaa9a5;--soft:#d0cecb}
+    body{margin:0;background:var(--page);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro",sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+    .stage{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;gap:44px;padding:24px}
+    .phone{width:390px;height:844px;flex:none;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;background:var(--surface)}
+    .status{height:54px;flex:none;padding:18px 24px 10px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+    .toolbar{height:56px;flex:none;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+    .icon-button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent}
+    .icon-button svg,.line-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .template-context{height:48px;display:flex;align-items:center;gap:11px;min-width:0}
+    .template-context img{width:38px;height:44px;object-fit:cover;object-position:center 30%;border-radius:6px}
+    .template-label{font-size:13px;color:var(--muted);white-space:nowrap}
+    .template-name{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--text)}
+    .main{min-height:0;flex:1;overflow:auto;padding:8px 20px 12px;scrollbar-width:none}
+    .main::-webkit-scrollbar{display:none}
+    h1{font-size:27px;line-height:1.12;font-weight:600;margin:0 0 8px}
+    .subhead{font-size:14px;line-height:1.45;color:var(--muted);margin:0;max-width:330px}
+    .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+    .photo-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+    .photo-slot{position:relative;min-width:0;aspect-ratio:.82;overflow:hidden;border:1px dashed #55575a;border-radius:12px;background:#242527}
+    .photo-grid[data-count="1"] .photo-slot{aspect-ratio:.88}
+    .photo-grid[data-count="3"] .photo-slot:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+    .photo-grid{display:block}
+    .photo-grid .photo-slot{width:100%;height:306px;aspect-ratio:auto}
+    .photo-grid[data-count="3"] .photo-slot:last-child{width:100%;grid-column:auto}
+    .photo-grid .slot-photo{object-fit:contain;background:#191a1c}
+    .thumbnail-heading{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;font-size:12px;color:var(--soft)}
+    .add-more{min-height:44px;padding:0 2px 0 14px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer}
+    .thumbnail-heading span:last-child{color:var(--muted)}
+    .thumbnail-strip{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 5px;scrollbar-width:none}
+    .photo-thumb{position:relative;flex:0 0 64px;height:80px;padding:0;border:1px dashed #626366;border-radius:8px;background:#292a2c;overflow:hidden;color:var(--muted)}
+    .photo-thumb[aria-pressed="true"]{border:2px solid var(--text);box-shadow:0 0 0 2px #202123,0 0 0 3px #8b8986}
+    .photo-thumb img{width:100%;height:100%;object-fit:cover}
+    .thumb-number{position:absolute;top:3px;left:4px;padding:2px 4px;border-radius:4px;background:#171819ba;font-size:10px;color:#fff}
+    .thumb-status{position:absolute;bottom:4px;right:4px;width:18px;height:18px;border-radius:50%;background:#303333;display:grid;place-items:center;font-size:11px;color:#c5dfc1}
+    .thumb-status.checking{color:#dedbd5}
+    .thumb-status.needs-change{color:#f0c27c}
+    .thumb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:10px}
+    .thumb-empty b{font-size:23px;font-weight:300}
+    .picker{position:absolute;inset:0;z-index:4;background:#151617;display:flex;flex-direction:column;padding-top:54px}
+    .picker[hidden]{display:none}
+    .picker-top{display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+    .picker-top h2{font-size:15px;font-weight:600;margin:0}
+    .picker-intro{padding:18px 20px 22px;text-align:center}
+    .picker-intro svg{width:38px;height:38px;color:#d1b6c0;margin-bottom:10px}
+    .picker-intro p{margin:0;font-size:14px;color:var(--soft)}
+    .picker-album{display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;font-size:12px;color:var(--muted)}
+    .picker-album button{background:transparent;border:0;color:var(--text);font-size:12px;text-decoration:underline}
+    .picker-grid{min-height:0;flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:2px}
+    .library-photo{position:relative;padding:0;border:0;background:#27282a;aspect-ratio:1;overflow:hidden}
+    .library-photo img{display:block;width:100%;height:100%;object-fit:cover}
+    .library-photo[aria-pressed="true"] img{opacity:.38}
+    .library-photo[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #eee7df}
+    .library-number{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:600;color:#fff}
+    .picker-bottom{flex:none;padding:16px 20px 30px;background:#202123}
+    .picker-continue{display:block;margin:0 auto 16px;min-width:144px;height:44px;border:1px solid #b2a3ad;border-radius:24px;background:linear-gradient(110deg,#ead0d2,#dcd1ec);color:#27232a;font-weight:600;font-size:14px}
+    .picker-continue:disabled{opacity:.4;cursor:default}
+    .picker-selection{display:flex;gap:12px;overflow:auto;padding:7px 4px 5px;min-height:69px;justify-content:flex-start}
+    .picker-selected{position:relative;flex:0 0 52px;height:60px}
+    .picker-selected>button:first-child{width:100%;height:100%;padding:0;border:1px solid #a6a09a;border-radius:8px;background:#292a2c;overflow:hidden}
+    .picker-selected img{width:100%;height:100%;object-fit:cover}
+    .picker-selected.is-current>button:first-child{border:2px solid #ead0d2}
+    .picker-remove{position:absolute;top:-6px;right:-6px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#f3f1ed;color:#222;font-size:15px}
+    .picker-caption{margin:8px 0 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+    .picker-preview{position:absolute;inset:0;background:#121314;z-index:1;display:flex;flex-direction:column}
+    .picker-preview[hidden]{display:none}
+    .picker-preview img{min-height:0;flex:1;width:100%;object-fit:contain}
+    .picker-preview button{height:48px;margin:12px 20px 20px;border:1px solid #68696a;border-radius:24px;background:#28292b}
+    .slot-add{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:var(--soft)}
+    .slot-add .add-mark{width:42px;height:42px;border:1px solid #696a6c;border-radius:50%;display:grid;place-items:center;color:var(--soft)}
+    .slot-add strong{font-size:13px;font-weight:600}
+    .slot-add span{font-size:12px;color:var(--muted)}
+    .slot-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+    .slot-shade{position:absolute;inset:44% 0 0;background:linear-gradient(180deg,transparent,#101112d9);pointer-events:none}
+    .slot-index{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:16px;background:#141516b8;color:#fff;font-size:11px}
+    .slot-remove{position:absolute;top:7px;right:7px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#171819b8;backdrop-filter:blur(8px)}
+    .slot-bottom{position:absolute;left:9px;right:9px;bottom:9px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+    .quality-pill{display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 60px);padding:6px 8px;border-radius:16px;background:#171819d9;font-size:10px;line-height:1.2;color:var(--soft)}
+    .quality-pill.ready{color:#c5dfc1}
+    .quality-pill.needs-change{color:#f0c27c}
+    .quality-pill.checking{color:#d6d4d0}
+    .quality-dot{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+    .quality-pill.checking .quality-dot{animation:pulse .8s ease-in-out infinite alternate}
+    .slot-replace{height:30px;padding:0 9px;border:1px solid #ffffff8a;border-radius:18px;background:#171819a8;color:#fff;font-size:10px}
+    .quality-summary{display:flex;align-items:flex-start;gap:9px;min-height:42px;margin:12px 0 0;color:var(--soft);font-size:12px;line-height:1.45}
+    .quality-summary .line-icon{width:17px;height:17px;flex:none;margin-top:1px}
+    .quality-summary.ready .line-icon{color:#c5dfc1}
+    .quality-summary.needs-change .line-icon{color:#f0c27c}
+    .quality-summary.checking .line-icon{animation:spin 1.2s linear infinite}
+    .photo-requirement{display:flex;align-items:flex-start;gap:10px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+    .photo-requirement .line-icon{flex:none;width:17px;height:17px;margin-top:1px;color:#d0cecb}
+    .tips-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:12px 0 2px;color:var(--text);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+    .works-intro{margin-bottom:20px}
+    .works-intro h1{margin-bottom:8px}
+    .works-intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px;padding:4px;border-radius:10px;background:#171819}
+    .segmented button{min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:12px}
+    .segmented button[aria-selected="true"]{background:#3a3b3d;color:var(--text)}
+    .work-list{display:grid;gap:12px}
+    .work-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px;border:1px solid #393a3c;border-radius:10px;background:#242527}
+    .work-cover{width:92px;aspect-ratio:.78;object-fit:cover;border-radius:6px;background:#171819}
+    .work-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:2px 0}
+    .work-content h2{margin:0 0 5px;font-size:14px;line-height:1.3;font-weight:600}
+    .work-status{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.35}
+    .work-status.ready{color:#c5dfc1}
+    .progress-track{width:100%;height:4px;margin:0 0 7px;border-radius:4px;background:#4a4b4d;overflow:hidden}
+    .progress-track span{display:block;height:100%;border-radius:inherit;background:#d6d4d0;transition:width .35s ease}
+    .progress-label{width:100%;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+    .work-open{height:32px;margin-top:auto;padding:0 11px;border:1px solid #717275;border-radius:18px;background:transparent;color:var(--text);font-size:11px}
+    .works-empty{padding:34px 18px;text-align:center;border:1px dashed #48494b;border-radius:10px;color:var(--muted);font-size:13px;line-height:1.5}
+    .works-empty strong{display:block;margin-bottom:6px;color:var(--text);font-size:14px}
+    .result-image{display:block;width:100%;max-height:48vh;object-fit:cover;border-radius:10px;margin:0 0 16px}
+    @keyframes pulse{from{opacity:.4}to{opacity:1}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .bottom-action{flex:none;padding:12px 20px 22px;background:linear-gradient(180deg,#20212300,var(--surface) 18%)}
+    .generate{width:100%;height:52px;border:0;border-radius:28px;background:var(--text);color:#202123;font-size:15px;font-weight:650}
+    .generate:disabled{background:#555659;color:#aaa9a5;cursor:default}
+    .privacy-note{font-size:11px;line-height:1.45;text-align:center;color:var(--muted);margin:10px 2px 0}
+    .home{position:absolute;z-index:3;bottom:8px;left:calc(50% - 66px);width:132px;height:5px;border-radius:8px;background:var(--text);pointer-events:none}
+    .sheet-backdrop{position:absolute;z-index:5;inset:0;display:flex;align-items:flex-end;background:#0009}
+    .sheet-backdrop[hidden]{display:none}
+    .sheet{width:100%;max-height:88%;overflow:auto;padding:12px 20px 32px;border-radius:24px 24px 0 0;background:#242527;box-shadow:0 -12px 32px #0004}
+    .sheet-grabber{width:38px;height:4px;border-radius:4px;background:#707174;margin:0 auto 14px}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .sheet-head h2{font-size:20px;line-height:1.2;margin:0}
+    .sheet-close{width:40px;height:40px;border:0;border-radius:50%;background:#343538;display:grid;place-items:center;font-size:22px}
+    .tip-list{padding:0;margin:6px 0 18px;list-style:none}
+    .tip-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #3a3b3d;font-size:14px;line-height:1.5;color:var(--soft)}
+    .tip-list li:last-child{border-bottom:0}
+    .tip-list .line-icon{width:19px;height:19px;flex:none;color:#d6d4d0}
+    .sheet-copy{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 18px}
+    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+    .review-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+    .review-grid[data-count="3"] .review-photo:last-child{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+    .review-photo{display:block;width:100%;aspect-ratio:.82;object-fit:cover;border-radius:6px}
+    .review-row{display:flex;align-items:center;gap:12px;padding:12px 0 18px;border-bottom:1px solid #3a3b3d;margin-bottom:18px}
+    .review-row img{width:54px;height:68px;object-fit:cover;object-position:center 30%;border-radius:7px}
+    .review-row p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+    .review-row strong{display:block;color:var(--text);font-size:15px;margin-bottom:3px}
+    .sheet-primary{width:100%;height:52px;border:0;border-radius:28px;background:var(--text);color:#202123;font-size:15px;font-weight:650}
+    .sheet-secondary{width:100%;height:44px;border:0;background:transparent;color:var(--soft);font-size:14px;margin-top:4px}
+    .status-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#d8ddd4;color:#202123;margin:6px 0 14px}
+    .notes{width:300px;flex:none;padding:28px 0;color:var(--muted);font-size:13px;line-height:1.75}
+    .notes h2{font-size:22px;line-height:1.35;color:var(--text);margin:0 0 14px}
+    .notes p{margin:0 0 14px}
+    .notes strong{color:var(--text)}
+    .notes button{border:1px solid #626366;background:transparent;border-radius:20px;padding:9px 13px;font-size:12px;margin:3px 6px 12px 0}
+    .notes a{color:var(--text)}
+    @media(max-width:740px){.stage{display:block;padding:0}.phone{width:390px;max-width:100vw;height:100dvh;min-height:650px;border-radius:0}.notes{width:390px;max-width:100%;padding:24px 20px 34px;margin:auto}}
+    @media(max-height:760px) and (min-width:741px){.phone{height:100vh;min-height:650px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  
+    #context-label,#open-works,.photo-requirement{display:none!important}
+    .template-name{margin-top:0}.toolbar{justify-content:flex-start}.template-context{margin-left:4px}
+    .privacy-note:empty,.quality-summary:empty{display:none}
+    .slot-add{gap:12px}.slot-add>strong{font-size:16px;font-weight:500}
+    .slot-add .add-mark{width:54px;height:54px;font-size:27px;border-color:#8b8d90}
+    .photo-slot:has(.slot-photo){border:1px solid #414245}
+    .quality-summary{margin-top:14px}.tips-link{margin-top:16px}
+    .slot-index.single{display:none}.quality-pill.checking,.quality-pill.needs-change{visibility:hidden}
+  
+    .picker-intro{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 20px 16px}.picker-intro p{font-size:12px;flex:1}.picker-intro button{flex:none;width:44px;height:44px;border:1px solid #626366;border-radius:50%;background:none;color:var(--text);font-size:17px}
+    .picker-top select{background:transparent;color:var(--text);border:0;font:inherit;font-size:16px;padding:12px;max-width:190px}.picker-top select option{background:#202123}
+    .picker-selection:empty{display:none}.picker-bottom .picker-continue{width:100%;height:50px;border-radius:12px;background:#f3f1ed;border:0;margin:12px 0 0}.picker-caption{margin:10px 0 0}.library-number{inset:8px 8px auto auto;width:25px;height:25px;border-radius:50%;background:#f3f1ed;color:#202123;font-size:13px}.picker-remove{width:28px;height:28px;top:-6px;right:-8px;font-size:19px}
+    .tips-gate{position:absolute;inset:0;z-index:8;background:#0009;display:flex;align-items:flex-end}.tips-gate[hidden]{display:none}.tips-card{background:#262729;width:100%;border-radius:24px 24px 0 0;padding:22px 24px 28px;max-height:90%;overflow:auto}.tips-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.tips-head h2{font-size:23px;margin:0}.tips-head button{background:none;border:0;color:#eee;width:44px;height:44px;font-size:26px}.tip-examples{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.tip-examples figure{margin:0}.tip-examples img{width:100%;height:168px;object-fit:cover;border-radius:10px}.tip-examples .bad img{filter:blur(3px) brightness(.65)}.tip-examples figcaption{font-size:12px;color:var(--soft);margin-top:10px;line-height:1.5}.tips-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}.tips-card .choose{width:100%;min-height:52px;background:#f3f1ed;color:#202123;border:0;border-radius:12px;font:inherit;font-weight:600;margin-top:22px}.tips-card .tiny{font-size:11px;margin-top:12px}
+
+    .submission{position:absolute;inset:50px 0 0;z-index:9;background:#202123;padding:28px 24px;overflow:auto}.submission[hidden]{display:none}.submission h2{font-size:26px;margin:20px 0 12px}.submission p{color:var(--muted);font-size:14px;line-height:1.6}.submission .upload-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #4445}.upload-row img{width:48px;height:60px;object-fit:cover;border-radius:7px}.upload-row span:last-child{margin-left:auto;font-size:12px;color:var(--muted)}.submission button{width:100%;min-height:50px;border-radius:12px;border:1px solid #666;background:none;color:var(--text);margin-top:14px;font:inherit}.submission button.primary{background:#f3f1ed;color:#202123;border:0}.submission button:disabled{opacity:.4}.notes select{display:block;width:100%;background:#292a2c;color:#eee;border:1px solid #666;border-radius:8px;padding:10px;margin:12px 0}
+  .role-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.role-ref{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:#cfcdc9}.role-ref img{width:42px;height:52px;object-fit:cover;object-position:center 25%;border-radius:7px}.role-tile{min-width:0}.role-upload{position:relative;height:218px;border:1px dashed #636467;border-radius:12px;overflow:hidden;background:#2d2e30}.role-upload>button.role-add{width:100%;height:100%;display:grid;place-content:center;gap:10px;background:none;border:0;color:#f3f1ed;font-size:13px}.role-add b{font-size:34px;font-weight:300}.role-preview{display:block;width:100%;height:100%;padding:0;border:0;background:none}.role-preview img{width:100%;height:100%;object-fit:cover}.role-upload .role-remove{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background:#202123bb;color:#fff;font-size:22px}.role-controls{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px;font-size:10px;color:#aaa9a5}.role-controls button{padding:0;min-height:44px;border:0;background:none;color:#f3f1ed;font-size:12px}.picker-role{display:flex;align-items:center;gap:10px;font-size:12px;color:#cfcdc9}.picker-role img{width:34px;height:42px;object-fit:cover;border-radius:6px}.picker-role[hidden]{display:none}
+.duo-inline>h1,.duo-inline>#page-subhead,.duo-inline>#photo-tips,.duo-inline .quality-summary{display:none}.duo-inline .role-pair{margin-top:0;gap:14px}.duo-inline .role-ref{justify-content:center;gap:6px;margin-bottom:8px}.duo-inline .role-ref img{width:42px;height:48px}.duo-inline .role-ref span{font-size:11px}.duo-inline .role-upload{height:116px;border-color:#515255}.duo-inline .role-active{border:2px solid #f3f1ed}.role-plus{font-size:32px;color:#c3c1bd}.role-check{position:absolute;bottom:6px;left:7px;background:#202123c9;color:#f3f1ed;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}.inline-album-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:12px 0 2px}.inline-album-head button{width:44px;min-height:44px;border:0;background:none;color:#f3f1ed;font-size:22px}.inline-album{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.inline-album button{position:relative;border:0;background:#2d2e30;padding:0;aspect-ratio:1;overflow:hidden;border-radius:3px}.inline-album img{width:100%;height:100%;object-fit:cover;display:block}.inline-album [aria-pressed=true]{outline:2px solid #f3f1ed;outline-offset:-2px}.inline-album button>span{position:absolute;right:5px;top:5px;background:#f3f1ed;color:#202123;padding:2px 5px;border-radius:10px;font-size:10px}
+
+/* First-use photo education is a dedicated screen before the album. */
+.tips-gate{background:var(--bg,#202123);align-items:stretch}.tips-card{display:flex;flex-direction:column;justify-content:center;border-radius:0;background:#202123;max-height:100%;padding:30px 24px 38px}.tips-head{position:relative;margin-bottom:10px;padding-right:30px}.tips-head h2{font-size:25px;line-height:1.2;letter-spacing:-.5px}.tips-head button{position:absolute;right:-12px;top:-12px}.tip-examples{gap:12px;margin:28px 0 22px}.tip-examples img{height:210px}.tip-examples figcaption{font-size:12px}.tips-card .choose{margin-top:30px;flex:none}
+
+/* Balanced photo library: aligned chrome, larger previews and a compact dock. */
+.picker{inset:54px 0 0;padding-top:0;background:#202123}.picker-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;flex:none;height:60px;padding:0 16px;border-bottom:1px solid #ffffff0d}.picker-top select{justify-self:center;text-align:center;width:auto;max-width:100%;font-size:16px;font-weight:500}.picker-top .icon-button{font-size:20px;border-radius:8px}.picker-grid{padding:12px 16px 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;scrollbar-width:none;overscroll-behavior:contain}.picker-grid::-webkit-scrollbar{display:none}.library-photo{aspect-ratio:4/5;border-radius:7px}.library-photo img{object-position:center 28%}.library-photo[aria-pressed=true]{box-shadow:none;outline:2px solid #f3f1ed;outline-offset:-2px}.library-photo[aria-pressed=true] img{opacity:.72}.library-number{inset:10px 10px auto auto;width:25px;height:25px;background:#f3f1ed;color:#202123;border-radius:50%;font-size:12px}.picker-bottom{padding:12px 16px 30px;border-top:1px solid #ffffff12;background:#202123}.picker-action-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.picker-action-row .picker-caption{margin:0;text-align:left;font-size:12px;line-height:1.4;color:#c2c0bc}.picker-bottom .picker-continue{margin:0;width:100%;height:50px;border-radius:10px;font-size:14px}.picker-continue:disabled{opacity:1;background:#393a3c!important;color:#88898b}.picker-selection{padding:6px 4px 12px;min-height:0;gap:12px}.picker-selected{flex-basis:44px;height:54px}.picker-remove{width:24px;height:24px;font-size:16px;right:-7px;top:-6px}
+@media(max-height:700px){.picker{inset:44px 0 0}.picker-top{height:54px}.picker-bottom{padding-bottom:20px}}
+.picker-grid{display:block}.picker-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picker-action-row .picker-caption{font-size:12px;white-space:nowrap}.picker-top .icon-button:focus:not(:focus-visible){outline:none}
+
+/* Single and duo photo input share the same inline album layout. */
+.single-inline .role-pair{grid-template-columns:minmax(0,1fr);width:calc((100% - 14px)/2);margin-inline:auto}.single-inline .role-ref{justify-content:center}.single-inline .role-upload{height:116px}.single-inline .role-preview img{object-fit:cover;object-position:center 28%;background:#2d2e30}.inline-album-actions{display:flex;align-items:center;gap:2px}.inline-album-actions #inline-tips{font-size:16px;color:#aaa9a5}
+
+/* Person references use a circular crop, distinct from photo input slots. */
+.duo-inline .role-ref img{width:48px;height:48px;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:50%}
+
+/* Consistent portrait proportions for input slots and inline library previews. */
+.duo-inline .role-upload{width:126px;max-width:100%;height:auto;aspect-ratio:3/4;margin-inline:auto}.single-inline .role-upload{height:auto;aspect-ratio:3/4}.duo-inline .inline-album button{aspect-ratio:3/4}.duo-inline .role-preview img{object-fit:cover;object-position:center 28%}
+
+/* Centered template title; albums remain selectable without losing role inputs. */
+.toolbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;padding:0 16px}.template-context{margin:0;justify-content:center;text-align:center}.template-context>div{min-width:0}.template-name{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inline-album-head select{max-width:70%;min-height:44px;padding:0 22px 0 0;border:0;background:transparent;color:#f3f1ed;font:inherit;font-size:13px;font-weight:500;cursor:pointer}.inline-album-head select option{background:#202123;color:#f3f1ed}
+
+/* Quiet remove affordance with a larger invisible touch target. */
+.role-upload .role-remove{top:0;right:0;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:0;isolation:isolate;padding:0}.role-upload .role-remove:before{content:'';position:absolute;z-index:-1;width:20px;height:20px;border-radius:50%;background:#20212355}.role-upload .role-remove svg{width:14px;height:14px;fill:none;stroke:#f3f1edd9;stroke-width:1.4;stroke-linecap:round}.role-upload .role-remove:hover:before,.role-upload .role-remove:focus-visible:before{background:#20212399}
+</style>
+</head>
+<body>
+  <main class="stage">
+    <section class="phone" aria-label="Photo preparation">
+      <div class="status"><span>9:41</span><span>▮▮▮　⌁　▰</span></div>
+      <header class="toolbar">
+        <button class="icon-button" id="back" aria-label="Back to template details" title="Back to template details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="template-context"><div><span class="template-label" id="context-label">Your style</span><span class="template-name" id="template-name">Golden Hour</span></div></div>
+        <button class="icon-button" id="open-works" aria-label="Open My Creations" title="My Creations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 12h8M8 16h5"/></svg>
+        </button>
+      </header>
+      <section class="main" id="prep-screen">
+        <h1>Add your photos</h1>
+        <p class="subhead" id="page-subhead">Choose a clear photo for this style. We will check each one before you create.</p>
+        <div class="photo-grid" id="photo-grid"></div>
+        <div class="quality-summary" id="quality-summary" role="status" aria-live="polite"></div>
+        <p class="photo-requirement"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="requirement-copy"></span></p>
+        <button class="tips-link" id="photo-tips">Photo tips <span aria-hidden="true">›</span></button>
+      </section>
+      <section class="main" id="works-screen" hidden>
+        <div class="works-intro"><h1>Your creations</h1><p>Track portraits in progress and revisit finished looks.</p></div>
+        <div class="segmented" role="tablist" aria-label="Creation status">
+          <button id="filter-progress" role="tab" aria-selected="true">In progress</button>
+          <button id="filter-ready" role="tab" aria-selected="false">Ready</button>
+        </div>
+        <div class="work-list" id="work-list" aria-live="polite"></div>
+      </section>
+      <div class="bottom-action" id="bottom-action">
+        <button class="generate" id="generate" disabled>Generate portrait</button>
+        <p class="privacy-note" id="action-hint">Add your photos to continue.</p>
+      </div>
+      <section class="submission" id="submission" aria-label="Upload and submit" hidden></section>
+      <section id="tips-gate" class="tips-gate" role="dialog" aria-modal="true" aria-labelledby="tips-title" hidden><div class="tips-card"><div class="tips-head"><h2 id="tips-title">Start with a clear photo.</h2><button id="tips-cancel" aria-label="Close photo tips">×</button></div><p id="tips-count"></p><div class="tip-examples"><figure><img src="assets/onboarding-selfie-v2.jpg" alt="Illustrative clear solo portrait"><figcaption>✓ Clear face, even light</figcaption></figure><figure class="bad"><img src="assets/onboarding-selfie-v2.jpg" alt="Blurred version showing what to avoid"><figcaption>× Blur, shadows, or a covered face</figcaption></figure></div><p>Use solo photos. Avoid heavy filters and group shots.</p><button id="tips-choose" class="choose">Choose photos</button></div></section>
+      <section class="picker" id="photo-picker" hidden aria-label="Choose photos">
+        <div class="picker-top"><button class="icon-button" id="picker-close" aria-label="Cancel photo selection">×</button><select id="picker-album-select" aria-label="Photo album"><option value="all">Recent photos</option><option value="portraits">Portraits</option></select><button class="icon-button" id="picker-tips" aria-label="Photo tips">?</button></div>
+        <div id="picker-role" class="picker-role" hidden></div>
+        <div class="picker-grid" id="picker-grid"></div>
+        <div class="picker-bottom"><div class="picker-selection" id="picker-selection"></div><div class="picker-action-row"><p class="picker-caption" id="picker-caption" role="status"></p><button class="picker-continue" id="picker-continue">Use photos</button></div></div>
+        <div class="picker-preview" id="picker-preview" hidden><img id="picker-preview-image" alt="Selected photo preview"><button id="picker-preview-close">Back to selection</button></div>
+      </section>
+      <div class="home"></div>
+      <input id="file-input" type="file" accept="image/*" multiple hidden>
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section>
+      </div>
+    </section>
+    <aside class="notes">
+      <h2>照片准备与我的作品 v0.2<br>交互原型</h2>
+      <p><strong>主流程</strong><br>按模板配置选片 → 逐张质量校验 → 点击生成直接提交 → 任务页／主原型 Me。</p>
+      <p><strong>多图选片</strong><br>选片界面采用相册网格＋选中编号＋底部缩略图，Use photos 完成选择；准备页上方查看当前照片，下方点击缩略图切换；空态不显示缩略图，已添加后展示选中描边和逐张校验状态，缺图用Add more补选；替换和删除仅作用于当前照片。</p>
+      <p><a href="?style=dark-studio&state=picker">单人两张参考照（旧布局）</a></p>
+      <p><a href="?style=dark-studio&state=selected">单人两张参考照</a> · <a href="?style=city-film&state=selected">单人三张参考照</a></p>
+      <p><strong>状态预览</strong><br>当前模板数量仅作演示：Golden Hour 1 张、Dark Studio 2 张、City Film 3 张。</p>
+      <p><a href="照片准备页_v0.2.html?style=duo-portrait&entry=create">打开新版：双人合拍同屏相册</a></p><label for="submit-outcome">生成提交演示</label><select id="submit-outcome"><option value="success">正常上传与提交</option><option value="upload-fail">一张照片上传失败</option><option value="submit-fail">任务提交失败（确定未创建）</option><option value="unknown">提交结果未知（已创建，需查询）</option></select><p>上传和提交均为模拟，不发送文件。未知结果先查询，不开放再次提交；模拟状态只在本次页面内有效。</p>
+      <p>相册网格与Recents／Favorites／Portraits／Camera分组为演示；正式读取系统实际相册名称。设备选片仅供原型测试。</p><button id="picker-device">从设备选择照片（原型测试）</button>
+      <button id="sample-state">预览校验通过</button>
+      <button id="checking-state">预览校验中</button>
+      <button id="issue-state">预览需替换</button>
+      <button id="empty-state">预览空状态</button>
+      <button id="task-state">预览生成中</button>
+      <button id="complete-state">预览已完成</button>
+      <p><strong>产品规则</strong><br>游客可以生成；模拟任务以记录形式保留在主原型 Me。跨设备找回和实际保留期限待定义。</p>
+      <p><a href="?style=golden-hour&state=tips">首次 Tips</a> · <a href="?style=golden-hour&state=picker">单图选片</a> · <a href="?style=city-film&state=picker">多图选片</a></p><p>选片网格为交互示意；正式产品优先使用系统相册，布局随平台适配。此处相册与校验均为模拟。</p><p><strong>原型边界</strong><br>双人合拍角色缩略图为独立样片拼组示意，正式需从合拍模板同一成品中裁出对应人物；角色ID绑定输入，不是同一人上传两张照片。校验和进度为模拟状态；作品图片为既有 AI 示意素材。不上传文件，不调用真实生成服务。</p>
+      <p><a id="back-link" href="模板详情页_v0.2.html">返回模板详情</a></p>
+    </aside>
+  </main>
+  <script src="新人免费资格.js?v=20261201-merged"></script><script src="图片任务共享.js?v=20261201-merged"></script>
+  <script>
+    const styles = {
+      'motion-portrait': {name:'Motion Portrait',image:'dark-studio-immersive-still.jpg',photoCount:1,mediaType:'video',requirement:'One clear solo portrait with your face visible.'},
+      'studio-glow': {name:'Studio Glow',image:'onboarding-result-2-v2.jpg',photoCount:1,mediaType:'video',requirement:'One clear solo portrait with your face visible.'},
+      'city-closeup': {name:'City Close-up',image:'onboarding-result-3-v2.jpg',photoCount:1,mediaType:'video',requirement:'One clear solo portrait with your face visible.'},
+      'city-moment': {name:'City Moment',image:'city-film-immersive-still.jpg',photoCount:1,mediaType:'video',requirement:'One clear solo portrait with your face visible.'},
+      'golden-hour': { name: 'Golden Hour', image: 'golden-hour-immersive-still.jpg', photoCount: 1, requirement: 'One clear solo portrait with your face visible.' },
+      'dark-studio': { name: 'Dark Studio', image: 'dark-studio-immersive-still.jpg', photoCount: 2, requirement: 'Two clear portraits with your face visible in both.' },
+      'duo-portrait': {name:'Together',image:'onboarding-result-1-v2.jpg',photoCount:2,requirement:'Choose one photo for each person.',roles:[{id:'left',name:'Left person',image:'onboarding-result-1-v2.jpg'},{id:'right',name:'Right person',image:'onboarding-result-2-v2.jpg'}]},
+      'city-film': { name: 'City Film', image: 'city-film-immersive-still.jpg', photoCount: 3, requirement: 'Three clear portraits with varied angles and even light.' }
+    };
+    const params = new URLSearchParams(location.search);
+    const requestedStyle = params.get('style');
+    const styleId = Object.prototype.hasOwnProperty.call(styles, requestedStyle) ? requestedStyle : 'golden-hour';
+    const style = styles[styleId];
+    const fileInput = document.querySelector('#file-input');
+    const generate = document.querySelector('#generate');
+    const generateLabel=style.mediaType==='video'?'Generate video':'Generate portrait';generate.textContent=generateLabel;
+    const hint = document.querySelector('#action-hint');
+    const backdrop = document.querySelector('#sheet-backdrop');
+    const sheet = document.querySelector('.sheet');
+    const photoGrid = document.querySelector('#photo-grid');
+    const qualitySummary = document.querySelector('#quality-summary');
+    const prepScreen = document.querySelector('#prep-screen');
+    const worksScreen = document.querySelector('#works-screen');
+    const bottomAction = document.querySelector('#bottom-action');
+    const workList = document.querySelector('#work-list');
+    const taskKey = 'ai-portraits-demo-tasks-v2';
+    const taskDuration = 42000;
+    const inlineUpload = Boolean(style.roles) || style.photoCount === 1;
+    const uploadRoles = style.roles || [{id:'photo',name:'Your photo',image:style.image}];
+    let photoSlots = Array(style.photoCount).fill(null);
+    let activeSlot = 0;
+    let selectedSlot = 0;
+    let inlineAlbum = 'recents';
+    const inlineAlbums = [
+      {id:'recents',name:'Recents',indices:[0,1,2,3,4,5,6,7,8]},
+      {id:'favorites',name:'Favorites',indices:[0,2,4]},
+      {id:'portraits',name:'Portraits',indices:[0,1,2,3,4,5,6]},
+      {id:'camera',name:'Camera',indices:[0,3,6]}
+    ];
+    let activeView = 'prep';
+    let workFilter = 'progress';
+    let tasks = readTasks();
+
+    document.querySelector('#template-name').textContent = style.name;
+    document.querySelector('#requirement-copy').textContent = style.requirement;
+    document.querySelector('#page-subhead').textContent = `${style.photoCount === 1 ? 'Choose 1 clear portrait' : 'Choose '+style.photoCount+' clear portraits'} with your face visible.`;
+    document.querySelector('#back-link').href = style.mediaType==='video'?'视频模板详情页_v0.1.html?style='+styleId:style.roles?'1.0.1一级页面框架_v0.4.html?tab=templates':'模板详情页_v0.2.html?style=' + styleId;
+
+    function openSheet(title, content, actions) {
+      sheet.innerHTML = `<div class="sheet-grabber"></div><header class="sheet-head"><h2 id="sheet-title">${title}</h2><button class="sheet-close" aria-label="Close">×</button></header>${content}`;
+      backdrop.hidden = false;
+      sheet.querySelector('.sheet-close').onclick = closeSheet;
+      actions?.(sheet);
+      sheet.querySelector('.sheet-close').focus();
+    }
+
+    function closeSheet() { backdrop.hidden = true; }
+
+    document.querySelector('#photo-tips').onclick = () => openSheet('Choose a photo that feels like you', `
+      <p class="sheet-copy">A clear starting photo helps the portrait keep your features recognizable.</p>
+      <ul class="tip-list">
+        <li><svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Keep your face visible and near the center.</span></li>
+        <li><svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m12.3 12.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m12.3-12.3 1.42-1.42"/></svg><span>Use even light so your eyes and expression are easy to see.</span></li>
+        <li><svg class="line-icon" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 9 4 10 7a11 11 0 0 1-3.1 4.6M6.2 6.2C4.1 7.4 2.6 9.3 2 12c1 3 5 7 10 7 1.1 0 2.2-.2 3.2-.6"/></svg><span>Avoid sunglasses, heavy filters, blur, or other people in the frame.</span></li>
+      </ul>
+      <button class="sheet-primary" data-close>Got it</button>`, root => { root.querySelector('[data-close]').onclick = closeSheet; });
+
+    function readTasks() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(taskKey) || '[]');
+        return Array.isArray(stored) ? stored.filter(task => styles[task.styleId]) : [];
+      } catch { return []; }
+    }
+
+    function saveTasks() {
+      try { localStorage.setItem(taskKey, JSON.stringify(tasks)); } catch {}
+    }
+
+    const picker = document.querySelector('#photo-picker');
+    const sampleLibrary = [
+      'onboarding-selfie-v2.jpg', 'onboarding-result-1-v2.jpg', 'onboarding-result-2-v2.jpg',
+      'onboarding-result-3-v2.jpg', 'golden-hour-immersive-still.jpg', 'dark-studio-immersive-still.jpg',
+      'city-film-immersive-still.jpg', 'onboarding-transformation-v2.jpg', 'onboarding-portraits.jpg'
+    ].map((name, index) => ({ id: `library-${index}`, src: `assets/${name}`, name: 'Sample photo', objectUrl: '' }));
+    let pickerSelection = [];
+    let pickerLimit = style.photoCount;
+    let replacingPhoto = false;
+    let pickerEntry = false, tipsMode = 'entry';
+    const tipsGate = document.querySelector('#tips-gate');
+    function overlayAccess(){const locked=!tipsGate.hidden||!picker.hidden;document.querySelector('.toolbar').inert=locked;prepScreen.inert=locked;bottomAction.inert=locked;picker.inert=!tipsGate.hidden}
+    function showPhotoTips(mode='entry'){tipsMode=mode;document.querySelector('#tips-count').textContent=`${style.photoCount === 1 ? 'Choose 1 photo' : 'Choose '+style.photoCount+' photos'} for ${style.name}.`;document.querySelector('#tips-choose').textContent=mode==='review'?'Back to photos':'Choose photos';if(style.roles)document.querySelector('#tips-count').textContent='Choose a clear solo photo for each person.';tipsGate.hidden=false;overlayAccess();document.querySelector('#tips-choose').focus()}
+    function beginSelection(){pickerEntry=true;let seen=false;try{seen=localStorage.getItem('camera-photo-tips-seen-v1')==='yes'}catch{}if(seen){if(inlineUpload)renderSlots();else chooseFiles()}else showPhotoTips()}
+    document.querySelector('#tips-choose').onclick=()=>{tipsGate.hidden=true;overlayAccess();if(tipsMode==='review'){(picker.hidden?document.querySelector('#inline-tips'):document.querySelector('#picker-tips'))?.focus();return}try{localStorage.setItem('camera-photo-tips-seen-v1','yes')}catch{}if(inlineUpload){renderSlots();return}chooseFiles()};
+    document.querySelector('#tips-cancel').onclick=()=>{tipsGate.hidden=true;overlayAccess();if(tipsMode==='entry'&&pickerEntry)location.href=style.mediaType==='video'?'视频模板详情页_v0.1.html?style='+styleId:style.roles?'1.0.1一级页面框架_v0.4.html?tab=templates':'模板详情页_v0.2.html?style='+styleId};
+    document.querySelector('#picker-tips').onclick=()=>showPhotoTips('review');
+    document.querySelector('#picker-album-select').onchange=renderPicker;
+
+    function chooseFiles(index = null) {
+      if(style.roles){activeSlot=index??0;let seen=false;try{seen=localStorage.getItem('camera-photo-tips-seen-v1')==='yes'}catch{}if(!seen){showPhotoTips('role');return}}
+      activeSlot = index ?? Math.max(0, photoSlots.findIndex(photo => !photo));
+      replacingPhoto = Boolean(photoSlots[activeSlot]);
+      pickerLimit = style.roles ? 1 : replacingPhoto ? 1 : photoSlots.filter(photo => !photo).length;
+      pickerSelection = [];
+      document.querySelector('#picker-preview').hidden = true;
+      const rolePreview=document.querySelector('#picker-role');rolePreview.hidden=!style.roles;if(style.roles){const role=style.roles[activeSlot];rolePreview.innerHTML=`<img src="assets/${role.image}" alt="Template ${role.name}"><span>${role.name}</span>`}
+      picker.hidden = false;
+      overlayAccess();
+      renderPicker();
+      document.querySelector('#picker-close').focus();
+    }
+
+    function renderPicker() {
+      document.querySelector('#picker-grid').innerHTML = '<div class="picker-library">'+sampleLibrary.filter((item,i)=>document.querySelector('#picker-album-select').value==='all'||i<4).map(item => {
+        const selected = pickerSelection.findIndex(photo => photo.id === item.id);
+        return `<button class="library-photo" data-library="${item.id}" aria-pressed="${selected >= 0}" aria-label="Sample photo ${sampleLibrary.indexOf(item) + 1}${selected >= 0 ? `, selected ${selected + 1}` : ''}"><img src="${item.src}" alt="">${selected >= 0 ? `<span class="library-number">${selected + 1}</span>` : ''}</button>`;
+      }).join('')+'</div>';
+      document.querySelectorAll('[data-library]').forEach(button => button.onclick = () => {
+        const index = pickerSelection.findIndex(item => item.id === button.dataset.library);
+        if (index >= 0) pickerSelection.splice(index, 1);
+        else if (pickerLimit === 1) {pickerSelection.forEach(item=>{if(item.objectUrl)URL.revokeObjectURL(item.objectUrl)});pickerSelection = [sampleLibrary.find(item => item.id === button.dataset.library)];}
+        else if (pickerSelection.length < pickerLimit) pickerSelection.push(sampleLibrary.find(item => item.id === button.dataset.library));
+        else { document.querySelector('#picker-caption').textContent = `You can choose ${pickerLimit}. Remove a photo to select another.`; return; }
+        renderPicker();
+      });
+      document.querySelector('#picker-selection').innerHTML = pickerSelection.map((item, index) => `<div class="picker-selected"><button data-peek="${index}" aria-label="Preview selected photo ${index + 1}"><img src="${item.src}" alt=""><span class="thumb-number">${index + 1}</span></button><button class="picker-remove" data-unpick="${index}" aria-label="Remove selected photo ${index + 1}">×</button></div>`).join('');
+      document.querySelectorAll('[data-unpick]').forEach(button => button.onclick = () => {
+        const [removed] = pickerSelection.splice(Number(button.dataset.unpick), 1);
+        if (removed.objectUrl) URL.revokeObjectURL(removed.objectUrl);
+        renderPicker();
+      });
+      document.querySelectorAll('[data-peek]').forEach(button => button.onclick = () => {
+        document.querySelector('#picker-preview-image').src = pickerSelection[Number(button.dataset.peek)].src;
+        document.querySelector('#picker-preview').hidden = false;
+      });
+      document.querySelector('#picker-caption').textContent = `${pickerSelection.length} / ${pickerLimit}`;
+      document.querySelector('#picker-continue').textContent=pickerLimit===1?'Use this photo':`Use ${pickerLimit} photos`;
+      document.querySelector('#picker-continue').disabled = pickerSelection.length !== pickerLimit;
+    }
+
+    document.querySelector('#picker-close').onclick = () => {
+      pickerSelection.forEach(item => { if (item.objectUrl) URL.revokeObjectURL(item.objectUrl); });
+      pickerSelection = [];
+      picker.hidden = true;
+      overlayAccess();
+      document.querySelector('#picker-preview').hidden = true;
+      if(pickerEntry&&!photoSlots.some(Boolean))location.href=style.mediaType==='video'?'视频模板详情页_v0.1.html?style='+styleId:'模板详情页_v0.2.html?style='+styleId;
+      pickerEntry=false;
+    };
+    document.querySelector('#picker-preview-close').onclick = () => { document.querySelector('#picker-preview').hidden = true; };
+    document.querySelector('#picker-device').onclick = () => {
+      fileInput.multiple = !replacingPhoto && pickerLimit - pickerSelection.length > 1;
+      fileInput.value = '';
+      fileInput.click();
+    };
+    document.querySelector('#picker-continue').onclick = () => {
+      const destinations = style.roles ? [activeSlot] : replacingPhoto
+        ? [activeSlot]
+        : Array.from({ length: style.photoCount }, (_, offset) => (activeSlot + offset) % style.photoCount).filter(index => !photoSlots[index]);
+      pickerSelection.forEach((item, selectionIndex) => {
+        const index = destinations[selectionIndex];
+        if (index === undefined) return;
+        releaseSlot(index);
+        const checkId = `sample-${Date.now()}-${index}`;
+        photoSlots[index] = { src: item.src, objectUrl: item.objectUrl, name: item.name, status: 'checking', checkId };
+        setTimeout(() => {
+          if (photoSlots[index]?.checkId !== checkId) return;
+          photoSlots[index].status = 'ready';
+          renderSlots();
+        }, 2000);
+      });
+      pickerEntry=false;
+      selectedSlot = destinations[0] ?? activeSlot;
+      pickerSelection = [];
+      picker.hidden = true;
+      overlayAccess();
+      renderSlots();
+    };
+
+    function releaseSlot(index) {
+      const photo = photoSlots[index];
+      if (photo?.objectUrl) URL.revokeObjectURL(photo.objectUrl);
+      photoSlots[index] = null;
+    }
+
+    function qualityLabel(status) {
+      if (status === 'checking') return 'Checking photo';
+      if (status === 'needs-change') return 'Try another photo';
+      return 'Looks good';
+    }
+
+    function assignRolePhoto(item){const index=selectedSlot;releaseSlot(index);const checkId='role-'+Date.now()+'-'+index;photoSlots[index]={src:item.src,name:item.name,objectUrl:item.objectUrl||'',status:'checking',checkId};const empty=photoSlots.findIndex(p=>!p);if(empty>=0)selectedSlot=empty;renderSlots();setTimeout(()=>{if(photoSlots[index]?.checkId===checkId){photoSlots[index].status='ready';renderSlots()}},2000)}
+    function renderRoles(){
+      prepScreen.classList.add('duo-inline');prepScreen.classList.toggle('single-inline',!style.roles);
+      photoGrid.innerHTML=`<div class="role-pair">${uploadRoles.map((role,i)=>{const photo=photoSlots[i];return `<section class="role-tile" aria-label="${role.name}">${uploadRoles.length>1?`<div class="role-ref"><img src="assets/${role.image}" alt="Template ${role.name}"><span>${i+1}</span></div>`:''}<div class="role-upload ${selectedSlot===i?'role-active':''}"><button class="role-preview" data-role-select="${i}" aria-label="Select ${role.name}" aria-pressed="${selectedSlot===i}">${photo?`<img src="${photo.src}" alt="Your photo for ${role.name}">`:'<span class="role-plus">+</span>'}</button>${photo?`<button class="role-remove" data-role-remove="${i}" aria-label="${style.roles?`Remove ${role.name} photo`:'Remove photo'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg></button><span class="role-check" aria-label="${qualityLabel(photo.status)}">${photo.status==='ready'?'✓':photo.status==='checking'?'…':'!'}</span>`:''}</div></section>`}).join('')}</div><div class="inline-album-head"><select id="inline-album-select" aria-label="Photo album">${inlineAlbums.map(album=>`<option value="${album.id}" ${album.id===inlineAlbum?'selected':''}>${album.name}</option>`).join('')}</select><div class="inline-album-actions"><button id="inline-tips" aria-label="Photo tips">?</button></div></div><div class="inline-album" aria-label="Photo library">${sampleLibrary.map((item,i)=>({item,i})).filter(({i})=>inlineAlbums.find(a=>a.id===inlineAlbum).indices.includes(i)).map(({item,i})=>`<button data-role-library="${i}" aria-label="Use sample photo ${i+1} for ${uploadRoles[selectedSlot].name}" aria-pressed="${photoSlots[selectedSlot]?.src===item.src}"><img src="${item.src}" alt="">${photoSlots.some(p=>p?.src===item.src)?`<span>${photoSlots.map((p,j)=>p?.src===item.src?j+1:null).filter(Boolean).join(',')}</span>`:''}</button>`).join('')}</div>`;
+      photoGrid.querySelectorAll('[data-role-select]').forEach(b=>b.onclick=()=>{selectedSlot=Number(b.dataset.roleSelect);renderSlots()});
+      photoGrid.querySelectorAll('[data-role-remove]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.roleRemove);releaseSlot(i);selectedSlot=i;renderSlots()});
+      photoGrid.querySelectorAll('[data-role-library]').forEach(b=>b.onclick=()=>assignRolePhoto(sampleLibrary[Number(b.dataset.roleLibrary)]));
+      document.querySelector('#inline-album-select').onchange=e=>{inlineAlbum=e.target.value;renderSlots();document.querySelector('#inline-album-select').focus({preventScroll:true})};
+      document.querySelector('#inline-tips').onclick=()=>showPhotoTips('review');
+      renderQualitySummary();qualitySummary.innerHTML='';
+    }
+    function renderSlots() {if(inlineUpload){renderRoles();return}
+      photoGrid.dataset.count = String(style.photoCount);
+      document.querySelector('#prep-screen h1').textContent = photoSlots.some(Boolean) ? (style.photoCount === 1 ? 'Your photo' : 'Your photos') : (style.photoCount === 1 ? 'Add a photo' : 'Add your photos');
+      const index = selectedSlot;
+      const photo = photoSlots[index];
+      const preview = !photo
+        ? `<div class="photo-slot"><button class="slot-add" data-add="${index}" aria-label="Add photo ${index + 1}"><span class="add-mark">+</span><strong>${style.photoCount === 1 ? 'Add photo' : 'Add photos'}</strong></button></div>`
+        : `<div class="photo-slot"><img class="slot-photo" src="${photo.src}" alt="Selected photo ${index + 1}"><div class="slot-shade"></div><span class="slot-index ${style.photoCount === 1 ? 'single' : ''}">Photo ${index + 1} of ${style.photoCount}</span><button class="slot-remove" data-remove="${index}" aria-label="Remove photo ${index + 1}">×</button><div class="slot-bottom"><span class="quality-pill ${photo.status}"><i class="quality-dot"></i>${qualityLabel(photo.status)}</span><button class="slot-replace" data-replace="${index}">Replace</button></div></div>`;
+      const added = photoSlots.filter(Boolean).length;
+      const nextEmpty = photoSlots.findIndex(item => !item);
+      const thumbnails = style.photoCount > 1 && added > 0 ? `<div class="thumbnail-heading"><span>Your photos · ${added} / ${style.photoCount}</span>${nextEmpty >= 0 ? `<button class="add-more" data-add="${nextEmpty}" aria-label="Add more photos">Add more</button>` : ''}</div><div class="thumbnail-strip" aria-label="Select a photo to preview">${photoSlots.map((item, i) => item ? `<button class="photo-thumb" data-select="${i}" aria-pressed="${i === selectedSlot}" aria-label="Photo ${i + 1}, ${qualityLabel(item.status)}"><img src="${item.src}" alt=""><span class="thumb-number">${i + 1}</span><span class="thumb-status ${item.status}">${item.status === 'ready' ? '✓' : item.status === 'checking' ? '…' : '!'}</span></button>` : '').join('')}</div>` : '';
+      photoGrid.innerHTML = preview + thumbnails;
+      photoGrid.querySelectorAll('[data-select]').forEach(button => button.onclick = () => {
+        const stripOffset = photoGrid.querySelector('.thumbnail-strip').scrollLeft;
+        selectedSlot = Number(button.dataset.select);
+        renderSlots();
+        const strip = photoGrid.querySelector('.thumbnail-strip');
+        strip.scrollLeft = stripOffset;
+        const selected = strip.querySelector('[aria-pressed="true"]');
+        selected.focus({preventScroll:true});
+      });
+      photoGrid.querySelectorAll('[data-add]').forEach(button => button.onclick = () => chooseFiles(Number(button.dataset.add)));
+      photoGrid.querySelectorAll('[data-replace]').forEach(button => button.onclick = () => chooseFiles(Number(button.dataset.replace)));
+      photoGrid.querySelectorAll('[data-remove]').forEach(button => button.onclick = () => {
+        releaseSlot(Number(button.dataset.remove));
+        const remaining = photoSlots.findIndex(Boolean);
+        selectedSlot = remaining >= 0 ? remaining : 0;
+        renderSlots();
+      });
+      renderQualitySummary();
+    }
+
+    function renderQualitySummary() {
+      const filled = photoSlots.filter(Boolean).length;
+      const pending = photoSlots.filter(photo => photo?.status === 'checking').length;
+      const needsChange = photoSlots.findIndex(photo => photo?.status === 'needs-change');
+      const allReady = photoSlots.every(photo => photo?.status === 'ready');
+      let tone = '';
+      let message = '';
+      let icon = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
+
+      if (needsChange >= 0) {
+        tone = 'needs-change';
+        message = style.photoCount === 1 ? 'This photo couldn’t be verified. Try another photo.' : `Photo ${needsChange + 1} couldn’t be verified. Replace it to continue.`;
+        icon = '<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 16h.01"/>';
+      } else if (pending > 0) {
+        tone = 'checking';
+        message = pending === 1 ? 'Checking your photo…' : `Checking ${pending} photos…`;
+        icon = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+      } else if (allReady) {
+        tone = 'ready';
+        message = '';
+        icon = '<path d="m5 12 4 4L19 6"/>';
+      } else {
+        const remaining = style.photoCount - filled;
+        message = filled ? `Add ${remaining} more ${remaining === 1 ? 'photo' : 'photos'} to continue.` : '';
+      }
+
+      if(style.roles&&filled<style.photoCount&&!pending&&needsChange<0)message=filled?'Add a photo for the '+style.roles[photoSlots.findIndex(p=>!p)].name.toLowerCase()+'.':'';
+      if(style.roles&&needsChange>=0)message=`Replace the photo for the ${style.roles[needsChange].name.toLowerCase()}.`;
+      qualitySummary.className = `quality-summary ${tone}`;
+      qualitySummary.innerHTML = message ? `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${message}</span>` : '';
+      generate.disabled = !allReady;
+      hint.textContent = '';
+    }
+
+    function addFiles(fileList) {
+      const files = Array.from(fileList || []);
+      fileInput.value = '';
+      if (!files.length) return;
+      if(inlineUpload){const file=files[0];if(!file.type.startsWith('image/'))return;const src=URL.createObjectURL(file);assignRolePhoto({src,objectUrl:src,name:file.name});return}
+      if (files.some(file => !file.type.startsWith('image/'))) {
+        openSheet('Choose image files', '<p class="sheet-copy">One or more files are not supported. Choose photos in an image format.</p>');
+        return;
+      }
+      if(pickerLimit===1&&pickerSelection.length){pickerSelection.forEach(item=>{if(item.objectUrl)URL.revokeObjectURL(item.objectUrl)});pickerSelection=[];}
+      const remaining = pickerLimit - pickerSelection.length;
+      const accepted = files.slice(0, remaining);
+      accepted.forEach((file, index) => {
+        const src = URL.createObjectURL(file);
+        pickerSelection.push({ id: `upload-${Date.now()}-${index}`, src, objectUrl: src, name: file.name });
+      });
+      renderPicker();
+      if (files.length > accepted.length) {
+        document.querySelector('#picker-caption').textContent = `Only ${pickerLimit} photos are needed for this selection.`;
+      }
+    }
+
+    let submittedTask = null;
+    function createTask() {
+      if (submittedTask) return submittedTask;
+      submittedTask = CameraPhotoTasks.create(styleId);if(params.get('retryTask'))submittedTask=CameraPhotoTasks.update(submittedTask.id,{retryOf:params.get('retryTask')});if(style.roles)submittedTask=CameraPhotoTasks.update(submittedTask.id,{inputRoleIds:style.roles.map(r=>r.id)});
+      return submittedTask;
+    }
+    function showWorks() { location.href = '1.0.1一级页面框架_v0.4.html?tab=me'; }
+
+    function showPreparation() {
+      activeView = 'prep';
+      prepScreen.hidden = false;
+      worksScreen.hidden = true;
+      bottomAction.hidden = false;
+      document.querySelector('#template-image').hidden = false;
+      document.querySelector('#context-label').textContent = 'Your style';
+      document.querySelector('#template-name').textContent = style.name;
+      document.querySelector('#open-works').hidden = false;
+      document.querySelector('#back').title = 'Back to template details';
+      document.querySelector('#back').setAttribute('aria-label', 'Back to template details');
+      history.replaceState(null, '', `?style=${styleId}`);
+    }
+
+    function renderWorks() {
+      const matching = tasks.filter(task => workFilter === 'progress' ? task.status === 'processing' : task.status === 'ready');
+      if (!matching.length) {
+        workList.innerHTML = workFilter === 'progress'
+          ? '<div class="works-empty"><strong>No portraits in progress</strong>New generations will appear here.</div>'
+          : '<div class="works-empty"><strong>No finished portraits yet</strong>Completed looks will be ready to revisit here.</div>';
+        return;
+      }
+      workList.innerHTML = matching.map(task => {
+        const taskStyle = styles[task.styleId];
+        const ready = task.status === 'ready';
+        return `<article class="work-item"><img class="work-cover" src="assets/${taskStyle.image}" alt="${taskStyle.name} portrait preview"><div class="work-content"><h2>${taskStyle.name}</h2><p class="work-status ${ready ? 'ready' : ''}">${ready ? 'Portrait ready' : 'Creating your portrait'}</p>${ready ? `<button class="work-open" data-preview="${task.id}">View portrait</button>` : `<div class="progress-track"><span style="width:${task.progress}%"></span></div><div class="progress-label"><span>In progress</span><span>${task.progress}%</span></div>`}</div></article>`;
+      }).join('');
+      workList.querySelectorAll('[data-preview]').forEach(button => button.onclick = () => openResult(button.dataset.preview));
+    }
+
+    function openResult(taskId) {
+      const task = tasks.find(item => item.id === taskId);
+      if (!task) return;
+      const taskStyle = styles[task.styleId];
+      openSheet(taskStyle.name, `<img class="result-image" src="assets/${taskStyle.image}" alt="Generated portrait preview"><p class="sheet-copy">Your portrait is ready. This preview uses sample artwork in the prototype.</p><button class="sheet-primary" data-close>Done</button>`, root => { root.querySelector('[data-close]').onclick = closeSheet; });
+    }
+
+    let submitting = false, uploadStates = [], submissionPhase = '', submissionToken=0;
+    const submission = document.querySelector('#submission');
+    function submissionView() {
+      if(['uploading','submitting'].includes(submissionPhase)){submission.hidden=true;document.querySelector('.toolbar').inert=true;prepScreen.inert=true;bottomAction.inert=false;generate.disabled=true;generate.textContent='Creating…';return}
+      const titles={uploading:'Uploading your photos…',uploadFailed:'One photo didn’t upload.',submitting:'Starting your portrait…',submitFailed:'Couldn’t start your portrait.',unknown:'Checking your submission…',storageFailed:'Couldn’t save your task.'};
+      const copies={uploading:'Keep this page open while your photos upload.',uploadFailed:'Your other photos are ready. Retry the failed photo.',submitting:'Your photos are ready. We’re creating your task.',submitFailed:'No task was created. You can try again.',unknown:'We haven’t received confirmation. Check the task before submitting again.',storageFailed:'Your photos are still here. Try again.'};
+      submission.hidden=false;document.querySelector('.toolbar').inert=true;prepScreen.inert=true;bottomAction.inert=true;
+      submission.innerHTML=`<h2 role="status">${titles[submissionPhase]}</h2><p>${copies[submissionPhase]}</p><div>${photoSlots.map((photo,i)=>`<div class="upload-row"><img src="${photo.src}" alt="Photo ${i+1}"><span>${style.roles?style.roles[i].name:'Photo '+(i+1)}</span><span>${({waiting:'Waiting',uploading:'Uploading…',ready:'Uploaded',failed:'Retry needed'})[uploadStates[i]]}</span></div>`).join('')}</div>${submissionPhase==='uploadFailed'?'<button class="primary" id="retry-upload">Retry upload</button>':['submitFailed','storageFailed'].includes(submissionPhase)?'<button class="primary" id="retry-submit">Try again</button>':submissionPhase==='unknown'?'<button class="primary" id="check-submit">Check task status</button>':''}${['uploadFailed','submitFailed','storageFailed'].includes(submissionPhase)?'<button id="edit-input">Back to photos</button>':''}`;
+      submission.querySelector('#retry-upload')?.addEventListener('click',()=>uploadPhotos(false));
+      submission.querySelector('#retry-submit')?.addEventListener('click',()=>finishSubmission(false));
+      submission.querySelector('#check-submit')?.addEventListener('click',()=>{const button=submission.querySelector('#check-submit');button.disabled=true;button.textContent='Checking…';setTimeout(()=>{if(submittedTask&&CameraPhotoTasks.read().some(t=>t.id===submittedTask.id))openSubmittedTask();else{submissionPhase='submitFailed';submissionView()}},600)});
+      submission.querySelector('#edit-input')?.addEventListener('click',()=>{submissionToken++;submitting=false;submission.hidden=true;overlayAccess();generate.textContent=generateLabel;renderSlots()});
+    }
+    function openSubmittedTask(){location.href='1.0.1一级页面框架_v0.4.html?tab=me&newTask='+encodeURIComponent(submittedTask.id)}
+    async function uploadPhotos(simulateFailure){
+      const token=++submissionToken;submissionPhase='uploading';submissionView();
+      const outcome=document.querySelector('#submit-outcome').value;
+      for(let i=0;i<photoSlots.length;i++){
+        if(uploadStates[i]==='ready')continue;
+        uploadStates[i]='uploading';submissionView();await new Promise(resolve=>setTimeout(resolve,600));if(token!==submissionToken)return;
+        uploadStates[i]=simulateFailure&&outcome==='upload-fail'&&i===0?'failed':'ready';submissionView();
+      }
+      if(uploadStates.includes('failed')){submissionPhase='uploadFailed';submissionView();return}
+      finishSubmission(true);
+    }
+    async function finishSubmission(simulateOutcome){
+      const token=++submissionToken;submissionPhase='submitting';submissionView();const outcome=document.querySelector('#submit-outcome').value;
+      await new Promise(resolve=>setTimeout(resolve,700));if(token!==submissionToken)return;
+      if(simulateOutcome&&outcome==='submit-fail'){submissionPhase='submitFailed';submissionView();return}
+      try{createTask();if(simulateOutcome&&outcome==='unknown'){submissionPhase='unknown';submissionView();return}openSubmittedTask()}
+      catch{submissionPhase='storageFailed';submissionView()}
+    }
+    function submitGeneration() {
+      if(generate.disabled||submitting||!photoSlots.every(photo=>photo?.status==='ready'))return;
+      submitting=true;generate.disabled=true;generate.textContent='Creating…';uploadStates=photoSlots.map(()=> 'waiting');
+      if(document.querySelector('#submit-outcome').value==='success'){
+        uploadStates=photoSlots.map(()=> 'ready');
+        try{createTask();openSubmittedTask()}catch{submissionPhase='storageFailed';submissionView()}
+        return;
+      }
+      uploadPhotos(true);
+    }
+
+    function fillSample(status = 'ready') {
+      photoSlots.forEach(photo => { if (photo?.objectUrl) URL.revokeObjectURL(photo.objectUrl); });
+      photoSlots = Array.from({ length: style.photoCount }, (_, index) => ({ src: sampleLibrary[index % sampleLibrary.length].src, name: `Sample photo ${index + 1}`, objectUrl: '', status, checkId: `sample-${index}` }));
+      renderSlots();
+      showPreparation();
+    }
+
+    function clearPhotos() {
+      photoSlots.forEach(photo => { if (photo?.objectUrl) URL.revokeObjectURL(photo.objectUrl); });
+      photoSlots = Array(style.photoCount).fill(null);
+      renderSlots();
+      showPreparation();
+    }
+
+    function updateProgress() {
+      let changed = false;
+      const now = Date.now();
+      tasks = tasks.map(task => {
+        if (task.status !== 'processing') return task;
+        const progress = Math.min(100, 12 + Math.floor((now - task.startedAt) / (taskDuration / 88)));
+        const status = progress >= 100 ? 'ready' : 'processing';
+        if (progress !== task.progress || status !== task.status) changed = true;
+        return { ...task, progress, status };
+      });
+      if (changed) {
+        saveTasks();
+        if (activeView === 'works') renderWorks();
+      }
+    }
+
+    document.querySelector('#back').onclick = () => activeView === 'works' ? showPreparation() : location.href = style.mediaType==='video'?'视频模板详情页_v0.1.html?style='+styleId:style.roles?'1.0.1一级页面框架_v0.4.html?tab=templates':'模板详情页_v0.2.html?style=' + styleId;
+    document.querySelector('#open-works').onclick = showWorks;
+    generate.onclick = submitGeneration;
+    document.querySelector('#filter-progress').onclick = () => {
+      workFilter = 'progress';
+      document.querySelector('#filter-progress').setAttribute('aria-selected', 'true');
+      document.querySelector('#filter-ready').setAttribute('aria-selected', 'false');
+      renderWorks();
+    };
+    document.querySelector('#filter-ready').onclick = () => {
+      workFilter = 'ready';
+      document.querySelector('#filter-progress').setAttribute('aria-selected', 'false');
+      document.querySelector('#filter-ready').setAttribute('aria-selected', 'true');
+      renderWorks();
+    };
+    document.querySelector('#sample-state').onclick = () => fillSample('ready');
+    document.querySelector('#checking-state').onclick = () => fillSample('checking');
+    document.querySelector('#issue-state').onclick = () => {
+      fillSample('ready');
+      photoSlots[0].status = 'needs-change';
+      renderSlots();
+    };
+    document.querySelector('#empty-state').onclick = clearPhotos;
+    document.querySelector('#task-state').onclick = () => { createTask(); showWorks(); };
+    document.querySelector('#complete-state').onclick = () => {
+      const task=createTask();CameraPhotoTasks.update(task.id,{status:'completed'});
+      location.href='图片任务与结果_v0.1.html?task='+encodeURIComponent(task.id);
+    };
+
+    renderSlots();
+    if (params.get('view') === 'works') showWorks();
+
+    fileInput.addEventListener('change', () => addFiles(fileInput.files));
+    if (params.get('state') === 'selected') fillSample('ready');
+    if (params.get('state') === 'picker') {if(inlineUpload)renderSlots();else chooseFiles()}
+    if(params.get('entry')==='create')beginSelection();
+    if(params.get('state')==='tips'){pickerEntry=true;showPhotoTips()}
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(!tipsGate.hidden){event.preventDefault();document.querySelector('#tips-cancel').click()}else if(!picker.hidden){event.preventDefault();if(!document.querySelector('#picker-preview').hidden)document.querySelector('#picker-preview-close').click();else document.querySelector('#picker-close').click()}}});
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeSheet(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) closeSheet(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photo preparation · AI portraits</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--page:#141516;--surface:#202123;--raised:#2d2e30;--border:#414244;--text:#f3f1ed;--muted:#aaa9a5;--soft:#d0cecb}
+    body{margin:0;background:var(--page);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro",sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+    .stage{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;gap:44px;padding:24px}
+    .phone{width:390px;height:844px;flex:none;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;background:var(--surface)}
+    .status{height:54px;flex:none;padding:18px 24px 10px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+    .toolbar{height:56px;flex:none;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+    .icon-button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent}
+    .icon-button svg,.line-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .template-context{height:48px;display:flex;align-items:center;gap:11px;min-width:0}
+    .template-context img{width:38px;height:44px;object-fit:cover;object-position:center 30%;border-radius:6px}
+    .template-label{font-size:13px;color:var(--muted);white-space:nowrap}
+    .template-name{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--text)}
+    .main{min-height:0;flex:1;overflow:auto;padding:8px 20px 12px;scrollbar-width:none}
+    .main::-webkit-scrollbar{display:none}
+    h1{font-size:27px;line-height:1.12;font-weight:600;margin:0 0 8px}
+    .subhead{font-size:14px;line-height:1.45;color:var(--muted);margin:0;max-width:330px}
+    .photo-stage{height:338px;position:relative;display:grid;place-items:center;margin-top:18px;overflow:hidden;border:1px dashed #55575a;border-radius:14px;background:#242527}
+    .photo-stage.has-photo{border:0;background:#191a1b}
+    .empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+    .add-mark{width:48px;height:48px;border:1px solid #696a6c;border-radius:50%;display:grid;place-items:center;color:var(--soft);margin-bottom:14px}
+    .empty-title{font-size:15px;font-weight:600;margin:0 0 5px}
+    .empty-copy{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+    .secondary-button{height:42px;padding:0 15px;border:1px solid #77787a;border-radius:22px;background:#202123;color:var(--text);font-size:13px;font-weight:600}
+    .photo-preview{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+    .has-photo .photo-preview{display:block}
+    .has-photo .empty-state{display:none}
+    .photo-shade{display:none;position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,#101112b3)}
+    .has-photo .photo-shade{display:block;pointer-events:none}
+    .remove-photo{display:none;position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#171819b8;backdrop-filter:blur(8px);place-items:center}
+    .has-photo .remove-photo{display:grid}
+    .photo-meta{display:none;position:absolute;left:14px;right:14px;bottom:12px;align-items:center;justify-content:space-between}
+    .has-photo .photo-meta{display:flex}
+    .photo-meta span{font-size:12px;text-shadow:0 1px 5px #000}
+    .photo-meta button{border:1px solid #ffffff85;border-radius:20px;padding:8px 12px;background:#17181988;font-size:12px}
+    .photo-requirement{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;color:var(--soft);font-size:13px;line-height:1.45}
+    .photo-requirement .line-icon{flex:none;width:17px;height:17px;margin-top:1px;color:#d0cecb}
+    .tips-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:12px 0 2px;color:var(--text);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+    .bottom-action{flex:none;padding:12px 20px 22px;background:linear-gradient(180deg,#20212300,var(--surface) 18%)}
+    .generate{width:100%;height:52px;border:0;border-radius:28px;background:var(--text);color:#202123;font-size:15px;font-weight:650}
+    .generate:disabled{background:#555659;color:#aaa9a5;cursor:default}
+    .privacy-note{font-size:11px;line-height:1.45;text-align:center;color:var(--muted);margin:10px 2px 0}
+    .home{position:absolute;z-index:3;bottom:8px;left:calc(50% - 66px);width:132px;height:5px;border-radius:8px;background:var(--text);pointer-events:none}
+    .sheet-backdrop{position:absolute;z-index:5;inset:0;display:flex;align-items:flex-end;background:#0009}
+    .sheet-backdrop[hidden]{display:none}
+    .sheet{width:100%;max-height:88%;overflow:auto;padding:12px 20px 32px;border-radius:24px 24px 0 0;background:#242527;box-shadow:0 -12px 32px #0004}
+    .sheet-grabber{width:38px;height:4px;border-radius:4px;background:#707174;margin:0 auto 14px}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .sheet-head h2{font-size:20px;line-height:1.2;margin:0}
+    .sheet-close{width:40px;height:40px;border:0;border-radius:50%;background:#343538;display:grid;place-items:center;font-size:22px}
+    .tip-list{padding:0;margin:6px 0 18px;list-style:none}
+    .tip-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #3a3b3d;font-size:14px;line-height:1.5;color:var(--soft)}
+    .tip-list li:last-child{border-bottom:0}
+    .tip-list .line-icon{width:19px;height:19px;flex:none;color:#d6d4d0}
+    .sheet-copy{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 18px}
+    .review-row{display:flex;align-items:center;gap:12px;padding:12px 0 18px;border-bottom:1px solid #3a3b3d;margin-bottom:18px}
+    .review-row img{width:54px;height:68px;object-fit:cover;object-position:center 30%;border-radius:7px}
+    .review-row p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+    .review-row strong{display:block;color:var(--text);font-size:15px;margin-bottom:3px}
+    .sheet-primary{width:100%;height:52px;border:0;border-radius:28px;background:var(--text);color:#202123;font-size:15px;font-weight:650}
+    .sheet-secondary{width:100%;height:44px;border:0;background:transparent;color:var(--soft);font-size:14px;margin-top:4px}
+    .status-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#d8ddd4;color:#202123;margin:6px 0 14px}
+    .notes{width:300px;flex:none;padding:28px 0;color:var(--muted);font-size:13px;line-height:1.75}
+    .notes h2{font-size:22px;line-height:1.35;color:var(--text);margin:0 0 14px}
+    .notes p{margin:0 0 14px}
+    .notes strong{color:var(--text)}
+    .notes button{border:1px solid #626366;background:transparent;border-radius:20px;padding:9px 13px;font-size:12px;margin:3px 6px 12px 0}
+    .notes a{color:var(--text)}
+    @media(max-width:740px){.stage{display:block;padding:0}.phone{width:390px;max-width:100vw;height:100dvh;min-height:650px;border-radius:0}.notes{width:390px;max-width:100%;padding:24px 20px 34px;margin:auto}}
+    @media(max-height:760px) and (min-width:741px){.phone{height:100vh;min-height:650px}.photo-stage{height:300px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="phone" aria-label="Photo preparation">
+      <div class="status"><span>9:41</span><span>▮▮▮　⌁　▰</span></div>
+      <header class="toolbar">
+        <button class="icon-button" id="back" aria-label="Back to template details" title="Back to template details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="template-context"><img id="template-image" src="assets/golden-hour-immersive-still.jpg" alt=""><div><span class="template-label">Your style</span><span class="template-name" id="template-name">Golden Hour</span></div></div>
+        <div style="width:44px" aria-hidden="true"></div>
+      </header>
+      <main class="main">
+        <h1>Add your photo</h1>
+        <p class="subhead">Start with a clear portrait. You can review it before creating.</p>
+        <div class="photo-stage" id="photo-stage">
+          <div class="empty-state">
+            <div class="add-mark"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+            <p class="empty-title">Add a photo</p>
+            <p class="empty-copy">Choose a photo where your face is easy to see.</p>
+            <button class="secondary-button" id="choose-photo">Choose photo</button>
+          </div>
+          <img class="photo-preview" id="photo-preview" alt="Selected portrait photo">
+          <div class="photo-shade"></div>
+          <button class="remove-photo" id="remove-photo" aria-label="Remove selected photo" title="Remove photo"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button>
+          <div class="photo-meta"><span id="photo-name">Selected photo</span><button id="replace-photo">Change photo</button></div>
+        </div>
+        <p class="photo-requirement"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Use a well-lit, solo photo with your face visible. Avoid heavy blur or anything covering your face.</span></p>
+        <button class="tips-link" id="photo-tips">Photo tips <span aria-hidden="true">›</span></button>
+      </main>
+      <div class="bottom-action">
+        <button class="generate" id="generate" disabled>Generate</button>
+        <p class="privacy-note" id="action-hint">Choose a photo to continue.</p>
+      </div>
+      <div class="home"></div>
+      <input id="file-input" type="file" accept="image/*" hidden>
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section>
+      </div>
+    </section>
+    <aside class="notes">
+      <h2>照片准备页 v0.1<br>结构与交互稿</h2>
+      <p><strong>当前流程</strong><br>照片准备 → 游客直接生成 → 明确确认后提交。此稿不显示强制登录。</p>
+      <p><strong>状态预览</strong><br>默认为空选片状态。用侧边控件切换已选照片，检查照片预览、移除和生成确认。</p>
+      <button id="sample-state">预览已选照片</button>
+      <button id="empty-state">预览空状态</button>
+      <p><strong>原型假设</strong><br>当前用单张自拍演示选择、替换和移除。实际输入张数及条件按模板配置，待生成能力确定。</p>
+      <p><strong>视觉素材</strong><br>自拍与模板效果均为 AI 示意，不上传文件、不创建真实生成任务。</p>
+      <p><a id="back-link" href="模板详情页_v0.2.html">返回模板详情</a></p>
+    </aside>
+  </main>
+  <script>
+    const styles = {
+      'golden-hour': { name: 'Golden Hour', image: 'golden-hour-immersive-still.jpg' },
+      'dark-studio': { name: 'Dark Studio', image: 'dark-studio-immersive-still.jpg' },
+      'city-film': { name: 'City Film', image: 'city-film-immersive-still.jpg' }
+    };
+    const params = new URLSearchParams(location.search);
+    const styleId = params.get('style') in styles ? params.get('style') : 'golden-hour';
+    const style = styles[styleId];
+    const photoStage = document.querySelector('#photo-stage');
+    const photoPreview = document.querySelector('#photo-preview');
+    const fileInput = document.querySelector('#file-input');
+    const generate = document.querySelector('#generate');
+    const hint = document.querySelector('#action-hint');
+    const backdrop = document.querySelector('#sheet-backdrop');
+    const sheet = document.querySelector('.sheet');
+    let photoUrl = '';
+    let objectUrl = '';
+
+    document.querySelector('#template-image').src = 'assets/' + style.image;
+    document.querySelector('#template-name').textContent = style.name;
+    document.querySelector('#back-link').href = '模板详情页_v0.2.html?style=' + styleId;
+    document.querySelector('#back').onclick = () => { location.href = '模板详情页_v0.2.html?style=' + styleId; };
+
+    function setPhoto(src, name, localObjectUrl = '') {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = localObjectUrl;
+      photoUrl = src;
+      photoPreview.src = src;
+      document.querySelector('#photo-name').textContent = name || 'Selected photo';
+      photoStage.classList.add('has-photo');
+      generate.disabled = false;
+      hint.textContent = 'No account required to generate.';
+    }
+
+    function clearPhoto() {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = '';
+      photoUrl = '';
+      photoPreview.removeAttribute('src');
+      fileInput.value = '';
+      photoStage.classList.remove('has-photo');
+      generate.disabled = true;
+      hint.textContent = 'Choose a photo to continue.';
+    }
+
+    function openSheet(title, content, actions) {
+      sheet.innerHTML = `<div class="sheet-grabber"></div><header class="sheet-head"><h2 id="sheet-title">${title}</h2><button class="sheet-close" aria-label="Close">×</button></header>${content}`;
+      backdrop.hidden = false;
+      sheet.querySelector('.sheet-close').onclick = closeSheet;
+      actions?.(sheet);
+      sheet.querySelector('.sheet-close').focus();
+    }
+
+    function closeSheet() { backdrop.hidden = true; }
+
+    function chooseFile() {
+      fileInput.value = '';
+      fileInput.click();
+    }
+    document.querySelector('#choose-photo').onclick = chooseFile;
+    document.querySelector('#replace-photo').onclick = chooseFile;
+    document.querySelector('#remove-photo').onclick = clearPhoto;
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        fileInput.value = '';
+        openSheet('Choose an image', '<p class="sheet-copy">This file type is not supported. Choose a photo in an image format.</p>');
+        return;
+      }
+      const localUrl = URL.createObjectURL(file);
+      setPhoto(localUrl, file.name, localUrl);
+    });
+
+    document.querySelector('#photo-tips').onclick = () => openSheet('Choose a photo that feels like you', `
+      <p class="sheet-copy">A clear starting photo helps the portrait keep your features recognizable.</p>
+      <ul class="tip-list">
+        <li><svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Keep your face visible and near the center.</span></li>
+        <li><svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m12.3 12.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m12.3-12.3 1.42-1.42"/></svg><span>Use even light so your eyes and expression are easy to see.</span></li>
+        <li><svg class="line-icon" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 9 4 10 7a11 11 0 0 1-3.1 4.6M6.2 6.2C4.1 7.4 2.6 9.3 2 12c1 3 5 7 10 7 1.1 0 2.2-.2 3.2-.6"/></svg><span>Avoid sunglasses, heavy filters, blur, or other people in the frame.</span></li>
+      </ul>
+      <button class="sheet-primary" data-close>Got it</button>`, root => { root.querySelector('[data-close]').onclick = closeSheet; });
+
+    generate.onclick = () => {
+      if (!photoUrl) return;
+      openSheet('Ready to create?', `
+        <p class="sheet-copy">Review the style and photo before you start.</p>
+        <div class="review-row"><img id="review-photo" src="${photoUrl}" alt="Selected photo"><p><strong>${style.name}</strong><span>Your selected photo is ready</span></p></div>
+        <button class="sheet-primary" id="confirm-generate">Generate portrait</button>
+        <button class="sheet-secondary" id="edit-photo">Change photo</button>`, root => {
+          root.querySelector('#confirm-generate').onclick = () => openSheet('Your task is ready', `
+            <div class="status-mark"><svg class="line-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+            <p class="sheet-copy">The generation task has been created. You can track it in Creations.</p>
+            <button class="sheet-primary" data-close>Done</button>`, next => { next.querySelector('[data-close]').onclick = closeSheet; });
+          root.querySelector('#edit-photo').onclick = closeSheet;
+        });
+    };
+
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeSheet(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) closeSheet(); });
+    document.querySelector('#sample-state').onclick = () => setPhoto('assets/onboarding-selfie-v2.jpg', 'Sample selfie');
+    document.querySelector('#empty-state').onclick = clearPhoto;
+    if (params.get('state') === 'selected') setPhoto('assets/onboarding-selfie-v2.jpg', 'Sample selfie');
+  </script>
+</body>
+</html>

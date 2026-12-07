@@ -1,0 +1,49 @@
+.newcomer-overlay[hidden]{display:none}
+.newcomer-overlay{position:absolute;inset:0;z-index:150;display:flex;align-items:flex-end;background:#0009;backdrop-filter:blur(3px)}
+.newcomer-sheet{width:100%;max-height:calc(100% - 72px);overflow:auto;background:#19181c;border-radius:26px 26px 0 0;padding:22px 24px 30px;color:#f4f4f2;box-shadow:0 -12px 50px #0004}
+.newcomer-head{position:relative;margin-bottom:23px}
+.newcomer-brand{display:inline-block;font-size:34px;font-weight:650;line-height:1;letter-spacing:-1.9px;margin-bottom:18px;color:#f4f4f2}
+.newcomer-brand span{background:linear-gradient(110deg,#b9a5e8,#e3b4cf);background-clip:text;-webkit-background-clip:text;color:transparent}
+.newcomer-head h2{font-size:21px;line-height:1.2;letter-spacing:-.5px;font-weight:550;margin:0 0 6px}
+.newcomer-head p{font-size:12px;line-height:1.45;color:#aaa7af;margin:0}
+.newcomer-close{position:absolute;right:-10px;top:-10px;width:44px;font-size:25px;font-weight:300;color:#c1bec6}
+.newcomer-deck{position:relative;margin:0 15px 0 8px;padding:7px 0 0;isolation:isolate}
+.newcomer-next-print{position:absolute;inset:3px -2px 0 6px;z-index:-1;background:#b8accc;padding:6px;border-radius:3px;transform:rotate(5deg);overflow:hidden}
+.newcomer-next-print img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
+.newcomer-art{position:relative;margin:0;background:#f1eee9;border-radius:3px;padding:6px 6px 0;transform:rotate(-2.5deg);box-shadow:0 8px 22px #0005}
+.newcomer-art>img{display:block;width:100%;height:clamp(210px,34vh,305px);object-fit:cover;object-position:center 60%;background:#302c35}
+.newcomer-art figcaption{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#29252e}
+.newcomer-name{font-size:14px;font-weight:550;letter-spacing:-.2px}
+.newcomer-print-signature{font-size:12px;font-style:italic;font-family:Georgia,serif;letter-spacing:-.5px;color:#716677}
+.newcomer-switch{display:flex;align-items:center;justify-content:center;height:45px;margin-top:9px}
+.newcomer-dots{display:flex;gap:1px}
+.newcomer-dots button{min-height:32px;width:25px;padding:10px 7px}
+.newcomer-dots i{display:block;width:5px;height:5px;border-radius:5px;background:#5b5762}
+.newcomer-dots button[aria-pressed=true] i{background:#d1b9e8}
+.newcomer-start{width:100%;min-height:52px;border-radius:28px;background:linear-gradient(110deg,#b9a5e8,#e3b4cf);color:#201b26;font-size:15px;font-weight:600}
+.newcomer-review button{display:block;width:100%;border:1px solid #5c5667;border-radius:10px;margin-top:9px;font-size:13px;padding:8px}
+.newcomer-review p{font-size:12px}
+.newcomer-sheet button:focus-visible{outline:2px solid #d6bdee;outline-offset:2px}
+@media(max-height:740px){.newcomer-sheet{padding-top:20px;padding-bottom:22px}.newcomer-head{margin-bottom:16px}.newcomer-brand{margin-bottom:14px;font-size:30px}.newcomer-art>img{height:29vh;min-height:160px}}
+@media(prefers-reduced-motion:no-preference){.newcomer-sheet{animation:newcomer-enter .22s ease-out}@keyframes newcomer-enter{from{transform:translateY(25px);opacity:.4}to{transform:translateY(0);opacity:1}}}
+
+/* Clear brand / message / image hierarchy with quieter photo layering. */
+.newcomer-sheet{padding:22px 24px 28px}
+.newcomer-head{padding-top:0;margin-bottom:24px}
+.newcomer-brand{font-size:25px;letter-spacing:-1.3px;margin-bottom:25px;font-weight:650}
+.newcomer-close{top:-11px;right:-10px;font-size:24px;color:#aaa6b0}
+.newcomer-head h2{font-size:28px;line-height:1.12;letter-spacing:-.8px;font-weight:550;max-width:280px;margin:0 0 10px}
+.newcomer-head p{font-size:12px;line-height:1.5;color:#99949f}
+.newcomer-deck{margin:0 27px 0 23px;padding-top:4px}
+.newcomer-next-print{inset:3px 0 0 5px;transform:rotate(3deg);background:#9d93af}
+.newcomer-art{transform:rotate(-1.5deg);padding:5px 5px 0;box-shadow:0 6px 18px #0004}
+.newcomer-art>img{height:clamp(190px,29vh,265px);object-position:center 60%}
+.newcomer-art figcaption{height:32px;padding:0 6px}
+.newcomer-name{font-size:12px}
+.newcomer-print-signature{display:none}
+.newcomer-switch{height:44px;margin-top:13px}
+.newcomer-start{min-height:50px;font-weight:550}
+@media(max-height:740px){.newcomer-sheet{padding-top:20px;padding-bottom:22px}.newcomer-brand{font-size:24px;margin-bottom:19px}.newcomer-head{margin-bottom:19px}.newcomer-head h2{font-size:25px}.newcomer-art>img{height:25vh;min-height:150px}.newcomer-switch{height:38px;margin-top:10px}}
+
+.newcomer-head h2{font-size:23px;line-height:1.2;max-width:none;letter-spacing:-.6px;white-space:nowrap}
+@media(max-width:360px){.newcomer-head h2{font-size:21px}}

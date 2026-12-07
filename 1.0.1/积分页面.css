@@ -1,0 +1,157 @@
+/* 1.0.1 credits review: scoped independently from the frozen 1.0.0. */
+.top .brand-heading h1{font-size:25px;letter-spacing:-.8px}.commerce-actions{display:flex;align-items:center;gap:8px}.credit-entry{display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid var(--line);border-radius:24px;font-size:13px;min-height:36px}.credit-entry svg{width:17px;height:17px}.pro-entry{font-size:12px;font-weight:700;min-height:36px;border-radius:24px;padding:0 12px;background:linear-gradient(110deg,#b9a5e8,#e3b4cf);color:#211b2b}.credits-panel{position:absolute;inset:50px 0 0;z-index:8;background:var(--bg);display:flex;flex-direction:column}.credits-head{height:64px;flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 14px}.credits-head h2{text-align:center;font-size:18px}.credits-back{font-size:30px;font-weight:400}.credits-scroll{overflow:auto;scrollbar-width:none;padding:10px 24px 26px;flex:1;min-height:0}.credits-summary{text-align:center;padding:14px 0 26px}.credits-summary>p{font-size:13px}.credits-total{font-size:60px;letter-spacing:-2px;font-weight:500;line-height:1.2;margin:8px 0 24px;font-variant-numeric:tabular-nums}.credits-sources{text-align:left;border-top:1px solid var(--line)}.credits-source{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}.credits-source small{display:block;font-size:11px;color:var(--muted);margin-top:5px}.credits-source strong{font-weight:500;font-size:18px}.credits-membership{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:16px;background:linear-gradient(110deg,#b9a5e817,#e3b4cf10);border-radius:12px;margin-bottom:28px}.credits-membership strong{font-size:14px;font-weight:500;display:block}.credits-membership small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}.credits-membership .chevron{margin-left:auto;font-size:24px}.credits-membership .member-symbol{font-size:22px;color:#c9aae8}.credits-packs h3{font-size:20px;font-weight:500;margin-bottom:6px}.credits-packs>p{font-size:12px;margin-bottom:18px}.credits-pack{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 14px;margin:10px 0;min-height:76px}.credits-pack[aria-pressed=true]{border-color:#c9aae8;background:#c9aae80d}.pack-radio{height:18px;width:18px;border-radius:50%;border:1px solid #777;flex:none}.credits-pack[aria-pressed=true] .pack-radio{border:5px solid #c9aae8}.pack-copy strong{font-weight:500;font-size:15px}.pack-copy small{display:block;font-size:11px;color:var(--muted);margin-top:6px}.pack-price{margin-left:auto;font-size:18px}.credits-footer{flex:none;padding:12px 24px 30px;background:var(--bg);border-top:1px solid var(--line)}.credits-buy{width:100%;min-height:52px;background:linear-gradient(110deg,#b9a5e8,#e3b4cf);color:#211b2b;font-weight:600;border-radius:28px;font-size:15px}.credits-shortfall{margin:0 0 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}.credits-shortfall strong{color:var(--fg);font-weight:500}.credits-feedback{font-size:12px;line-height:1.5;text-align:center;margin:10px 0 0;color:var(--muted)}.credits-panel~.home{z-index:9}.review .commerce-preview{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}.review .commerce-preview p{font-size:12px}.review .commerce-preview button[aria-pressed=true]{border-color:#c9aae8}.top .actions{flex:none}@media(max-width:360px){.top{padding:0 14px}.top .brand-heading h1{font-size:23px}.commerce-actions{gap:5px}.credit-entry{padding:0 8px}.pro-entry{padding:0 10px}.credits-scroll{padding-left:20px;padding-right:20px}}
+.credits-scroll{padding-top:0}.credits-summary{padding:6px 0 18px}.credits-total{font-size:50px;margin:5px 0 16px}.credits-source{padding:11px 0}.credits-membership{margin-bottom:20px;padding:14px}.credits-pack{min-height:68px;padding:12px 14px}.credits-packs>p{margin-bottom:12px}.credits-summary>p{font-size:12px}
+
+/* Compact balance below the membership offer. */
+.credits-membership{margin:8px 0 18px;min-height:76px;padding:16px}.credits-summary{text-align:left;padding:0 0 22px}.credits-balance-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.credits-balance-line p{font-size:13px;color:var(--fg)}.credits-total{font-size:26px;letter-spacing:-.5px;line-height:1.1;margin:0;font-weight:500}.credits-sources{display:grid;grid-template-columns:1fr 1fr;border:0;gap:18px}.credits-source{display:grid;grid-template-columns:1fr auto;gap:6px;padding:0;border:0;font-size:11px;align-items:start}.credits-source+ .credits-source{padding-left:16px;border-left:1px solid var(--line)}.credits-source strong{font-size:13px;font-weight:500}.credits-source small{font-size:11px;margin-top:4px;line-height:1.4}.credits-packs{padding-top:20px;border-top:1px solid var(--line)}.credits-packs h3{font-size:19px}.credits-scroll>.credits-shortfall{margin-top:8px}.credits-summary .credits-source span{min-width:0}@media(max-width:360px){.credits-sources{gap:10px}.credits-source+ .credits-source{padding-left:10px}.credits-source{grid-template-columns:1fr}.credits-source strong{grid-row:1;justify-self:end}.credits-source span{grid-column:1;grid-row:1;padding-right:20px}}
+
+/* Show one available balance without source breakdown. */
+.credits-summary{padding-bottom:16px}.credits-balance-line{margin-bottom:0}
+
+/* Balance belongs to the page header, leaving purchase content together. */
+.credits-head{grid-template-columns:80px minmax(0,1fr) 80px}.credits-head>.credits-back{justify-self:start;width:44px}.credits-header-balance{justify-self:end;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.credits-header-balance svg{width:16px;height:16px;stroke:#c9aae8}.credits-packs{border-top:0;padding-top:4px}.credits-membership{margin-bottom:22px}
+
+/* Quiet section heading; purchasing options carry the emphasis. */
+.credits-packs{padding-top:0}.credits-packs h3{font-size:15px;font-weight:500;line-height:1.4;margin:0 0 14px;letter-spacing:0}.credits-pack:first-of-type{margin-top:0}
+
+/* A content-led PRO offer rather than a notification row. */
+.credits-pro-offer{position:relative;display:block;isolation:isolate;overflow:hidden;min-height:196px;padding:20px;text-align:left;background:#302a3d;border-radius:16px;margin-top:8px;margin-bottom:26px}.pro-offer-art{position:absolute;inset:0 0 0 48%;z-index:-2;overflow:hidden}.pro-offer-art img{position:absolute;width:115px;height:166px;object-fit:cover;object-position:50% 25%;border-radius:9px;box-shadow:0 8px 18px #0005}.pro-offer-art img:first-child{right:65px;top:37px;transform:rotate(-12deg)}.pro-offer-art img:last-child{right:-12px;top:10px;transform:rotate(9deg)}.credits-pro-offer:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#302a3d 8%,#302a3df5 34%,#302a3d70 63%,#302a3d00)}.pro-offer-copy{display:block;position:relative}.pro-offer-name{display:block;color:#ddc8f1;font-size:12px;font-weight:600;margin-bottom:10px}.credits-pro-offer .pro-offer-copy>strong{display:block;font-size:25px;line-height:1.12;font-weight:600;letter-spacing:-.65px;color:#f5f1f7}.credits-pro-offer .pro-offer-copy>small{display:block;font-size:11px;color:#d5cbdc;margin:10px 0 15px;line-height:1.4}.pro-offer-cta{display:inline-flex;align-items:center;gap:18px;background:#ede0f7;color:#302139;font-size:12px;font-weight:600;padding:9px 13px;border-radius:20px}.pro-offer-cta>span{font-size:17px;line-height:12px}@media(max-width:360px){.credits-pro-offer{padding:17px}.credits-pro-offer .pro-offer-copy>strong{font-size:23px}.pro-offer-art{left:45%}.pro-offer-art img{width:100px}.pro-offer-art img:first-child{right:48px}}
+
+.credits-pro-offer .pro-offer-cta{margin-top:18px}
+
+/* A compact, light membership banner distinguishes Me from the credits offer. */
+.me-modules .me-pro-promotion{margin:0 20px}.me-modules:has(.me-pro-promotion){gap:24px}
+.me-pro-banner{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;height:158px;padding:18px 20px;text-align:left;border-radius:14px;background:#e5dfea;color:#29232f}
+.me-pro-portrait{position:absolute;z-index:-2;right:0;top:0;width:47%;height:100%;object-fit:cover;object-position:50% 28%}
+.me-pro-banner:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#e5dfea 0%,#e5dfea 45%,#e5dfeaeb 52%,#e5dfea00 72%)}
+.me-pro-content{position:relative;display:flex;align-items:flex-start;flex-direction:column;height:100%}.me-pro-wordmark{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;letter-spacing:-.3px}.me-pro-wordmark>span{border:1px solid #62536b55;border-radius:4px;padding:2px 4px;font-size:8px;font-weight:700;letter-spacing:.6px;line-height:1}
+.me-pro-content>strong{display:block;margin-top:10px;font-size:23px;line-height:1.06;letter-spacing:-.7px;font-weight:650}.me-pro-link{display:inline-flex;align-items:center;gap:10px;margin-top:auto;font-size:11px;font-weight:600}.me-pro-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.me-pro-banner:focus-visible{outline:2px solid #c9aae8;outline-offset:4px}
+@media(max-width:360px){.me-pro-banner{padding:17px;height:152px}.me-pro-content>strong{font-size:21px}}
+
+/* 1.0.1 credit shop: one offer, one grouped list. */
+.credits-panel{background:#151417}
+.credits-head{padding-left:20px;padding-right:20px}
+.credits-header-balance{gap:6px;background:#ffffff09;border:1px solid #ffffff0b;border-radius:18px;padding:7px 11px;font-size:13px}
+.credits-scroll{padding:10px 20px 24px}
+.credits-pro-offer{width:100%;min-height:0;margin:0 0 26px;padding:22px 20px 18px;border-radius:20px;background:linear-gradient(115deg,#71609b,#9a79a9);color:white}
+.credits-pro-offer:after{display:none}
+.credits-pro-offer .pro-offer-name{font-size:20px;color:#fff;letter-spacing:-.6px;margin-bottom:9px}
+.credits-pro-offer .pro-offer-copy>strong{font-size:16px;line-height:1.3;letter-spacing:-.2px;font-weight:500}
+.credits-pro-offer .pro-offer-copy>small{font-size:11px;line-height:1.5;color:#f5edffcb;margin:6px 0 0}
+.credits-pro-offer .pro-offer-cta{display:flex;justify-content:center;position:relative;width:100%;min-height:44px;margin-top:18px;border-radius:12px;background:#fcf9ff;color:#66507d;font-size:13px}
+.credits-pro-offer .pro-offer-cta>span{position:absolute;right:16px;font-size:24px}
+.credits-packs{border-radius:18px;background:#26222e;overflow:hidden;padding:0}
+.credits-packs h3{text-align:center;background:#151417;padding:0 0 14px;margin:0;font-size:14px;font-weight:550}
+.credits-pack,.credits-pack:first-of-type{position:relative;gap:12px;min-height:83px;padding:17px 16px;margin:0;border:0;border-radius:0;background:none}
+.credits-pack:first-of-type{border-radius:18px 18px 0 0}
+.credits-pack+.credits-pack{border-top:1px solid #ffffff0a}
+.credits-pack[aria-pressed=true]{background:#c9aae811;box-shadow:inset 3px 0 #c9aae8}
+.pack-symbol{width:28px;height:32px;display:grid;place-items:center;color:#d0bee9;flex:none}
+.pack-symbol svg{width:25px;height:28px;stroke:currentColor;fill:#c9aae817}
+.pack-copy{min-width:0}.pack-copy strong{font-size:17px;font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums}.pack-copy em{font-style:normal;font-size:15px;color:#c4a4e3;font-weight:600}.pack-copy small{font-size:11px;color:#aaa2b5;margin-top:5px}
+.pack-price{display:grid;place-items:center;min-width:73px;min-height:35px;padding:0 10px;border-radius:11px;background:#f5f1f8;color:#29212f;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.credits-footer{background:#151417;border:0;padding:12px 20px 25px}.credits-feedback:empty{display:none}
+@media(max-width:360px){.credits-scroll{padding-left:16px;padding-right:16px}.credits-pack{gap:9px;padding:16px 12px}.pack-copy strong{font-size:16px}.pack-price{min-width:66px}.credits-pro-offer .pro-offer-copy>small{font-size:10px}}
+
+.credits-plan-summary{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+
+/* Weekly member offer: one clear action, a readable annual price. */
+.credits-yearly-offer{padding:20px;border-radius:20px;background:linear-gradient(115deg,#dcd1ea,#c4afd6);color:#30233c;text-align:left}
+.yearly-brand{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650;letter-spacing:-.25px;color:#62506e}
+.yearly-brand b{font-size:9px;letter-spacing:.4px;font-weight:700;border:1px solid #725c8038;border-radius:4px;padding:2px 4px;line-height:1}
+.yearly-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px}
+.credits-yearly-offer .yearly-main>strong{font-size:30px;line-height:1.1;font-weight:650;letter-spacing:-1.1px;color:#30233c}
+.yearly-price{display:flex;flex-direction:column;align-items:flex-end;font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.yearly-price small{margin:4px 0 0;font-size:11px;font-weight:400;letter-spacing:0;color:#6c5879}
+.yearly-action{display:flex;align-items:center;justify-content:space-between;min-height:38px;border-top:1px solid #60476e25;padding-top:13px;font-size:13px;font-weight:650}
+.yearly-action svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 1.0.1 merged navigation */
+#top{gap:8px}#top .commerce-actions{margin-left:auto;flex-shrink:0;gap:6px}#top .catalogue-brand{width:28px;height:28px;flex-shrink:0}#top .media-navigation{flex-shrink:1}.commerce-actions .credit-entry{padding-left:6px;padding-right:6px}.commerce-actions .pro-entry{padding-left:9px;padding-right:9px}
+
+.top:has(.media-switch){display:flex;justify-content:flex-start;padding-left:20px;padding-right:20px}.top>.catalogue-brand{position:static;transform:none}.top .media-switch{margin:0;gap:10px;width:auto;flex:none}.top .media-switch button{font-size:14px;padding:8px 0}.top:has(.media-switch) .credit-entry{font-size:12px;gap:3px}.top:has(.media-switch) .credit-entry svg{width:14px}.top:has(.media-switch) .pro-entry{font-size:11px}
+
+/* PRO card · supplied MuseMe brand artwork, local visual review. */
+.credits-pro-offer{isolation:isolate;background:radial-gradient(ellipse at 95% 0%,#7951a777,transparent 60%),linear-gradient(115deg,#34263f,#241b31 65%,#3e2851);border:1px solid #c9aae83d;padding:22px 20px 18px;box-shadow:inset 0 1px 0 #ffffff12}
+.pro-brand-art{position:absolute;right:-18px;top:-14px;width:170px;height:150px;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 24%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.pro-brand-art img{width:100%;height:100%;object-fit:cover;opacity:.88;mix-blend-mode:screen}
+.credits-pro-offer:after{display:block;inset:auto -30px -115px auto;width:240px;height:180px;border:1px solid #dec6f024;border-radius:50%;transform:rotate(-25deg);background:none;z-index:-1}
+.credits-pro-offer .pro-offer-name{display:flex;align-items:center;gap:8px;font-size:21px;letter-spacing:-.6px;margin-bottom:10px}
+.credits-pro-offer .pro-offer-copy>strong{max-width:208px;font-size:15px;line-height:1.45;font-weight:450;color:#e3d4ef;text-wrap:balance}
+.credits-pro-offer .pro-offer-cta{margin-top:22px;min-height:44px;background:linear-gradient(110deg,#f0e5fc,#e1cdeb);color:#35233f;border:1px solid #ffffff38;border-radius:12px}
+@media(max-width:380px){.pro-brand-art{right:-25px;width:150px;opacity:.8}.credits-pro-offer .pro-offer-copy>strong{max-width:180px}}
+
+/* Membership requirement is visible only to nonmembers. */
+.credits-member-hint{margin:12px 0 0;text-align:center;font-size:11px;line-height:1.5;color:var(--muted)}
+
+/* Membership identity and paid-through date form two clear rows. */
+.credits-member-card{display:block;position:relative;overflow:hidden;margin:0 0 26px;padding:18px 20px;border-radius:18px;border:1px solid #c9aae83d;background:linear-gradient(115deg,#392c48,#261f30);box-shadow:inset 0 1px 0 #ffffff10}
+.member-card-top{display:flex;align-items:center;gap:10px}
+.credits-member-card .member-card-logo{position:static;width:36px;height:36px;object-fit:cover;flex:none;mix-blend-mode:screen}
+.credits-member-card .member-card-top>strong{display:flex;align-items:center;gap:6px;font-size:20px;letter-spacing:-.5px;font-weight:650;color:#faf5ff}
+.member-card-top b{font-size:10px;line-height:1;letter-spacing:.3px;color:#e2c8f7;font-weight:650}
+.member-card-plan{margin-left:auto;padding:5px 9px;border-radius:7px;background:#ffffff0b;color:#dfd0eb;font-size:11px;line-height:1.3}
+.member-card-expiry{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid #e5ccff1c;font-size:12px;line-height:1.5;color:#bdafc9}
+.member-card-expiry time{color:#f4ebfb;font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}
+.credits-member-card .member-card-cancelled{margin:8px 0 0;color:#cbbad8;font-size:11px}
+
+/* Credit activity uses the same quiet MuseMe palette with a ledger layout. */
+.credits-head:not(.credits-history-head){grid-template-columns:44px minmax(0,1fr) 44px}
+.credits-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.credits-history-entry{display:grid;place-items:center;flex:none;width:40px;height:44px;padding:0;color:#d8cce4;border-radius:12px}
+.credits-history-entry svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:360px){.credits-head:not(.credits-history-head){padding-left:14px;padding-right:14px;grid-template-columns:44px minmax(0,1fr) 44px}.credits-head:not(.credits-history-head) h2{font-size:16px}.credits-head-actions .credits-header-balance{padding:7px 8px}.credits-history-entry{width:36px}}
+.credits-history-head{grid-template-columns:44px 1fr 44px}.credits-history-head h2{white-space:nowrap}
+.credits-history-scroll{padding-top:8px}.history-balance{display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:20px 0 23px;border-bottom:1px solid #ffffff12;margin-bottom:22px}.history-balance>span{font-size:12px;color:#afa3bb}.history-balance>strong{display:flex;align-items:center;gap:10px;font-size:44px;line-height:1.2;letter-spacing:-1.5px;font-weight:600;margin-top:9px;font-variant-numeric:tabular-nums}.history-balance>strong svg{width:24px;height:28px;fill:#b99ade19;stroke:#c9aae8;stroke-width:1.2}.history-balance>button{position:absolute;right:0;bottom:27px;padding:9px 12px;min-height:40px;border:1px solid #c9aae83d;border-radius:22px;background:#c9aae810;color:#e6d5f4;font-size:12px}.history-balance>button span{padding-left:5px;font-size:17px}
+.history-filters{display:flex;gap:5px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}.history-filters button{flex:1;white-space:nowrap;min-height:40px;padding:8px 9px;border-radius:20px;font-size:11px;color:#b7adbf;background:#ffffff05;border:1px solid #ffffff0d}.history-filters button[aria-pressed=true]{background:#e4d7f1;color:#30243b;border-color:transparent;font-weight:650}
+.history-list{list-style:none;padding:0;margin:0}.history-row{display:flex;align-items:center;gap:12px;padding:19px 0;border-bottom:1px solid #ffffff0c}.history-symbol{display:grid;place-items:center;width:34px;height:34px;flex:none;background:#ffffff06;border-radius:11px;color:#b5a9bf;font-size:20px;font-weight:400}.history-symbol-added{background:#bb97dd14;color:#cdb1e7}.history-copy{min-width:0;flex:1}.history-copy>strong{display:block;font-size:13px;font-weight:550;line-height:1.4;color:#eee8f2}.history-copy>span{display:block;font-size:11px;color:#c8addf;margin-top:4px}.history-copy>time{display:block;font-size:10px;line-height:1.5;color:#9f95a8;margin-top:5px;font-variant-numeric:tabular-nums}.history-amount{font-size:16px;font-weight:600;color:#ded7e5;font-variant-numeric:tabular-nums;white-space:nowrap}.history-amount-added{color:#d1abf0}
+.history-empty{padding:58px 16px;text-align:center}.history-empty>span{display:block;margin-bottom:18px}.history-empty svg{width:30px;height:34px;stroke:#a18bb3;fill:none}.history-empty>strong{display:block;font-size:15px;font-weight:550;color:#e4dbe9}.history-empty p{font-size:12px;color:#a89bb2;line-height:1.6;margin:9px auto 0;max-width:240px}
+.credits-history-entry:focus-visible,.history-filters button:focus-visible,.history-balance button:focus-visible{outline:2px solid #c9aae8;outline-offset:3px}
+@media(max-width:360px){.history-filters button{padding:8px 6px;font-size:10px}.history-row{gap:9px}.history-amount{font-size:15px}}
+
+/* Keep navigation separate from the available balance. */
+.credits-available-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 2px 18px;min-height:48px}
+.credits-available-row>span{font-size:12px;color:#b6aabd}
+.credits-available-row>strong{display:flex;align-items:center;gap:7px;font-size:24px;font-weight:600;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums;color:#f5eef9}
+.credits-available-row svg{width:18px;height:21px;stroke:#c9aae8;fill:#c9aae814;stroke-width:1.2}
+
+/* Give the membership action a clear button silhouette on the pale banner. */
+.me-pro-link{min-height:36px;padding:8px 13px;gap:12px;border-radius:10px;background:#29282d;color:#fff;font-size:12px;font-weight:650;box-shadow:inset 0 1px 0 #ffffff12}
+.me-pro-link svg{width:16px;height:16px;stroke-width:1.8}
+.me-pro-banner:active .me-pro-link{background:#17171b}
+
+/* Me membership promotion follows the supplied brand-card reference. */
+.me-pro-promotion .me-brand-banner{margin:0;text-align:left;cursor:pointer}
+.me-brand-banner:focus-visible{outline:2px solid #c9aae8;outline-offset:4px}
+.me-brand-banner:active .pro-offer-cta{filter:brightness(.94)}
+
+.me-brand-banner .pro-offer-copy>strong{position:relative;max-width:none;white-space:nowrap;font-size:14px;letter-spacing:-.3px}
+.me-brand-banner .pro-brand-art{top:-25px;opacity:.65}
+
+/* Clear primary action in the credit-history balance summary. */
+.history-balance>button{min-height:44px;padding:10px 17px;background:#e9def2;color:#302638;border:1px solid #f4ebfa;border-radius:12px;font-size:13px;font-weight:650;box-shadow:0 3px 10px #0002}
+.history-balance>button:active{background:#d6c9e1}
+
+/* Credit history: consistent title, content and supporting-text hierarchy. */
+.credits-history-head h2{font-size:18px;line-height:1.35;font-weight:650;letter-spacing:-.3px;color:#f5f3f7}
+.history-balance>span{font-size:13px;line-height:1.5;font-weight:400;color:#b7b2bf}
+.history-balance>strong{font-size:44px;line-height:1.15;font-weight:600;color:#f5f3f7}
+.history-filters button{font-size:12px;line-height:1.4;font-weight:500;color:#bdb8c5;padding-left:7px;padding-right:7px}
+.history-filters button[aria-pressed=true]{font-weight:650}
+.history-empty>strong{font-size:16px;line-height:1.4;font-weight:600;color:#eeebf2}
+.history-empty p{font-size:13px;line-height:1.6;font-weight:400;color:#b7b2bf;max-width:260px;margin-top:8px}
+.history-copy>strong{font-size:14px;line-height:1.45;font-weight:550;color:#eeebf2}
+.history-copy>span{font-size:12px;line-height:1.5;color:#c8b4d9}
+.history-copy>time{font-size:12px;line-height:1.5;color:#b0aab9}
+.history-amount{font-size:16px;line-height:1.3;font-weight:600}
+
+/* Compact balance and history share the right side of My credits navigation. */
+.credits-head:not(.credits-history-head){position:relative;grid-template-columns:44px minmax(0,1fr) 44px}
+.credits-head:not(.credits-history-head) h2{position:absolute;left:50%;transform:translateX(-50%);margin:0;pointer-events:none;white-space:nowrap}
+.credits-head-actions{grid-column:3;justify-self:end;gap:6px}
+.credits-compact-balance{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#eee8f4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.credits-compact-balance svg{width:14px;height:17px;fill:#c9aae814;stroke:#c9aae8;stroke-width:1.2}
+.credits-head-actions .credits-history-entry{width:32px}
+.credits-head-actions .credits-history-entry svg{width:17px;height:17px}
+
+.me-pro-promotion .credits-member-card{width:100%;margin:0;text-align:left}
