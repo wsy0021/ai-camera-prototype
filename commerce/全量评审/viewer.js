@@ -2,7 +2,7 @@
 $('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
 const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
 function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
-const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r84',query:q,action:state.setup,stateId:state.id};
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r85',query:q,action:state.setup,stateId:state.id};
 if(surface==='agent'){
  if(state.setup==='gallery'||q.mode==='general')setup.file='创作助手_灵感卡片版.html';
  const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
@@ -32,6 +32,7 @@ window.reviewBootstrap=function(setup){
  if(setup.action==='read-error')localStorage.setItem('commerce-tasks-v1','{invalid');
  if(setup.action!=='consent'&&setup.chatState!=='consent')localStorage.setItem('commerce-ai-consent-v1','ai-generation-scope-v1');else localStorage.removeItem('commerce-ai-consent-v1');
  const css=document.createElement('style');css.textContent='html,body{margin:0!important;padding:0!important;min-width:0!important;background:#fff!important}body>main.stage,body>.stage{display:block!important;margin:0!important;padding:0!important;min-height:0!important}.phone{width:100%!important;max-width:none!important;height:100dvh!important;min-height:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important}aside.review,body>.review,body>.notes{display:none!important}';document.head.append(css);
+ window.addEventListener('click',()=>setTimeout(()=>parent.reviewFollow(window),80),true);
  window.CommerceAgentDemoOutcome=()=>parent.document.querySelector('#outcome').value;
  const timeout=window.setTimeout.bind(window);window.setTimeout=(fn,ms,...args)=>timeout(fn,ms===1100?4000:ms,...args);
  window.addEventListener('error',e=>{if(e.message)parent.document.querySelector('#error').textContent=e.message});
@@ -54,7 +55,7 @@ window.surfaceReady=async function(w){try{const d=w.document,click=s=>d.querySel
  if(['filled','code-error','policy'].includes(a))click('#fill');if(a==='phone-error'){input('#mobile','123');click('#send');}if(a==='sent'){input('#mobile','13800000000');click('#send');}if(a==='code-error'){input('#code','000000');const agree=d.querySelector('#agree');agree.checked=true;agree.dispatchEvent(new w.Event('change'));d.querySelector('#login').requestSubmit();}if(a==='policy')click('[data-policy]');
  }
  // Observe actual page transitions; send requirement focus without reloading the running prototype.
- w.addEventListener('click',()=>setTimeout(()=>follow(w),60),true);
+
 
 }catch(e){$('#error').textContent='状态复现失败：'+e.message}};
 function follow(w){try{const d=w.document,u=new URL(w.location.href),q=u.searchParams;let target=null;
@@ -65,6 +66,7 @@ if(!target&&q.get('stage')==='product'){const mid='make-'+(q.get('function')||(q
 if(!target&&decodeURI(u.pathname).includes('首页功能探索')){const tab=q.get('toolsSheet')==='1'?'functions':(q.get('tab')||'discover');target=all.find(s=>s.id===({discover:'discover-collapsed',templates:'catalog-categories',functions:'tools-directory',ideas:'discover-collapsed',me:'me-mixed',create:q.get('creationVariant')==='original'?'chat-general-empty':'chat-actions-gallery'}[tab]));}
 if(target)parent.postMessage({type:'review-state',id:target.id},location.origin);
 }catch{}}
+window.reviewFollow=follow;
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#surface').contentWindow||e.data?.type!=='review-navigated')return;const w=$('#surface').contentWindow;w.addEventListener('click',()=>setTimeout(()=>follow(w),80),true);follow(w);});
 function start(){const setup=fixture();for(const key of Object.keys(localStorage))if(key.startsWith(setup.prefix))localStorage.removeItem(key);window.reviewSetup=setup;window.name='commerce-review-r113|'+setup.prefix;$('#surface').name='commerce-review-r113|'+setup.prefix;const u=new URL('surface.html',location.href);for(const [k,v] of Object.entries(setup.query))u.searchParams.set(k,v);u.searchParams.set('load',++serial);u.searchParams.set('v',setup.revision);$('#error').textContent='';$('#surface').src=u.href;}
 $('#restart').onclick=start;$('#size').onchange=e=>{const [width,height]=e.target.value.split(' × ').map(Number);$('#canvas').style.width=width+'px';$('#canvas').style.height=height+'px';fitCanvas()};
