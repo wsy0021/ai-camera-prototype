@@ -4,7 +4,7 @@ $('#outcome').onchange=()=>{const control=$('#surface').contentDocument?.querySe
 $('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
 const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
 function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
-const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r90',query:q,action:state.setup,stateId:state.id};
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r91',query:q,action:state.setup,stateId:state.id};
 if(surface==='agent'){
  if(state.setup==='gallery'||q.mode==='general')setup.file='创作助手_灵感卡片版.html';
  const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
@@ -17,11 +17,12 @@ if(surface==='agent'){
 }else if(surface==='flow'){
  if(state.setup){q.draft='upload-00000000-0000-4000-8000-000000000113';const ready=!['missing-task','read-error','ai-missing'].includes(state.setup);seed['commerce-flow-v1']={'upload-00000000-0000-4000-8000-000000000113':{name:'示例商品',image:ready?image:'',selling:ready?'柔和晨光，镜头缓慢推进，展示商品全貌、包装与使用场景。':'',shots:[],model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:true}};if(state.setup==='missing-task'){q.stage='task';q.task='not-found';}}
 if(q.draft){const f=seed['commerce-flow-v1'][q.draft],fid=q.function;if(['ai-makeover','fashion-shoot','emotional-talk'].includes(fid))f.image=new URL('../assets/portraits-v3/selfie.jpg',base).href;if(fid==='ai-makeover'){f.analysisTemplate=state.setup.startsWith('makeover-')?state.setup.slice(9):'overall';f.selling='';}if(fid==='fashion-shoot'&&state.setup==='fashion-model')f.fashionModel={id:'model-02',name:'模特 02',image:'../assets/portraits-v3/city-portrait.jpg'};if(fid==='video-remake'){f.referenceVideo={example:true,name:'商品展示示例',duration:5,poster:image};f.selling=state.setup==='remake-extra'?'突出包装细节，使用明亮背景。':'';if(state.setup==='remake-unavailable')f.referenceVideo={id:'review-unavailable',name:'参考视频.mp4',unavailable:true};}}
+ if(q.draft){const f=seed['commerce-flow-v1'][q.draft];if(['remake-reference-only','fashion-model-only','fashion-applied'].includes(state.setup))f.image='';if(state.setup==='remake-product-only')delete f.referenceVideo;if(state.setup==='fashion-model-only')f.fashionModel={id:'model-02',name:'模特 02',image:'../assets/portraits-v3/city-portrait.jpg'};if(state.setup==='fashion-applied')f.sampleTitle='热门商拍模板';}
 }else if(surface==='home'){
  if(state.setup==='favorites')seed['commerce-favorites-v1']=['c-skin','c-coffee','c-perfume'];
  if(state.setup==='settings:logout')setup.signed=true;
 }
-if(['flow','agent'].includes(surface)&&state.setup!=='login-gate')setup.signed=true;
+
 if(surface==='agent'){const u=new URL(location.href);u.searchParams.set('chat',chat);history.replaceState(null,'',u);}
 return setup;}
 window.reviewBootstrap=function(setup){
@@ -38,7 +39,7 @@ window.reviewBootstrap=function(setup){
  const css=document.createElement('style');css.textContent='html,body{margin:0!important;padding:0!important;min-width:0!important;background:#fff!important}body>main.stage,body>.stage{display:block!important;margin:0!important;padding:0!important;min-height:0!important}.phone{width:100%!important;max-width:none!important;height:100dvh!important;min-height:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important}aside.review,body>.review,body>.notes{display:none!important}';document.head.append(css);
  window.addEventListener('click',event=>{if(event.isTrusted)setTimeout(()=>parent.reviewFollow(window),80)},true);
  window.CommerceAgentDemoOutcome=()=>parent.document.querySelector('#outcome').value;
- const timeout=window.setTimeout.bind(window);window.setTimeout=(fn,ms,...args)=>timeout(fn,ms===1100?4000:ms,...args);
+ const timeout=window.setTimeout.bind(window);window.setTimeout=(fn,ms,...args)=>timeout(fn,setup.action==='submit-hold'&&ms===650?15000:ms===1100?4000:ms,...args);
  window.addEventListener('error',e=>{if(e.message)parent.document.querySelector('#error').textContent=e.message});
 };
 window.surfaceReady=async function(w){try{const d=w.document;const outcome=d.querySelector('#outcome');if(outcome)outcome.value=$('#outcome').value;const click=s=>d.querySelector(s)?.click(),input=(s,value)=>{const el=d.querySelector(s);if(el){el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}))}},setup=window.reviewSetup,a=setup.action;
@@ -46,10 +47,12 @@ window.surfaceReady=async function(w){try{const d=w.document;const outcome=d.que
  if(a?.startsWith('entry-')){const kind=a.slice(6);w.CommerceSellingEntryReview?.({mode:kind==='drama'?'drama':'selling',text:['text','ready','settings'].includes(kind)?'突出包装细节，拍一条自然光商品展示视频。':'',image:['image','ready','settings','image-error'].includes(kind)?new URL('../assets/commerce/skincare.jpg',base).href:'',settings:kind==='settings',error:kind==='image-error'});}
 if(a==='skills')click('[data-tools-expand]');if(a==='categories')click('[data-commerce-all-categories]');if(a?.startsWith('settings:')&&a!=='settings:home')click('[data-cs="'+a.split(':')[1]+'"]');}
  if(setup.surface==='flow'){
- if(a==='login-gate')click('[data-action="submit"]');
+
+ if(state.id==='input-clear'||a==='undo')click('[data-action="clear-description"]');if(a==='undo')click('[data-action="undo-clear-description"]');if(a==='image-removed')click('[data-action="remove-image"]');if(state.id==='detail-favorite')click('[data-action="favorite"]');if(a==='remake-preview')click('[data-remake-action="preview"]');if(a==='remake-extra-empty'){const extra=d.querySelector('.remake-extra');if(extra)extra.open=true;}
  if(a==='ai-missing')click('[data-action="assist-prompt"]');
  if(a==='info'){const details=d.querySelector('.template-info');if(details)details.open=true;}
  if(a==='setting')click('[data-setting="ratio"]');if(a==='sample')click('[data-action="hot-example"]');if(a==='ai')click('[data-action="assist-prompt"]');if(a==='consent')click('[data-action="submit"]');
+ if(a==='submit-hold')click('[data-action="submit"]');
  if(a==='submit-failed'){const select=d.querySelector('#submit-response');if(select)select.value='failed';click('[data-action="submit"]');}
  if(a==='zoom')click('[data-action="zoom-result"]');if(a==='recover')click('[data-action="recover-failed"]');
  if(a==='save-error'){const select=d.querySelector('#download-response');if(select)select.value='failed';click('[data-action="save-result"]');}
@@ -68,7 +71,7 @@ if(a==='skills')click('[data-tools-expand]');if(a==='categories')click('[data-co
 function follow(w){try{const d=w.document,u=new URL(w.location.href),q=u.searchParams;let target=null;
 const st=d.querySelector('.muse-result')?'done':d.querySelector('.muse-failure')?'failed':d.querySelector('.muse-wait,.makeover-analysis-state')?'running':d.querySelector('#ai-consent-layer')?'consent':null;
 if(st){let module=all.find(s=>s.module.id==='make-'+(q.get('function')||(q.get('id')==='c-coffee'?'drama':'selling')))?.module.id;target=all.find(s=>s.module.id===(state.module.id.startsWith('make-')?state.module.id:module)&&s.id.endsWith('-'+st));}
-if(!target&&decodeURI(u.pathname).includes('手机号登录'))target=all.find(s=>s.id===(q.get('reason')==='generate'?'submit-login':'login-empty'));
+if(!target&&decodeURI(u.pathname).includes('手机号登录'))target=all.find(s=>s.id==='login-empty');
 if(!target&&q.get('stage')==='detail'){const kind=q.get('exampleKind');target=all.find(s=>s.id===(kind?'input-example-'+kind:'detail-'+(q.get('id')||'c-skin')))}
 if(!target&&q.get('stage')==='product'){const mid='make-'+(q.get('function')||(q.get('id')==='c-coffee'?'drama':'selling'));target=all.find(s=>s.id===mid+'-ready')}
 if(!target&&decodeURI(u.pathname).includes('首页功能探索')&&q.get('tab')==='templates'){
