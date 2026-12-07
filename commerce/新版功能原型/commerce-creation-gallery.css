@@ -59,7 +59,13 @@ body.gallery-variant:not([data-agent-state=welcome])>header h1{display:block!imp
 .cg-guides{padding:0 22px 20px}
 .cg-guides>p{margin:0 0 10px;color:#8a8d96;font-size:12px;line-height:18px}
 .cg-guides>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cg-guides button{min-height:36px;padding:8px 10px;border:1px solid #ffffffc9;border-radius:20px;background:#ffffffad;color:#555963;font-size:12px;line-height:18px;white-space:nowrap}
+.cg-guides button{min-height:36px;padding:8px 10px;border:1px solid #e9ebf1;border-radius:20px;background:#f5f6fa;color:#555963;font-size:12px;line-height:18px;white-space:nowrap}
 .cg-guides button:hover{background:#fff;border-color:#e6d4b0}
 .cg-guides button:focus-visible{outline:2px solid #d99b32;outline-offset:2px}
 @media(max-height:700px){body.gallery-variant .cg-intro{padding-bottom:6px}body.gallery-variant .cg-rail{padding-bottom:10px}.cg-guides{padding:0 20px 12px}.cg-guides>p{margin-bottom:6px}.cg-guides>div{gap:6px}.cg-guides button{min-height:32px;padding:6px 8px}}
+
+body.gallery-variant .cg-card h3{min-height:22px}
+body.gallery-variant .cg-intro{padding-bottom:14px}
+body.gallery-variant .cg-image{height:164px}
+body.gallery-variant .cg-intro{padding-bottom:8px}
+@media(max-height:700px){body.gallery-variant .cg-image{height:120px}}
