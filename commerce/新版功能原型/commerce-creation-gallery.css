@@ -182,3 +182,15 @@ body.gallery-variant[data-creation-panel=selling] .cg-intro{position:relative;pa
 .cg-creation-art svg{display:block;width:100%;height:100%;max-height:170px;stroke:none}
 body.gallery-variant[data-creation-panel=selling] .cg-guides{margin-top:auto;padding-top:10px}
 @media(max-height:700px){.cg-creation-art{min-height:76px;max-height:110px}.cg-title-art{width:48px;height:48px;top:9px}body.gallery-variant[data-creation-panel=selling] .cg-intro{padding-right:60px}body.gallery-variant[data-creation-panel=selling] .cg-start{padding-bottom:10px}}
+
+/* Restore the original centered inspiration landing, scoped away from selling. */
+body.gallery-variant[data-creation-panel=inspiration] .cg-intro{display:block;text-align:center;padding:24px 20px 20px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-intro>svg{display:inline-block;width:38px;height:38px;margin-bottom:10px;color:#292b30}
+body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro h2{font-size:21px!important;font-weight:650!important;line-height:29px!important;color:#292b30!important;margin:0 0 6px!important}
+body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro p{font-size:13px!important;line-height:21px!important;font-weight:400;color:#8a8d96;letter-spacing:0}
+body.gallery-variant[data-creation-panel=inspiration] .cg-gallery{padding:8px 0 4px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-rail{padding:12px calc((100% - 246px)/2) 30px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:204px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{min-height:44px;margin:11px 3px 9px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-card .cg-try{padding:8px}
+@media(max-height:700px){body.gallery-variant[data-creation-panel=inspiration] .cg-intro{padding:8px 20px 12px}body.gallery-variant[data-creation-panel=inspiration] .cg-intro>svg{width:28px;height:28px;margin-bottom:3px}body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:140px}body.gallery-variant[data-creation-panel=inspiration] .cg-card{width:214px;flex-basis:214px;padding:10px}body.gallery-variant[data-creation-panel=inspiration] .cg-rail{padding:10px calc((100% - 214px)/2) 16px}body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{min-height:22px;margin:8px 2px}}
