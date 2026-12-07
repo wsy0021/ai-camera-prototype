@@ -44,3 +44,13 @@ body.gallery-variant .cg-image{height:184px}
 body.gallery-variant .cg-rail{padding-top:12px;padding-bottom:18px}
 @media(max-height:700px){body.gallery-variant .cg-intro{padding:4px 20px 12px}body.gallery-variant .cg-intro svg{width:28px;height:28px;margin-bottom:3px}body.gallery-variant .cg-image{height:140px}body.gallery-variant .cg-card{width:214px;flex-basis:214px;padding:10px}body.gallery-variant .cg-rail{padding-left:calc((100% - 214px)/2);padding-right:calc((100% - 214px)/2);padding-bottom:14px}body.gallery-variant .cg-card h3{min-height:22px;margin:8px 2px}}
 body.gallery-variant[data-agent-mode=general]:has(>#composer){background:radial-gradient(ellipse at 10% 8%,#e8f5ff 0%,transparent 48%),radial-gradient(ellipse at 92% 25%,#eeebfb 0%,transparent 48%),linear-gradient(180deg,#f5f7fc,#fff 78%)!important}
+
+/* Two creation categories occupy the former page-title position. */
+body.gallery-variant[data-agent-mode=general]>header h1{display:none!important}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{order:0;flex:1;gap:20px;padding:0;overflow:visible}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:16px;line-height:24px;padding:12px 0}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button[aria-selected=true]:after{bottom:4px}
+body.gallery-variant[data-agent-mode=general]>header .header-actions{margin-left:auto}
+body.gallery-variant:not([data-agent-state=welcome])>header>.cg-tabs{display:none}
+body.gallery-variant:not([data-agent-state=welcome])>header h1{display:block!important}
+@media(max-width:380px){body.gallery-variant[data-agent-mode=general]>header{padding:0 16px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{gap:14px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:15px}}
