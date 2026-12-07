@@ -49,7 +49,7 @@ body.gallery-variant[data-agent-mode=general]:has(>#composer){background:radial-
 body.gallery-variant[data-agent-mode=general]>header h1{display:none!important}
 body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{order:0;flex:1;gap:20px;padding:0;overflow:visible}
 body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:16px;line-height:24px;padding:12px 0}
-body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button[aria-selected=true]:after{bottom:4px}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button[aria-selected=true]:after{bottom:7px;width:32px;height:6px;border-radius:50% 45% 45% 40%;background:#f8bd50;transform:translateX(-50%) rotate(-5deg)}
 body.gallery-variant[data-agent-mode=general]>header .header-actions{margin-left:auto}
 body.gallery-variant:not([data-agent-state=welcome])>header>.cg-tabs{display:none}
 body.gallery-variant:not([data-agent-state=welcome])>header h1{display:block!important}
