@@ -6,7 +6,7 @@ const previousHeader=header;
 header=function(){return tab==='discover'?'':previousHeader.apply(this,arguments)};
 const materialLabels={'c-skin':'好物高光','c-coffee':'咖啡日常','c-perfume':'香氛大片','c-shoe':'穿搭反转','c-chair':'家居质感','c-beauty':'美妆种草'};
 const materialIds=['c-skin','c-coffee','c-perfume','c-shoe','c-chair','c-beauty'];
-function materialShelf(){return `<section class="material-shelf" aria-labelledby="material-hot-title"><div class="material-heading"><h2 id="material-hot-title">热门营销玩法</h2><p>一句话生成爆款视频</p></div><div class="material-rail" id="material-rail">${materialIds.map(id=>{const item=commerceItems.find(x=>x.id===id);const target=new URL('带货模板与制作_v0.1.html',location.href);target.searchParams.set('id',id);target.searchParams.set('entry','template');target.searchParams.set('stage','detail');target.searchParams.set('return',location.href);return `<article class="material-effect"><a class="material-detail" href="${target.href}" aria-label="查看${item.title}素材详情"><div class="material-art"><img src="${item.img}" alt="${item.title}效果封面" loading="lazy"></div><div class="material-copy"><strong>${materialLabels[id]||item.title}</strong></div></a><button type="button" class="material-use" data-commerce-create="${id}" aria-label="制作${item.title}同款">做同款</button></article>`}).join('')}</div></section>`}
+function materialShelf(){return `<section class="material-shelf" aria-labelledby="material-hot-title"><div class="material-heading"><h2 id="material-hot-title">热门营销玩法</h2><p>一句话生成爆款视频</p></div><div class="discovery-theme-rail" tabindex="0" aria-label="热门营销玩法素材">${materialIds.map(id=>{const item=commerceItems.find(x=>x.id===id);return `<button class="discovery-theme-card" data-commerce-template="${id}" aria-label="查看${item.title}素材详情"><img src="${item.img}" alt="${item.title}素材封面" loading="lazy"><strong>${item.title}</strong></button>`}).join('')}</div></section>`}
 const previousHome=productHome;
 productHome=function(){
  const shell=document.createElement('div');shell.innerHTML=previousHome.apply(this,arguments);
@@ -57,7 +57,18 @@ productHome=function(){
   updateTools();surface.append(secondary);
  }
  home.querySelector('[data-skills-toggle]')?.remove();
- if(cases)cases.remove();surface.insertAdjacentHTML('beforeend',materialShelf());if(browse)surface.append(browse);home.append(surface);
+ if(cases)cases.remove();surface.insertAdjacentHTML('beforeend',materialShelf());
+ if(browse){
+  browse.querySelectorAll('.template-theme').forEach(section=>{
+   const ids=[...new Set([...section.querySelectorAll('[data-template],[data-use]')].map(node=>{const t=templates.find(t=>t.id===(node.dataset.template||node.dataset.use));return t?.commerceId}).filter(Boolean))];
+   const heading=section.querySelector('.theme-heading');if(!heading||!ids.length)return;
+   if(heading.querySelector('h2')?.textContent==='生活场景'){ids.splice(0,ids.length,'c-coffee','c-chair','c-tea');}
+   const rail=document.createElement('div');rail.className='discovery-theme-rail';rail.dataset.rail='';rail.setAttribute('aria-label',heading.textContent.trim()+'素材');rail.tabIndex=0;
+   rail.innerHTML=ids.map(id=>{const item=commerceItems.find(x=>x.id===id);const t=templates.find(x=>x.commerceId===id&&previewBadges[x.id]);const badge=t?previewBadges[t.id]?.label:'';return `<button class="discovery-theme-card" data-commerce-template="${id}" aria-label="查看${item.title}素材详情"><img src="${item.img}" alt="${item.title}素材封面" loading="lazy">${badge?`<span class="discovery-theme-badge">${badge}</span>`:''}<strong>${item.title}</strong></button>`}).join('');
+   section.replaceChildren(heading,rail);
+  });surface.append(browse);
+ }
+ home.append(surface);
  return shell.innerHTML;
 };
 document.addEventListener('click',event=>{const button=event.target.closest('[data-tools-expand]');if(!button)return;toolsExpanded=!toolsExpanded;const screen=document.querySelector('#screen')||document.querySelector('.screen');const top=screen?.scrollTop||0;render();if(screen)screen.scrollTop=top;document.querySelector('[data-tools-expand]')?.focus({preventScroll:true})});

@@ -4,7 +4,7 @@ $('#outcome').onchange=()=>{const control=$('#surface').contentDocument?.querySe
 $('#title').textContent=state.module.title+' · '+state.title;$('#note').textContent=(state.steps||state.display)+' 本评审使用独立示例数据，不改动日常草稿。'+(state.gap?' 差异：'+state.gap:'');
 const modeData={general:['参考图片','让这张图片动起来，镜头缓慢推进。','video','perfume.jpg'],selling:['晨间咖啡','展示咖啡冲泡过程与杯中细节。','video','coffee.jpg'],drama:['日常故事','下班回家，用一杯咖啡带出放松的生活故事。','video','coffee.jpg'],portrait:['参考人像','保留五官与神态，自然光写真。','photo','../portraits-v3/selfie.jpg'],photoedit:['参考照片','保留人物，背景换成明亮咖啡店。','photo','../portraits-v3/selfie.jpg']};
 function fixture(){const q={...state.query},surface=q.surface;delete q.surface;const prefix='commerce-full-review-r113:'+state.id+':',seed={},chat=crypto.randomUUID(),image=new URL('../assets/commerce/skincare.jpg',base).href;
-const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r93',query:q,action:state.setup,stateId:state.id};
+const setup={file:surface==='home'?'首页功能探索_v0.1.html':surface==='agent'?'带货创作助手_v0.1.html':surface==='login'?'手机号登录_v0.1.html':'带货模板与制作_v0.1.html',prefix,seed,surface,revision:'r94',query:q,action:state.setup,stateId:state.id};
 if(surface==='agent'){
  if(state.setup==='gallery'||q.mode==='general')setup.file='创作助手_灵感卡片版.html';
  const mode=q.mode||'general',cs=q.chatState||'empty',[name,request,media,file]=modeData[mode],img=new URL('../assets/commerce/'+file,base).href;setup.mode=mode;setup.chatState=cs;setup.image=img;
@@ -19,6 +19,7 @@ if(surface==='agent'){
 if(q.draft){const f=seed['commerce-flow-v1'][q.draft],fid=q.function;if(['ai-makeover','fashion-shoot','emotional-talk'].includes(fid))f.image=new URL('../assets/portraits-v3/selfie.jpg',base).href;if(fid==='ai-makeover'){f.analysisTemplate=state.setup.startsWith('makeover-')?state.setup.slice(9):'overall';f.selling='';}if(fid==='fashion-shoot'&&state.setup==='fashion-model')f.fashionModel={id:'model-02',name:'模特 02',image:'../assets/portraits-v3/city-portrait.jpg'};if(fid==='video-remake'){f.referenceVideo={example:true,name:'商品展示示例',duration:5,poster:image};f.selling=state.setup==='remake-extra'?'突出包装细节，使用明亮背景。':'';if(state.setup==='remake-unavailable')f.referenceVideo={id:'review-unavailable',name:'参考视频.mp4',unavailable:true};}}
  if(q.draft){const f=seed['commerce-flow-v1'][q.draft];if(['remake-reference-only','fashion-model-only','fashion-applied'].includes(state.setup))f.image='';if(state.setup==='remake-product-only')delete f.referenceVideo;if(state.setup==='fashion-model-only')f.fashionModel={id:'model-02',name:'模特 02',image:'../assets/portraits-v3/city-portrait.jpg'};if(state.setup==='fashion-applied')f.sampleTitle='热门商拍模板';}
 }else if(surface==='home'){
+ if(state.setup?.startsWith('settings:'))seed['commerce-preview-cache-v1']='x'.repeat(256*1024);
  if(state.setup==='favorites')seed['commerce-favorites-v1']=['c-skin','c-coffee','c-perfume'];
  if(['settings:logout','settings:account'].includes(state.setup))setup.signed=true;
 }
@@ -29,7 +30,7 @@ window.reviewBootstrap=function(setup){
  const actual=new URL(setup.file,document.baseURI);for(const [k,v] of Object.entries(setup.query))actual.searchParams.set(k,v);history.replaceState(null,'',actual.href);
  window.name='commerce-review-r113|'+setup.prefix;window._commerceReviewStorage=true;const native=window.localStorage,sess=window.sessionStorage,namespace=setup.prefix;
  // All writes in this review surface remain separate from the normal prototype.
- const wrapper=(storage,prefix)=>({getItem:k=>storage.getItem(prefix+k),setItem:(k,v)=>storage.setItem(prefix+k,v),removeItem:k=>storage.removeItem(prefix+k),clear:()=>{throw Error('请使用重置示例')},key:()=>null,length:0});
+ const wrapper=(storage,prefix)=>({getItem:k=>storage.getItem(prefix+k),setItem:(k,v)=>storage.setItem(prefix+k,v),removeItem:k=>{if(setup.action==='settings:cache-error'&&k==='commerce-preview-cache-v1')throw Error('review cache failure');storage.removeItem(prefix+k)},clear:()=>{throw Error('请使用重置示例')},key:()=>null,length:0});
  Object.defineProperty(window,'localStorage',{value:wrapper(native,namespace)});Object.defineProperty(window,'sessionStorage',{value:wrapper(sess,namespace)});
  for(const [key,value] of Object.entries(setup.seed))localStorage.setItem(key,JSON.stringify(value));
  if(setup.signed)sessionStorage.setItem('commerce-login-demo','signed');
@@ -45,7 +46,8 @@ window.reviewBootstrap=function(setup){
 window.surfaceReady=async function(w){try{const d=w.document;const outcome=d.querySelector('#outcome');if(outcome)outcome.value=$('#outcome').value;const click=s=>d.querySelector(s)?.click(),input=(s,value)=>{const el=d.querySelector(s);if(el){el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}))}},setup=window.reviewSetup,a=setup.action;
  if(setup.surface==='home'){
  if(a?.startsWith('entry-')){const kind=a.slice(6);w.CommerceSellingEntryReview?.({mode:kind==='drama'?'drama':'selling',text:['text','ready','settings'].includes(kind)?'突出包装细节，拍一条自然光商品展示视频。':'',image:['image','ready','settings','image-error'].includes(kind)?new URL('../assets/commerce/skincare.jpg',base).href:'',settings:kind==='settings',error:kind==='image-error'});}
-if(a==='skills')click('[data-tools-expand]');if(a==='categories')click('[data-commerce-all-categories]');if(a?.startsWith('settings:')&&a!=='settings:home')click('[data-cs="'+a.split(':')[1]+'"]');}
+if(['settings:cache-cleared','settings:cache-error'].includes(a)){click('[data-cs=data]');click('[data-cs=confirm-cache]');}
+if(a==='skills')click('[data-tools-expand]');if(a==='categories')click('[data-commerce-all-categories]');if(a?.startsWith('settings:')&&!['settings:home','settings:cache-cleared','settings:cache-error'].includes(a))click('[data-cs="'+a.split(':')[1]+'"]');}
  if(setup.surface==='flow'){
 
  if(state.id==='input-clear'||a==='undo')click('[data-action="clear-description"]');if(a==='undo')click('[data-action="undo-clear-description"]');if(a==='image-removed')click('[data-action="remove-image"]');if(state.id==='detail-favorite')click('[data-action="favorite"]');if(a==='remake-preview')click('[data-remake-action="preview"]');if(a==='remake-extra-empty'){const extra=d.querySelector('.remake-extra');if(extra)extra.open=true;}
