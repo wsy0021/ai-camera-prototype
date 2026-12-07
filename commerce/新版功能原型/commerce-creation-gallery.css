@@ -55,17 +55,25 @@ body.gallery-variant:not([data-agent-state=welcome])>header>.cg-tabs{display:non
 body.gallery-variant:not([data-agent-state=welcome])>header h1{display:block!important}
 @media(max-width:380px){body.gallery-variant[data-agent-mode=general]>header{padding:0 16px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{gap:14px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:15px}}
 
-/* Suggested starting points below the inspiration cards. */
-.cg-guides{padding:0 22px 20px}
-.cg-guides>p{margin:0 0 10px;color:#8a8d96;font-size:12px;line-height:18px}
-.cg-guides>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cg-guides button{min-height:36px;padding:8px 10px;border:1px solid #e9ebf1;border-radius:20px;background:#f5f6fa;color:#555963;font-size:12px;line-height:18px;white-space:nowrap}
-.cg-guides button:hover{background:#fff;border-color:#e6d4b0}
-.cg-guides button:focus-visible{outline:2px solid #d99b32;outline-offset:2px}
-@media(max-height:700px){body.gallery-variant .cg-intro{padding-bottom:6px}body.gallery-variant .cg-rail{padding-bottom:10px}.cg-guides{padding:0 20px 12px}.cg-guides>p{margin-bottom:6px}.cg-guides>div{gap:6px}.cg-guides button{min-height:32px;padding:6px 8px}}
-
+/* Staggered prompt tags keep the inspiration area informal. */
+.cg-guides{padding:0 22px 14px}
+.cg-guides>p{display:flex;align-items:center;gap:5px;margin:0 0 9px;color:#8a8d96;font-size:11px;line-height:18px}
+.cg-guides>p>span{font-size:16px;color:#be9a53}
+.cg-guides>div{display:flex;flex-direction:column;gap:9px}
+.cg-guide-row{display:flex;gap:9px;align-items:center}
+.cg-guide-row:nth-child(2){padding-left:26px}
+.cg-guides button{display:flex;align-items:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid #e9eaf1;border-radius:12px 16px 16px 4px;background:#f5f5fa;color:#555963;font-size:12px;line-height:18px;white-space:nowrap;box-shadow:0 3px 7px #30364d04;transition:background .15s,transform .15s}
+.cg-guides button>span{font-size:13px;color:#9d9aae}
+.cg-guide-row:first-child button:first-child{background:#fff3d9;border-color:#f5dfb5;color:#7e612d;transform:rotate(-2deg)}
+.cg-guide-row:first-child button:first-child>span{color:#d9a035}
+.cg-guide-row:first-child button:last-child{transform:rotate(1deg)}
+.cg-guide-row:nth-child(2) button:first-child{background:#edf3fc;border-color:#e0e8f5;transform:rotate(1deg)}
+.cg-guide-row:nth-child(2) button:last-child{transform:rotate(-1deg)}
+.cg-guides button:hover{background:#fff;border-color:#d7c6a7;transform:translateY(-2px)}
+.cg-guides button:active{transform:scale(.97)}
+.cg-guides button:focus-visible{outline:2px solid #d99b32;outline-offset:3px}
 body.gallery-variant .cg-card h3{min-height:22px}
-body.gallery-variant .cg-intro{padding-bottom:14px}
 body.gallery-variant .cg-image{height:164px}
 body.gallery-variant .cg-intro{padding-bottom:8px}
-@media(max-height:700px){body.gallery-variant .cg-image{height:120px}}
+@media(max-height:700px){body.gallery-variant .cg-image{height:120px}.cg-guides{padding:0 18px 12px}.cg-guides>p{margin-bottom:6px}.cg-guides>div{gap:7px}.cg-guides button{min-height:32px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.cg-guides button{transition:none}}
