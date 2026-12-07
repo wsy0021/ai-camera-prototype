@@ -48,11 +48,11 @@ window.surfaceReady=async function(w){try{const d=w.document;const outcome=d.que
  if(a?.startsWith('entry-')){const kind=a.slice(6);w.CommerceSellingEntryReview?.({mode:kind==='drama'?'drama':'selling',text:['text','ready','settings'].includes(kind)?'突出包装细节，拍一条自然光商品展示视频。':'',image:['image','ready','settings','image-error'].includes(kind)?new URL('../assets/commerce/skincare.jpg',base).href:'',settings:kind==='settings',error:kind==='image-error'});}
 if(['settings:cache-cleared','settings:cache-error'].includes(a)){click('[data-cs=data]');click('[data-cs=confirm-cache]');}
 if(a==='skills')click('[data-tools-expand]');if(a==='categories')click('[data-commerce-all-categories]');if(a?.startsWith('settings:')&&!['settings:home','settings:cache-cleared','settings:cache-error'].includes(a))click('[data-cs="'+a.split(':')[1]+'"]');}
+ if(a==='discover-sticky'){const hero=d.querySelector('.discovery-primary-grid'),view=d.querySelector('.phone>.view');if(hero&&view)view.scrollTop+=hero.getBoundingClientRect().bottom-view.getBoundingClientRect().top+12;}
  if(setup.surface==='flow'){
 
  if(state.id==='input-clear'||a==='undo')click('[data-action="clear-description"]');if(a==='undo')click('[data-action="undo-clear-description"]');if(a==='image-removed')click('[data-action="remove-image"]');if(state.id==='detail-favorite')click('[data-action="favorite"]');if(a==='remake-preview')click('[data-remake-action="preview"]');if(a==='remake-extra-empty'){const extra=d.querySelector('.remake-extra');if(extra)extra.open=true;}
  if(a==='ai-missing')click('[data-action="assist-prompt"]');
- if(a==='discover-sticky'){const hero=d.querySelector('.discovery-primary-grid'),view=d.querySelector('.phone>.view');if(hero&&view)view.scrollTop+=hero.getBoundingClientRect().bottom-view.getBoundingClientRect().top+12;}
  if(a==='info'){const details=d.querySelector('.template-info');if(details)details.open=true;}
  if(a==='setting')click('[data-setting="ratio"]');if(a==='sample')click('[data-action="hot-example"]');if(a==='ai')click('[data-action="assist-prompt"]');if(a==='consent')click('[data-action="submit"]');
  if(a==='submit-hold')click('[data-action="submit"]');
