@@ -142,3 +142,17 @@ body.gallery-variant .cg-card .cg-try{background:#f4f4f6;color:#656873}
 body.gallery-variant #conversation .cg-intro h2{font-size:12px!important;font-weight:500!important;line-height:18px!important;color:#888b95!important;margin:0 0 7px!important}
 body.gallery-variant #conversation .cg-intro p{margin:0!important;padding:0!important;font-size:22px!important;line-height:30px!important;color:#292b32;font-weight:650}
 @media(max-height:700px){body.gallery-variant #conversation .cg-intro p{font-size:20px!important;line-height:28px!important}}
+
+/* Separate the upload workflow from browsing inspiration. */
+body.gallery-variant[data-creation-panel=selling] .cg-intro{padding-top:14px;padding-bottom:20px}
+body.gallery-variant[data-creation-panel=selling] .cg-start{padding-bottom:30px}
+body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:108px}
+body.gallery-variant[data-creation-panel=selling] .cg-guides{padding-top:0}
+body.gallery-variant[data-creation-panel=selling] .cg-guides>p{margin-bottom:12px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-gallery{padding-top:34px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-card{width:246px;flex-basis:246px;padding:12px;border-radius:25px;box-shadow:0 14px 30px #2934490d}
+body.gallery-variant[data-creation-panel=inspiration] .cg-rail{padding:18px calc((100% - 246px)/2) 30px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:245px;border-radius:16px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-card h3{font-size:15px;line-height:22px;margin:12px 3px}
+body.gallery-variant[data-creation-panel=inspiration] .cg-card .cg-try{font-size:13px;line-height:20px;padding:10px}
+@media(max-height:700px){body.gallery-variant[data-creation-panel=selling] .cg-start{padding-bottom:20px}body.gallery-variant[data-creation-panel=selling] .cg-upload{min-height:92px}body.gallery-variant[data-creation-panel=inspiration] .cg-gallery{padding-top:12px}body.gallery-variant[data-creation-panel=inspiration] .cg-image{height:180px}}
