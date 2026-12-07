@@ -26,3 +26,21 @@ body .cg-intro h2{font-size:21px!important;line-height:29px!important;letter-spa
 .cg-tabs button:focus-visible,.cg-try:focus-visible{outline:2px solid #d99b32;outline-offset:2px}
 @media(max-height:730px){.cg-intro{padding:4px 20px 16px}.cg-intro svg{width:30px;height:30px}.cg-gallery{padding-top:0;padding-bottom:0}.cg-image{height:160px}.cg-rail{padding-top:10px;padding-bottom:22px}.cg-card h3{min-height:22px}.cg-card{width:230px;flex-basis:230px}.cg-rail{padding-left:calc((100% - 230px)/2);padding-right:calc((100% - 230px)/2)}}
 @media(prefers-reduced-motion:reduce){.cg-card{transition:none}}
+
+html:has(.gallery-variant){background:transparent}
+body.gallery-variant:has(>#composer),body.gallery-variant:has(>#composer)>header{background:transparent!important}
+.gallery-variant[data-agent-mode=general][data-agent-state=welcome] #conversation{background:transparent!important}
+.gallery-variant[data-agent-state=welcome] #composer.is-collapsed .composer-input-row{display:flex!important;flex-direction:row;align-items:center}
+.gallery-variant[data-agent-state=welcome] #composer.is-collapsed #message{width:auto!important;flex:1;min-width:0}
+.gallery-variant[data-agent-state=welcome] #composer.is-collapsed #inline-parameters{display:none}
+.gallery-variant[data-agent-state=welcome] #composer.is-collapsed .composer-footer{width:auto!important;flex:none;padding:0!important}
+
+body.gallery-variant[data-agent-mode=general][data-agent-state=welcome]:has(>#composer)>#conversation{padding:0!important;background:transparent!important}
+body.gallery-variant .cg-intro{padding:12px 20px 24px}
+body.gallery-variant .cg-intro h2{font-size:21px!important;line-height:29px!important;margin:0 0 6px!important}
+body.gallery-variant .cg-intro p{font-size:13px;line-height:21px;margin:0}
+body.gallery-variant .cg-gallery{padding-bottom:4px}
+body.gallery-variant .cg-image{height:184px}
+body.gallery-variant .cg-rail{padding-top:12px;padding-bottom:18px}
+@media(max-height:700px){body.gallery-variant .cg-intro{padding:4px 20px 12px}body.gallery-variant .cg-intro svg{width:28px;height:28px;margin-bottom:3px}body.gallery-variant .cg-image{height:140px}body.gallery-variant .cg-card{width:214px;flex-basis:214px;padding:10px}body.gallery-variant .cg-rail{padding-left:calc((100% - 214px)/2);padding-right:calc((100% - 214px)/2);padding-bottom:14px}body.gallery-variant .cg-card h3{min-height:22px;margin:8px 2px}}
+body.gallery-variant[data-agent-mode=general]:has(>#composer){background:radial-gradient(ellipse at 10% 8%,#e8f5ff 0%,transparent 48%),radial-gradient(ellipse at 92% 25%,#eeebfb 0%,transparent 48%),linear-gradient(180deg,#f5f7fc,#fff 78%)!important}

@@ -15,3 +15,7 @@ body:has(>#composer) .assistant-copy{background:#ffffffdb!important;border:1px s
 body:has(>#composer) .assistant-name{color:#525c56!important}
 body:has(>#composer) .user-message{background:#f6f7f0e8!important;color:#292d2b!important;border:1px solid #ffffffb3}
 body:has(>#composer) .chat-photo-request{background:#ffffffdb!important;border-color:#ffffffb3!important}
+
+/* Restored gallery workspace uses the reference's pale photographic-light wash. */
+.phone[data-product-page=create]{background:linear-gradient(160deg,#eaf5fc 0%,#f0eff8 32%,#f7fafb 65%,#fff 100%)!important}
+.phone[data-product-page=create]::before{display:none}
