@@ -250,3 +250,8 @@ body.gallery-variant #composer{border-color:#e5e5e8!important;box-shadow:0 5px 1
 body.gallery-variant #composer:focus-within{border-color:#d9bb7a!important;box-shadow:0 0 0 2px #fff5dd!important}
 body.gallery-variant>header .icon{color:#55555c!important;background:#f7f7f8!important}
 body.gallery-variant .cg-guides .cg-guide-row:nth-child(2)>button:first-child{background:#f7f7f8;border-color:#e9e9ec}
+
+/* Value-led introduction stays readable within the original centered layout. */
+body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro h2{font-size:21px!important;line-height:31px!important;letter-spacing:-.3px}
+body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro p{max-width:310px;margin:0 auto!important;line-height:22px!important;text-wrap:balance}
+@media(max-width:385px){body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro h2{font-size:20px!important}}
