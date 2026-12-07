@@ -137,3 +137,16 @@
 .tools-sheet .ideas-group:first-child h2{margin-top:2px}
 
 .phone .tools-sheet-heading button{width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;flex:0 0 30px;border-radius:50%;outline-offset:3px}
+
+/* Full-screen tool overlay; keep existing category and card layout. */
+.tools-sheet-layer{align-items:stretch;background:rgba(248,248,246,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:tools-overlay-enter .22s ease-out}
+.tools-sheet-layer>.tools-sheet-mask,.tools-sheet-handle{display:none}
+.tools-sheet{height:100%;background:transparent;border-radius:0;box-shadow:none;padding:44px 0 max(18px,env(safe-area-inset-bottom));isolation:isolate}
+.tools-sheet-heading{padding:12px 20px 16px}
+.tools-sheet-scroll{flex:1;padding:0 20px 12px;scrollbar-width:none}
+.tools-sheet-footer{flex:none;display:flex;justify-content:center;padding:10px 0 4px}
+.phone .tools-sheet-footer button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;border:1px solid #e5e5e7;border-radius:50%;background:#ffffffb3;color:#606067;font-size:30px;font-weight:300;line-height:1;padding:0;box-shadow:0 4px 18px #20202008}
+.tools-sheet-footer button:focus-visible{outline:2px solid #b88430;outline-offset:3px}
+@keyframes tools-overlay-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.tools-sheet-layer{animation:none}}
+@media(max-height:700px){.tools-sheet{padding-top:32px}.tools-sheet-heading{padding-top:8px;padding-bottom:10px}.tools-sheet-footer{padding-top:6px}}
