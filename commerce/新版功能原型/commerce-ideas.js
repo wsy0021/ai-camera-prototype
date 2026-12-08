@@ -11,7 +11,7 @@ const ideasCards={
  '视频复刻':['commerce/skincare.jpg','一键复刻爆款视频','sand'],
  'AI形象改造':['portraits-v3/warm.jpg','发现不一样的自己','rose'],
  '服装商拍':['commerce/shoes.jpg','为服装拍出上身质感','sand'],
- '情感口播':['portraits-v3/studio-portrait.jpg','让照片说出心里话','blue'],
+ '数字人口播':['portraits-v3/studio-portrait.jpg','让照片说出心里话','blue'],
  '视频带货':['commerce/skincare.jpg','一张商品图，生成带货视频','sand','c-skin'],
  '剧情带货':['commerce/coffee.jpg','用好故事，让商品更好卖','blue','c-coffee'],
  '探店视频':['commerce/cafe-interior.jpg','记录店里的好时光','sage'],
@@ -32,7 +32,7 @@ function ideasTool(name){
 }
 function ideasPage(){return `<div class="ideas-directory">${[
  ['商品营销',['视频复刻','视频带货','剧情带货','服装商拍','探店视频','电商详情页','创意海报']],
- ['视频创作',['文生视频','图生视频','情感口播','AI漫剧','小说推文','唱歌跳舞']],
+ ['视频创作',['文生视频','图生视频','数字人口播','AI漫剧','小说推文','唱歌跳舞']],
  ['图片创作',['AI形象改造','AI写真','照片编辑']]
  ].map(([title,names])=>`<section class="ideas-group"><h2>${title}</h2><div class="ideas-promo-grid">${names.map(ideasTool).join('')}</div></section>`).join('')}</div>`;}
 // Full tools open above the current page, preserving its position.

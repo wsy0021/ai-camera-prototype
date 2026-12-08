@@ -1,9 +1,9 @@
 /* Optional creation homepage alternative. Shared composer and generation stay intact. */
 (()=>{
 let category=new URLSearchParams(location.search).get('creationPanel')==='inspiration'?'inspiration':'selling';let uploadContext={};let activeIndex=1;
-const kinds={selling:{name:'商品带货',title:'让好商品，被更多人看见',intro:'选个创意，换上你的商品，轻松做出带货视频',upload:'上传商品图',placeholder:'说说你的商品，想拍成什么样…'},store:{name:'探店视频',title:'让好店，被更多人发现',intro:'选个探店灵感，展示店里的特色与体验',upload:'上传门店照片',placeholder:'介绍一下这家店，有哪些值得来体验的？'},talk:{name:'情感口播',title:'把想说的话，变成有温度的视频',intro:'选个口播灵感，用你的形象说出心里的话',upload:'上传人物照片',placeholder:'想说给谁听？聊聊你想表达的内容…'}};
+const kinds={selling:{name:'商品带货',title:'让好商品，被更多人看见',intro:'选个创意，换上你的商品，轻松做出带货视频',upload:'上传商品图',placeholder:'说说你的商品，想拍成什么样…'},store:{name:'探店视频',title:'让好店，被更多人发现',intro:'选个探店灵感，展示店里的特色与体验',upload:'上传门店照片',placeholder:'介绍一下这家店，有哪些值得来体验的？'},talk:{name:'数字人口播',title:'把想说的话，变成有温度的视频',intro:'选个口播灵感，用你的形象说出心里的话',upload:'上传人物照片',placeholder:'想说给谁听？聊聊你想表达的内容…'}};
 const current=()=>category==='selling'?kinds.selling:(kinds[uploadContext.kind]||kinds.selling);
-const talkItems=[['talk-warm','给疲惫的你','warm.jpg'],['talk-soft','与自己和解','soft-portrait.jpg'],['talk-city','好好说再见','city-portrait.jpg'],['talk-studio','日常小确幸','studio-portrait.jpg']].map(([id,title,img])=>({id,title,img:'../assets/portraits-v3/'+img,sub:'情感口播',group:'talk'}));
+const talkItems=[['talk-warm','给疲惫的你','warm.jpg'],['talk-soft','与自己和解','soft-portrait.jpg'],['talk-city','好好说再见','city-portrait.jpg'],['talk-studio','日常小确幸','studio-portrait.jpg']].map(([id,title,img])=>({id,title,img:'../assets/portraits-v3/'+img,sub:'数字人口播',group:'talk'}));
 const storeItems=[commerceItems.find(x=>x.id==='c-tea'),{id:'store-cafe',title:'街角咖啡店的慢时光',img:'../assets/commerce/cafe-interior.jpg',group:'store',sub:'咖啡探店'},{id:'store-detail',title:'值得专程来的一杯茶',img:'../assets/commerce/tea.jpg',group:'store',sub:'特色体验'}];
 const categories=[['selling','带货'],['inspiration','灵感']];
 document.body.classList.add('gallery-variant');document.body.dataset.creationPanel=category;

@@ -34,3 +34,5 @@
 .chat-upload-arrow{margin-left:auto;font-size:23px;font-weight:400;color:#9999a1}
 .chat-upload-entry:active{background:#f2f2f5}
 .chat-upload-entry:focus-visible{outline:2px solid #bf7c16;outline-offset:3px}
+
+.chat-next-task-guide{margin:18px 4px 0;padding-top:14px;border-top:1px solid #e5e4df;color:#77766f;font-size:13px;line-height:1.65}
