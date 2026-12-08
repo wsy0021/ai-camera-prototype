@@ -2,7 +2,7 @@
 labels.ideas='创意馆';ids.ideas='创意馆';pageStates.ideas='normal';
 labels.functions='热门工具';ids.functions='热门工具';pageStates.functions='normal';
 const ideasIcon='<path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>';
-productNav=function(){return [['create','创作',navigationSvg('create')],['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
+productNav=function(){return [['create','AI创作',navigationSvg('create')],['discover','发现',navigationSvg('discover')],['templates','带货',productIcon('<path d="M5 7h14l1 14H4L5 7ZM9 8V6a3 3 0 0 1 6 0v2"/>')],['me','我的',navigationSvg('me')]].map(([key,name,art])=>`<button data-tab="${key}" aria-label="${name}" ${((name==='发现'&&['discover','videos'].includes(tab))||key===tab)?'aria-current="page"':''}>${art}${key==='functions'?'':`<span>${name}</span>`}</button>`).join('');};
 const ideasBaseHeader=header;
 let toolOrigin=new URLSearchParams(location.search).get('toolOrigin')||'discover';
 if(!['create','discover','templates','me'].includes(toolOrigin))toolOrigin='discover';

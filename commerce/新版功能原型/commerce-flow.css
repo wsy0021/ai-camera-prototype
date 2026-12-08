@@ -231,3 +231,39 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 .phone.muse-running .generation-explore{margin-top:32px}
 .phone.muse-running .generation-explore .secondary{margin:0 auto;min-height:46px}
 .phone.muse-running .generation-explore .generation-return-hint{margin:12px 0 0;font-size:11px;line-height:18px;color:#ffffffad}
+
+/* Running reference stays in a bounded preview; browsing is a separate action. */
+.phone.muse-running .muse-wait{align-items:center;justify-content:flex-start;padding:14px 0 20px;gap:0}
+.phone.muse-running .muse-wait>.muse-media{flex:none;width:82%;max-width:300px;height:clamp(230px,42vh,370px);min-height:0;border-radius:22px;background:#e9e7e2;box-shadow:0 8px 24px #302d2510}
+.phone.muse-running .muse-wait .muse-media img{object-fit:contain;filter:brightness(.8);transform:none}
+.phone.muse-running .muse-wait .muse-media:after{display:none}
+.phone.muse-running .muse-spark{inset:0;background:#24232118}
+.phone.muse-running .muse-wait-copy{position:static;inset:auto;width:100%;padding:24px 0 0;text-align:center}
+.phone.muse-running .muse-wait-copy h2{color:#292a29;font-size:20px;line-height:28px;margin-bottom:7px}
+.phone.muse-running .muse-wait-copy>p{color:#87847d;font-size:12px}
+.phone.muse-running .generation-explore{margin:26px 0 0;padding:22px 0 0;border-top:1px solid #eae7e1}
+.phone.muse-running .generation-explore .secondary{display:block;width:190px;border:1px solid #ecd7aa;background:#fff1d4;color:#806024;border-radius:24px;font-weight:600;font-size:14px;padding:12px 22px;box-shadow:none}
+.phone.muse-running .generation-explore .secondary:hover{background:#ffe9bb;border-color:#e6ca90}
+.phone.muse-running .generation-explore .generation-return-hint{color:#96928a;margin-top:11px}
+@media(max-height:700px){.phone.muse-running .muse-wait{padding-top:4px}.phone.muse-running .muse-wait>.muse-media{height:32vh}.phone.muse-running .muse-wait-copy{padding-top:18px}.phone.muse-running .generation-explore{margin-top:18px;padding-top:16px}}
+.phone.muse-task.muse-running .muse-wait-copy h2{color:#292a29}
+.phone.muse-task.muse-running .muse-wait-copy>p{color:#87847d}
+.phone.muse-task.muse-running .generation-return-hint{color:#96928a}
+/* Center a compact waiting composition and let reference images keep their ratio. */
+.phone.muse-task.muse-running .screen{background:radial-gradient(ellipse at 50% 37%,#fff8e9 0%,#fffdf9 35%,#fff 72%)}
+.phone.muse-task.muse-running .muse-wait{justify-content:center;padding:28px 0 42px;flex:1;min-height:min-content}
+.phone.muse-task.muse-running .muse-wait>.muse-media{width:88%;max-width:320px;height:auto;min-height:0;flex:none;background:transparent;box-shadow:0 10px 30px #55452612;border:1px solid #ffffff;border-radius:22px;overflow:hidden}
+.phone.muse-task.muse-running .muse-wait .muse-media>img{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:min(43dvh,380px);object-fit:contain;background:#f5f2ec;filter:brightness(.86);transform:none}
+.phone.muse-task.muse-running .muse-wait-copy{padding:24px 0 0}
+.phone.muse-task.muse-running .muse-wait-copy h2{font-size:21px;line-height:29px;letter-spacing:-.3px;margin:0 0 7px}
+.phone.muse-task.muse-running .generation-explore{margin:24px 0 0;padding:0;border:0}
+.phone.muse-task.muse-running .generation-explore .secondary{width:210px;min-height:48px;background:#f5c76e;border-color:#f5c76e;color:#523d19;box-shadow:0 3px 8px #a7792010}
+.phone.muse-task.muse-running .generation-explore .generation-return-hint{margin-top:12px;font-size:11px;color:#96928a}
+@media(max-height:700px){.phone.muse-task.muse-running .muse-wait{padding:16px 0 24px}.phone.muse-task.muse-running .muse-wait .muse-media>img{max-height:35dvh}.phone.muse-task.muse-running .muse-wait-copy{padding-top:18px}.phone.muse-task.muse-running .generation-explore{margin-top:19px}}
+/* Portrait display stage shared by waiting and completed media. */
+.phone.muse-task.muse-running .muse-wait>.muse-media{width:auto;height:min(49dvh,420px);max-width:86%;aspect-ratio:9/16;background:#eeece7}
+.phone.muse-task.muse-running .muse-wait .muse-media>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:transparent}
+.phone.muse-task.muse-ready .muse-result{align-items:center;justify-content:center}
+.phone.muse-task.muse-ready .muse-result>.muse-media{flex:none;width:auto;height:min(62dvh,540px);min-height:0;max-width:90%;aspect-ratio:9/16;border-radius:20px;background:#191817;overflow:hidden}
+.phone.muse-task.muse-ready .muse-result-copy{padding-top:18px}
+@media(max-height:700px){.phone.muse-task.muse-running .muse-wait>.muse-media{height:43dvh}.phone.muse-task.muse-ready .muse-result>.muse-media{height:56dvh}}

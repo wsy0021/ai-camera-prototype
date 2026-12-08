@@ -6,7 +6,7 @@ const previousHeader=header;
 header=function(){return tab==='discover'?'':previousHeader.apply(this,arguments)};
 const materialLabels={'c-skin':'好物高光','c-coffee':'咖啡日常','c-perfume':'香氛大片','c-shoe':'穿搭反转','c-chair':'家居质感','c-beauty':'美妆种草'};
 const materialIds=['c-skin','c-coffee','c-perfume','c-shoe','c-chair','c-beauty'];
-function materialShelf(){return `<section class="material-shelf" aria-labelledby="material-hot-title"><div class="material-heading"><h2 id="material-hot-title">热门营销玩法</h2><p>一句话生成爆款视频</p></div><div class="discovery-theme-rail" tabindex="0" aria-label="热门营销玩法素材">${materialIds.map(id=>{const item=commerceItems.find(x=>x.id===id);return `<button class="discovery-theme-card" data-commerce-template="${id}" aria-label="查看${item.title}素材详情"><img src="${item.img}" alt="${item.title}素材封面" loading="lazy"><strong>${item.title}</strong></button>`}).join('')}</div></section>`}
+function materialShelf(){return `<section class="material-shelf" aria-labelledby="material-hot-title"><div class="material-heading"><h2 id="material-hot-title">营销玩法</h2><p>一句话生成爆款视频</p></div><div class="discovery-theme-rail" tabindex="0" aria-label="营销玩法素材">${materialIds.map(id=>{const item=commerceItems.find(x=>x.id===id);return `<button class="discovery-theme-card" data-commerce-template="${id}" aria-label="查看${item.title}素材详情"><img src="${item.img}" alt="${item.title}素材封面" loading="lazy"><strong>${item.title}</strong></button>`}).join('')}</div></section>`}
 const previousHome=productHome;
 productHome=function(){
  const shell=document.createElement('div');shell.innerHTML=previousHome.apply(this,arguments);
@@ -24,37 +24,31 @@ productHome=function(){
    secondary.prepend(store);store.hidden=false;
   }
 
-  secondary.className='discovery-small-tools';secondary.setAttribute('aria-label','更多创作功能');
-  const paths=[
-   '<path d="m3 10 9-6 9 6M5 9v11h14V9M9 20v-6h6v6"/>',
-   '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 8 9 4-9 4Z"/>',
-   '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 15 4-5 6 7M15 7h2"/>',
-   '<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5M8 18h7"/>',
-   '<path d="M4 6h10M4 10h7M4 14h6m5-5 6 4-6 4Z"/>',
-   '<path d="M4 4h16v13H9l-5 4ZM8 8h2m4 0h2M8 12h8"/>',
-   '<path d="M4 4h6c2 0 2 2 2 2s0-2 2-2h6v15h-6c-2 0-2 2-2 2s0-2-2-2H4ZM12 6v15"/>',
-   '<path d="M10 17V5l10-2v12M10 7l10-2"/><ellipse cx="7" cy="17" rx="3" ry="3"/><ellipse cx="17" cy="15" rx="3" ry="3"/>',
-   '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="9" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>',
-   '<path d="m14 4 6 6-10 10H4v-6ZM11 7l6 6M3 5h5M5.5 2.5v5"/>'
-  ];
-  secondary.querySelectorAll('.discovery-skill').forEach((button,i)=>{
-   button.hidden=false;const title=button.querySelector('strong').textContent;
-   button.replaceChildren();const icon=document.createElement('span');icon.className='small-tool-icon';
-   icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="small-tool-tint" x="6" y="3" width="14" height="15" rx="4"/>'+(paths[i]||({'AI形象改造':'<circle cx="12" cy="8" r="4"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M19 3v4M17 5h4"/>','服装商拍':'<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/>','情感口播':'<rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>'}[button.dataset.discoverySkill]))+'</svg>';
-   const label=document.createElement('span');label.className='small-tool-label';label.textContent=title;
-   button.append(icon,label);
-  });
-  // Reorder after building icons so each tool retains its original symbol.
-  ['情感口播','服装商拍','AI形象改造'].forEach(name=>{const button=secondary.querySelector('[data-discovery-skill="'+name+'"]');if(button)secondary.prepend(button)});
-  secondary.id='discovery-tools-grid';
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='discovery-skill discovery-tools-toggle';toggle.dataset.toolsExpand='';
-  secondary.append(toggle);
-  function updateTools(){
-   secondary.querySelectorAll('[data-discovery-skill]').forEach((button,i)=>button.hidden=!toolsExpanded&&i>=9);
-   toggle.setAttribute('aria-expanded',String(toolsExpanded));toggle.setAttribute('aria-controls','discovery-tools-grid');toggle.setAttribute('aria-label',toolsExpanded?'折叠功能入口':'展开全部功能');
-   toggle.innerHTML='<span class="small-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(toolsExpanded?'m7 14 5-5 5 5':'m7 10 5 5 5-5')+'"/></svg></span><span class="small-tool-label">'+(toolsExpanded?'折叠':'全部功能')+'</span>';
+  const mainEntries=home.querySelector('.discovery-primary-grid');
+  const promoted=['服装商拍','情感口播','AI形象改造'].map(name=>secondary.querySelector('[data-discovery-skill="'+name+'"]'));
+  if(mainEntries&&promoted.every(Boolean)){
+   const former=[...mainEntries.children];mainEntries.replaceChildren(...promoted);secondary.prepend(...former);
   }
-  updateTools();surface.append(secondary);
+  const entryMarkup=[
+   `<span class="discovery-action-copy"><strong>服装商拍</strong><small>上传服装图，生成模特大片</small></span><div class="discovery-fashion-art" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M35 23c0-11 16-11 16 0 0 6-10 8-10 15L9 58q-5 6 3 7h56q8-1 3-7L41 38"/></svg><img src="../assets/portraits-v3/soft-portrait.jpg" alt=""><span>模特大片</span></div><span class="discovery-start-pill">开始商拍 ↗</span>`,
+   `<span class="discovery-action-copy"><strong>情感口播</strong><small>让照片开口，替你表达</small></span><img class="discovery-talk-person" src="../assets/portraits-v3/warm-portrait.jpg" alt="口播人物示例"><div class="discovery-voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>▶</span></div>`,
+   `<span class="discovery-action-copy"><strong>形象改造</strong><small>找到适合你的发型与穿搭</small></span><img class="discovery-makeover-person" src="../assets/portraits-v3/studio-portrait.jpg" alt="形象风格示例"><div class="discovery-palette" aria-hidden="true"><i></i><i></i><i></i><span>✦</span></div>`
+  ];
+  mainEntries?.querySelectorAll('[data-discovery-skill]').forEach((button,index)=>{button.hidden=false;button.innerHTML=entryMarkup[index]});
+  secondary.className='discovery-small-tools discovery-tool-rail';secondary.setAttribute('aria-label','热门工具，左右滑动浏览');
+  const covers={'视频复刻':'commerce/perfume.jpg','剧情带货':'portraits-v3/warm.jpg','视频带货':'commerce/skincare.jpg','AI形象改造':'portraits-v3/studio-portrait.jpg','服装商拍':'portraits-v3/city-portrait.jpg','情感口播':'portraits-v3/warm.jpg','探店视频':'commerce/cafe-interior.jpg','图生视频':'commerce/perfume.jpg','创意海报':'commerce/cosmetics.jpg','电商详情页':'commerce/skincare.jpg','文生视频':'commerce/tea.jpg','AI漫剧':'commerce/story.svg','小说推文':'commerce/novel.svg','唱歌跳舞':'commerce/dance.svg','AI写真':'portraits-v3/soft-portrait.jpg','照片编辑':'portraits-v3/selfie.jpg'};
+  const toolDescriptions={'视频复刻':'看中好创意，换成你的商品','剧情带货':'让商品走进好故事','视频带货':'一张图，轻松出片','AI形象改造':'发现更适合你的风格','服装商拍':'好衣服，拍出好质感','情感口播':'让表达更有感染力','探店视频':'让好店被更多人看见'};
+  secondary.querySelectorAll('.discovery-skill').forEach(button=>{
+   button.hidden=false;const title=button.querySelector('strong').textContent;
+   const image=document.createElement('img');image.className='discovery-tool-cover';image.src='../assets/'+(covers[title]||'commerce/coffee.jpg');image.alt=title+'效果预览';image.loading='lazy';
+   const label=document.createElement('span');label.className='small-tool-label';label.textContent=title;
+   const description=document.createElement('small');description.className='discovery-tool-description';description.textContent=toolDescriptions[title]||'把想法变成好作品';
+   button.replaceChildren(label,description,image);
+  });
+  ['情感口播','服装商拍','AI形象改造'].forEach(name=>{const button=secondary.querySelector('[data-discovery-skill="'+name+'"]');if(button)secondary.prepend(button)});
+  const section=document.createElement('section');section.className='discovery-popular-tools';
+  section.innerHTML='<div class="discovery-tool-heading"><h2>热门工具</h2><button type="button" data-discovery-all aria-label="查看全部热门工具">全部 <span aria-hidden="true">›</span></button></div>';
+  section.append(secondary);surface.append(section);
  }
  home.querySelector('[data-skills-toggle]')?.remove();
  if(cases)cases.remove();surface.insertAdjacentHTML('beforeend',materialShelf());

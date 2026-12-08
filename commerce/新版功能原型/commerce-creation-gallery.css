@@ -51,8 +51,8 @@ body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{order:0;flex:1;gap
 body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:16px;line-height:24px;padding:12px 0}
 body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button[aria-selected=true]:after{bottom:7px;width:32px;height:6px;border-radius:50% 45% 45% 40%;background:#f8bd50;transform:translateX(-50%) rotate(-5deg)}
 body.gallery-variant[data-agent-mode=general]>header .header-actions{margin-left:auto}
-body.gallery-variant:not([data-agent-state=welcome])>header>.cg-tabs{display:none}
-body.gallery-variant:not([data-agent-state=welcome])>header h1{display:block!important}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{display:flex}
+body.gallery-variant[data-agent-mode=general]>header h1{display:none!important}
 @media(max-width:380px){body.gallery-variant[data-agent-mode=general]>header{padding:0 16px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{gap:14px}body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{font-size:15px}}
 
 /* Staggered prompt tags keep the inspiration area informal. */
@@ -255,3 +255,32 @@ body.gallery-variant .cg-guides .cg-guide-row:nth-child(2)>button:first-child{ba
 body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro h2{font-size:21px!important;line-height:31px!important;letter-spacing:-.3px}
 body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro p{max-width:310px;margin:0 auto!important;line-height:22px!important;text-wrap:balance}
 @media(max-width:385px){body.gallery-variant[data-creation-panel=inspiration] #conversation .cg-intro h2{font-size:20px!important}}
+
+/* A shared warm track gives the two creation tabs a clear, tactile grouping. */
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs{flex:0 0 auto;gap:3px;padding:4px;background:#efede7;border:1px solid #e9e5dc;border-radius:15px;box-shadow:inset 0 1px 2px #66532d05}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{min-width:66px;min-height:36px;padding:6px 15px;border-radius:11px;font-size:15px;line-height:24px;color:#929087;background:transparent;transition:background 160ms ease,color 160ms ease,box-shadow 160ms ease}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button[aria-selected=true]{color:#332d22;background:#fffdf8;box-shadow:0 2px 5px #72572212,inset 0 0 0 1px #ffffffc0}
+body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button:after{display:none}
+@media(prefers-reduced-motion:reduce){body.gallery-variant[data-agent-mode=general]>header>.cg-tabs button{transition:none}}
+
+/* Creation shortcuts stay attached to the composer while its original input remains intact. */
+body.gallery-variant #composer{position:relative}
+.cg-mode-tabs{position:absolute;left:0;right:0;bottom:calc(100% + 10px);display:flex;gap:7px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.cg-mode-tabs[hidden]{display:none}
+.cg-mode-tabs button{white-space:nowrap;flex:none;padding:7px 13px;border:1px solid #e8e5de;border-radius:12px;background:#faf9f6;color:#858178;font-size:12px;line-height:18px}
+.cg-mode-tabs button[aria-selected=true]{background:#fff1d5;border-color:#efd39a;color:#79551c;font-weight:600}
+body.gallery-variant[data-agent-state=welcome][data-creation-panel=inspiration] #conversation{padding-bottom:48px!important}
+
+/* Show the three-step guide before the upload action. */
+body.gallery-variant[data-creation-panel=selling] .cg-flow{margin:0 0 18px;order:0}
+@media(max-height:700px){body.gallery-variant[data-creation-panel=selling] .cg-flow{margin:0 0 12px}}
+/* Deferred conversation controls: retain implementation for later restoration. */
+body.gallery-variant>header button[data-action="new"],body.gallery-variant>header button[data-action="history"]{display:none!important}
+
+/* Prompt chips are level and neutral until explicitly selected. */
+body.gallery-variant .cg-guides .cg-guide-row>button{transform:none;border-radius:12px;background:#f7f7f8;border-color:#e9e9ec;color:#606067}
+body.gallery-variant .cg-guides .cg-guide-row>button>span{color:#96969d}
+body.gallery-variant .cg-guides .cg-guide-row:nth-child(2){padding-left:0}
+body.gallery-variant .cg-guides .cg-guide-row>button:hover{transform:none;background:#f0f0f2;border-color:#dedee2}
+body.gallery-variant .cg-guides .cg-guide-row>button[aria-pressed=true]{background:#fff5df;border-color:#f1d8a7;color:#93691f}
+body.gallery-variant .cg-guides .cg-guide-row>button[aria-pressed=true]>span{color:#c68d2b}

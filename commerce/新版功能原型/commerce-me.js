@@ -27,9 +27,9 @@ function empty(title,copy){return `<div class="cm-empty"><span aria-hidden="true
 function workCard(t){
  const title=(t.name==='图中商品'?(t.templateTitle||'我的带货视频'):t.name||'我的作品').replace(/^提醒演示\s*·\s*/, '');
  const labels={running:'生成中',done:'生成完成',failed:'生成失败'};
- const date=new Date(CommerceTasks.time(t)),state=['running','done','failed'].includes(t.state)?t.state:'running';
+ const state=['running','done','failed'].includes(t.state)?t.state:'running';
  const symbol=state==='done'?'':`<span class="cm-cover-message"><span class="${state==='running'?'cm-making-spinner':'cm-making-failure'}" aria-hidden="true">${state==='failed'?'!':''}</span><strong>${state==='running'?'精美内容制作中':'生成失败'}</strong>${state==='failed'?'<small>未扣积分，点击重新制作</small>':''}</span>`;
- return `<button class="cm-work" data-cm-task="${escape(t.id)}" aria-label="${escape(title)}，${labels[state]}"><div class="cm-cover ${state}"><img src="${escape((state==='done'?(t.resultThumbnail||t.resultImage||t.resultPoster):null)||t.image||t.referenceImage||commerceItems.find(i=>i.id===t.template)?.img)}" alt="${escape(title)}${state==='done'&&(t.resultThumbnail||t.resultImage||t.resultPoster)?'结果封面':'参考封面'}">${symbol}</div><strong>${escape(title)}</strong><small><span>${Number.isFinite(date.getTime())?`${date.getMonth()+1}月${date.getDate()}日`:''}</span></small></button>`
+ return `<button class="cm-work" data-cm-task="${escape(t.id)}" aria-label="${escape(title)}，${labels[state]}"><div class="cm-cover ${state}"><img src="${escape((state==='done'?(t.resultThumbnail||t.resultImage||t.resultPoster):null)||t.image||t.referenceImage||commerceItems.find(i=>i.id===t.template)?.img)}" alt="${escape(title)}${state==='done'&&(t.resultThumbnail||t.resultImage||t.resultPoster)?'结果封面':'参考封面'}">${symbol}</div></button>`
 }
 
 function favoriteCard(t){const category=commerceCategories.find(c=>c[0]===t.group)?.[1]||t.sub;return `<article class="cm-favorite"><button class="cm-favorite-open" data-commerce-template="${escape(t.id)}" aria-label="查看${escape(t.title)}"><div class="cm-favorite-cover"><img src="${escape(t.img)}" alt="" loading="lazy"></div><strong>${escape(t.title)}</strong><small>${escape(category)}</small></button></article>`}
@@ -47,7 +47,7 @@ document.addEventListener('click',e=>{
  if('cmLogin'in d){e.stopImmediatePropagation();remember();persistView();try{if(sessionStorage.getItem('commerce-login-demo')==='signed'){openSettings('account');return}}catch{}location.href='手机号登录_v0.1.html?return='+encodeURIComponent(location.href);return}
  if(d.cmSection){e.stopImmediatePropagation();remember();section=d.cmSection;redraw();document.querySelector(`[data-cm-section="${section}"]`)?.focus({preventScroll:true});return}
  if('cmReload'in d){e.stopImmediatePropagation();render();return}
- if('cmCreate'in d){e.stopImmediatePropagation();go('create');return}
+ if('cmCreate'in d){e.stopImmediatePropagation();const target=new URL('首页功能探索_v0.1.html',document.baseURI);target.searchParams.set('tab','discover');location.href=target.href;return}
  if('cmBrowse'in d){e.stopImmediatePropagation();type='photo';go('templates');return}
  if(d.cmRemove){e.stopImmediatePropagation();readError=false;const ids=read('commerce-favorites-v1',[]).filter(id=>id!==d.cmRemove);if(readError){notify('收藏读取失败，未更改记录');return}try{localStorage.setItem('commerce-favorites-v1',JSON.stringify(ids));render();document.querySelector('[data-cm-section="favorites"]')?.focus({preventScroll:true});notify('已取消收藏')}catch{notify('保存失败，请重试')}return}
  if(d.cmTask){e.stopImmediatePropagation();remember();const t=records().find(t=>t.id===d.cmTask);if(!t)return;persistView();const u=new URL('带货模板与制作_v0.1.html',location.href);u.searchParams.set('stage','task');u.searchParams.set('id',t.template);if(t.functionId)u.searchParams.set('function',t.functionId);if(preview){u.searchParams.set('taskPreview',t.state);u.searchParams.set('previewName',t.name);u.searchParams.set('previewDrama',t.drama?'1':'0')}else u.searchParams.set('task',t.id);if(t.draftSlot)u.searchParams.set('draft',t.draftSlot);u.searchParams.set('entry','me');u.searchParams.set('return',location.href);location.href=u;return}
