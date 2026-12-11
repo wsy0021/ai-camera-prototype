@@ -37,3 +37,6 @@ h2{font-size:20px}h3{margin-top:20px}.rule{padding:12px 0}.intro{margin:8px 0 16
 .state-switch-label{font-size:12px;color:#62675c;white-space:nowrap}
 #state-switch{flex:1;min-width:130px;max-width:100%;width:160px;padding:7px 25px 7px 9px;border:1px solid #d9ddd2;border-radius:8px;background:white;color:#30372b;font:inherit;text-overflow:ellipsis}
 .preview-bar a{white-space:nowrap}
+
+/* Give the interactive prototype more of the review workspace. */
+@media(min-width:1101px){.workspace{grid-template-columns:190px minmax(0,1fr)}.panels{grid-template-columns:minmax(390px,1.45fr) minmax(280px,1fr);gap:12px}}
