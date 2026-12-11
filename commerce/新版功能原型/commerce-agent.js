@@ -30,7 +30,7 @@ const featurePages={
 };
 function featureWelcome(){const p=featurePages[chat.mode];return `<section class="welcome dedicated-welcome feature-${chat.mode}"><div class="dedicated-icon feature-icon">${icon(modes[chat.mode].icon)}</div><h2>${p.title}</h2><p>${p.intro}</p>${chat.image?`<div class="welcome-attachment">${card()}</div>`:`<button class="start-product" data-action="${isPhoto()?'attach-photo':'product'}"><span class="plus">＋</span><span><strong>${isPhoto()?'上传参考照片':'上传商品图'}</strong></span></button>`}${chat.mode==='selling'?'':`<section class="feature-directions"><div class="starter-label">${p.section}</div><div class="direction-list">${p.choices.map(([name,prompt])=>`<button data-prompt="${esc(prompt)}">${name}</button>`).join('')}</div></section>`}</section>`}
 function openHome(){if(busy)suspendPreparation();if(!save())return;closeSheet();chat=chats.find(c=>c.mode==='general'&&!c.messages.length&&!c.input&&!c.image)||fresh();promptPage=0;modeChoice=null;save();render();$('#conversation').scrollTop=0;}
-function goHub(){if(busy)suspendPreparation();if(!save())return;chat=chats.find(c=>c.id===chat.entryChat&&c.mode==='general')||fresh();promptPage=0;save();render()}
+function goHub(){if(busy)suspendPreparation();if(!save())return;const target=new URL('首页功能探索_v0.1.html',location.href);target.searchParams.set('tab','templates');location.href=target.href}
 function newConversation(){if(busy)suspendPreparation();if(!save())return;const mode=chat.mode,entryChat=chat.entryChat;chat=fresh();chat.mode=mode;if(entryChat)chat.entryChat=entryChat;save();modeChoice=null;render()}
 
 const exampleSets={

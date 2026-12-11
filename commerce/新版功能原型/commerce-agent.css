@@ -30,3 +30,6 @@ body:has(> #composer)>#composer.is-collapsed{padding:12px 16px!important;border-
 
 /* Dedicated welcome owns the selected image; composer stays focused on text. */
 .welcome-attachment{margin-top:24px}.welcome-attachment .product-card{margin:0;background:#fff;border-color:#e5e5e8;padding:12px}.welcome-attachment .product-card img{width:56px;height:56px;object-fit:contain;background:#f6f6f7}.welcome-attachment .removable-product{margin:0}.welcome-attachment .product-card strong{font-size:14px}.welcome-attachment .product-card small{font-size:13px}
+
+/* Conversation creation and history are deferred; keep back navigation available. */
+body>header .header-actions{display:none!important}
