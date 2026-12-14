@@ -1,0 +1,22 @@
+/* Shared membership and recharge access on discovery and selling. */
+(()=>{
+ const baseHeader=header,baseRender=render;
+ const crown='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5 4 4-6 4 6 5-4-2 13H5L3 6Z"/><path d="M6 16h12"/></svg>';
+ const coin='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>';
+ function accessMarkup(){
+  let state='guest';try{const stored=sessionStorage.getItem('commerce101-demo-member');if(['active','returning','expired'].includes(stored))state=stored==='expired'?'returning':stored}catch{}
+  let extra=0;try{const stored=Number(sessionStorage.getItem('commerce101-demo-credit-extra-'+state));if(Number.isSafeInteger(stored)&&stored>=0)extra=stored}catch{}
+  const balance=(state==='active'?160:100)+extra,creditCount=new Intl.NumberFormat('zh-CN').format(balance);
+  const active=state==='active',current=new URL(location.href);current.searchParams.set('tab',tab);
+  const recharge=new URL('../版本1.0.1/订阅/member.html',location.href);recharge.searchParams.set('mode',state);recharge.searchParams.set('source',tab);recharge.searchParams.set('return',current.href);
+  const member=new URL('../版本1.0.1/订阅/index.html',location.href);
+  member.searchParams.set('page','full');member.searchParams.set('source',tab);member.searchParams.set('return',current.href);if(active)member.searchParams.set('mode','active');if(state==='returning')member.searchParams.set('offer','regular');
+  if(current.searchParams.get('embed')==='1'){recharge.searchParams.set('embed','1');member.searchParams.set('embed','1')}
+  return `<nav class="cm-membership-access${tab==='templates'?' cm-selling-access':''}${active?' cm-active-wallet':''}" aria-label="会员与充值"><a class="cm-access-member" href="${member.href.replace(/&/g,'&amp;')}" aria-label="${active?'帧妙Pro，查看会员订阅页':'开通会员'}">${crown}<span>${active?'帧妙Pro':'开通会员'}</span></a><a class="cm-access-recharge" href="${(active?recharge:member).href.replace(/&/g,'&amp;')}" aria-label="当前${creditCount}积分，点击${active?'充值':'开通会员'}">${coin}<span class="cm-credit-count">${creditCount}</span></a></nav>`;
+ }
+ header=function(){if(tab==='templates')return '';if(tab==='discover')return '<h1 class="cm-access-title">发现</h1>'+accessMarkup();return baseHeader.apply(this,arguments)};
+ function mountSellingAccess(){if(tab!=='templates')return;const banner=document.querySelector('.commerce-selling-hero .product-campaigns');if(!banner)return;banner.querySelector('.cm-selling-access')?.remove();banner.insertAdjacentHTML('beforeend',accessMarkup())}
+ render=function(){const result=baseRender.apply(this,arguments);mountSellingAccess();return result};
+ window.addEventListener('focus',()=>{if(tab==='discover')document.getElementById('top').innerHTML=header();else mountSellingAccess()});
+ if(['discover','templates'].includes(tab))document.getElementById('top').innerHTML=header();mountSellingAccess();
+})();

@@ -1,0 +1,138 @@
+/* Selling preparation: light layered cards. Upload/settings internals retain existing styles. */
+.phone.creation-page:has(.selling-card-layout) #screen{background:#f7f7f8;padding:16px 16px 24px}
+.selling-card-layout{display:flex;flex-direction:column;gap:14px}
+.phone.creation-page .selling-card-layout .selling-card{background:#fff;border:1px solid #ededf0;border-radius:20px;padding:16px;margin:0;box-shadow:0 4px 14px #24242604;min-width:0}
+.selling-card-layout .upload-heading{margin-bottom:10px}
+.phone.creation-page .selling-card-layout .description-label{font-size:14px;font-weight:600;margin-bottom:12px}
+.phone.creation-page .selling-card-layout .description-editor{border:1px solid #e8e8ec;border-radius:14px;background:#fafafa;transition:border-color 140ms ease,box-shadow 140ms ease}
+.phone.creation-page .selling-card-layout .description-editor:focus-within{border-color:#dfb15c;box-shadow:0 0 0 3px #f2b64e18}
+.phone.creation-page .selling-card-layout .description-editor textarea{font-size:14px;line-height:23px;min-height:90px;height:90px}
+.phone.flow-form .selling-card-layout .hot-examples{margin:18px 0 0;padding-top:16px;border-top:1px solid #f0f0f2}
+.phone.flow-form .selling-card-layout .hot-examples h3{font-size:13px;margin-bottom:11px;font-weight:600}
+.phone.creation-page .selling-card-layout .selling-settings-card{padding-top:0;padding-bottom:0}
+.phone.creation-page:has(.selling-card-layout) #header{background:#fff;border-bottom-color:#ededf0}
+.phone.creation-page:has(.selling-card-layout) #footer{background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #ededf0}
+@media(prefers-reduced-motion:reduce){.phone.creation-page .selling-card-layout .description-editor{transition:none}}
+
+.phone.flow-form .selling-card-layout .hot-example{flex-basis:98px}
+.phone.flow-form .selling-card-layout .hot-example img{width:98px;height:90px}
+
+/* Match the selected reference: numbered headings and a quiet, compact editor. */
+.phone.creation-page .selling-card-layout .selling-step{display:inline-grid;place-items:center;vertical-align:1px;width:19px;height:19px;margin-right:7px;border-radius:6px;background:#f8e9cc;color:#896020;font-size:10px;line-height:19px;font-weight:600}
+.phone.flow-form .selling-card-layout .description-assist-inline{width:calc(100% - 26px);min-height:36px;margin:0 13px;padding:9px 0 8px;background:transparent;border:0;border-top:1px solid #e7e7eb;border-radius:0;box-shadow:none}
+.phone.flow-form .selling-card-layout .description-assist-inline:hover{background:transparent;border-color:#e7e7eb}
+.phone.flow-form .selling-card-layout .description-assist-inline .assist-inline-title{font-size:11px;font-weight:500}
+.phone.flow-form .selling-card-layout .description-assist-inline .assist-inline-hint{display:none}
+.phone.flow-form .selling-card-layout .description-tools{padding:0 10px 5px;min-height:26px;gap:6px}
+.phone.flow-form .selling-card-layout .description-tools>span{font-size:10px}
+.phone.flow-form .selling-card-layout .description-icon{width:26px;min-height:26px;background:transparent}
+.phone.flow-form .selling-card-layout .description-icon svg{width:14px;height:14px}
+.phone.flow-form .selling-card-layout .hot-examples{padding-top:0;border-top:0;margin-top:18px}
+.phone.creation-page .selling-card-layout .description-editor textarea{font-size:13px;line-height:22px;height:84px;min-height:84px;padding:13px}
+.phone.flow-form .selling-card-layout .hot-example span{font-size:11px}
+
+/* A process guide sits behind the form and is revealed by a downward pull. */
+.phone.creation-page:has(.selling-card-layout){position:relative;background:#f7f7f8;overflow:hidden}
+.phone.creation-page:has(.selling-card-layout) #screen{position:relative;z-index:2;will-change:transform}
+.phone.creation-page:has(.selling-card-layout) :is(#header,.statusbar,#footer){position:relative;z-index:4}
+.selling-guide-pull{display:flex;align-items:center;justify-content:center;gap:7px;min-height:28px;margin:-10px 0 -6px;width:100%;font-size:10px;color:#929298;cursor:ns-resize;touch-action:pan-x;user-select:none}
+.selling-guide-pull i{width:23px;height:3px;border-radius:3px;background:#d5d5da}
+.selling-process-guide{position:absolute;z-index:1;top:98px;left:0;right:0;height:206px;padding:17px 20px 20px;background:radial-gradient(ellipse at 15% 5%,#f8e8c9,transparent 65%),#f7f4ed;opacity:0}
+.selling-guide-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.selling-guide-heading strong{font-size:15px;font-weight:600;color:#51452f}
+.selling-guide-heading button{min-height:44px;padding:0 4px;font-size:11px;color:#8b7857}
+.selling-process-guide ol{padding:0;margin:14px 0 0;list-style:none;display:flex}
+.selling-process-guide li{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:8px;color:#8c8579}
+.selling-process-guide li:not(:last-child):after{content:'';position:absolute;top:13px;left:calc(50% + 18px);width:calc(100% - 36px);height:1px;background:#dcd5c7}
+.selling-process-guide li b{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d8d0c0;border-radius:9px;background:#ffffff80;font-size:12px;font-weight:500}
+.selling-process-guide li span{font-size:11px;white-space:nowrap}
+.selling-process-guide li small{font-size:9px;min-height:14px;color:#a19887}
+.selling-process-guide li.current b{background:#f2b64e;border-color:#e8ae43;color:#4b3816;box-shadow:0 3px 10px #c18a2920}
+.selling-process-guide li.current span{color:#5e471d;font-weight:600}
+.selling-process-guide li.complete b{background:#f1e4ca;color:#8a682c;border-color:#e5d6b6}
+.selling-guide-visible #screen{border-radius:22px 22px 0 0;box-shadow:0 -5px 20px #5546290c}
+.selling-guide-pull:focus-visible{outline:2px solid #b9852e;outline-offset:2px;border-radius:8px}
+
+/* Warm yellow ambient color stays behind the white task cards. */
+.phone.creation-page:has(.selling-card-layout) #screen{
+ background:radial-gradient(ellipse 105% 46% at 100% 0%,#f8e5bba3 0%,#f8e5bb00 75%),radial-gradient(ellipse 85% 42% at 0% 68%,#f4dfbc70 0%,#f4dfbc00 80%),#f8f7f4;
+}
+.phone.creation-page:has(.selling-card-layout){background:#f8f4e9}
+.phone.creation-page .selling-card-layout .selling-card{border-color:#ede8dd;box-shadow:0 5px 17px #8c6e2e07}
+.selling-process-guide{background:radial-gradient(ellipse at 8% 10%,#f4d58790,transparent 68%),radial-gradient(ellipse at 95% 90%,#f1dfbf99,transparent 70%),#faf5e9}
+
+.selling-guide-heading>span{font-size:11px;color:#8b7857;line-height:44px}
+
+/* One continuous warm canvas across status and navigation, instead of a white strip. */
+.phone.creation-page:has(.selling-card-layout){background:radial-gradient(ellipse 100% 52% at 100% 0%,#f8e5bb80,transparent 75%),#f8f7f4}
+.phone.creation-page:has(.selling-card-layout) .statusbar,
+.phone.creation-page:has(.selling-card-layout) #header{background:transparent;border:0;box-shadow:none}
+.phone.creation-page:has(.selling-card-layout) #screen{background:radial-gradient(ellipse 105% 46% at 100% 0%,#f8e5bb60 0%,#f8e5bb00 75%),radial-gradient(ellipse 85% 42% at 0% 68%,#f4dfbc60 0%,#f4dfbc00 80%),#f8f7f4}
+
+/* Shared structure for other generation tools, without resizing their upload/settings controls. */
+.phone.creation-page .generation-section :is(.field,.reference-field,.fashion-models){margin:0}
+.phone.creation-page .generation-section .generation-section-heading{font-size:14px;font-weight:600;margin:0 0 12px}
+.phone.creation-page .generation-section :is(.reference-heading,.fashion-model-heading){margin:0 0 12px;font-size:14px}
+.phone.creation-page .generation-section .makeover-section-title{margin:0 0 14px;align-items:flex-start}
+.phone.creation-page .generation-section .makeover-section-title h3{font-size:14px;font-weight:600}
+.phone.creation-page .generation-section .makeover-section-title>span{font-size:10px;max-width:95px;text-align:right}
+.phone.creation-page .generation-section .makeover-photo{margin:0;max-height:none;min-height:0;flex:none;height:250px}
+.phone.creation-page .generation-section .remake-extra{margin:0}
+.phone.creation-page .generation-section .remake-extra>summary{font-size:14px;font-weight:600;align-items:center}
+.phone.creation-page .generation-section .remake-extra .field{margin-top:10px}
+.phone.creation-page .generation-section .hot-examples:last-child{margin-bottom:0}
+.selling-process-guide ol{overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.selling-process-guide li{min-width:78px}
+@media(max-height:740px){.phone.creation-page .generation-section .makeover-photo{height:210px}}
+.phone.creation-page .selling-settings-card>.creation-settings{border-top:0}
+.phone.creation-page .generation-section .remake-extra>summary{justify-content:flex-start;gap:0}
+.phone.creation-page .generation-section .remake-extra>summary>span:last-child{margin-left:auto}
+
+/* Optional speaking people live inside the existing photo card. */
+.talk-person-picker{border-top:1px solid #efedf0;margin-top:16px;padding-top:15px}
+.talk-person-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:12px}
+.talk-person-heading strong{font-size:13px;font-weight:600;color:#343438}
+.talk-person-heading strong span{margin-left:6px;font-size:10px;font-weight:400;color:#969399}
+.talk-person-heading small{font-size:10px;color:#929096}
+.talk-person-rail{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.phone .talk-person{flex:0 0 72px;padding:0;background:none;text-align:left;color:#77747a}
+.talk-person-image{display:block;position:relative;height:85px;padding:2px;border:2px solid transparent;border-radius:12px}
+.talk-person img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.talk-person-image i{display:none;position:absolute;right:5px;bottom:5px;width:16px;height:16px;place-items:center;border-radius:50%;background:#f2b64e;color:#4e3815;font-size:10px;font-style:normal}
+.talk-person[aria-pressed=true] .talk-person-image{border-color:#f2b64e}
+.talk-person[aria-pressed=true] i{display:grid}
+.talk-person>span:last-child{display:block;font-size:11px;margin-top:6px;text-align:center}
+.talk-person:focus-visible{outline:2px solid #b9852e;outline-offset:2px;border-radius:12px}
+
+.phone.flow-form .selling-card-layout>.talk-global-templates{margin:0;padding:4px 1px 2px;border:0}
+.phone.flow-form .selling-card-layout>.talk-global-templates h3{font-size:15px;margin:0 0 12px}
+
+.phone.flow-form .selling-card-layout>.generation-global-examples{margin:0;padding:4px 1px 2px;border:0}
+.phone.flow-form .selling-card-layout>.generation-global-examples h3{font-size:15px;margin:0 0 12px}
+
+/* Compact navigation and a quiet gesture affordance keep content near the top. */
+.phone.creation-page:has(.selling-card-layout) #header{height:44px}
+.phone.creation-page:has(.selling-card-layout) #screen{padding-top:10px}
+.phone.creation-page .selling-guide-pull{min-height:12px;height:12px;padding:0;margin:-6px 0 -8px;flex:none}
+.selling-guide-pull span{display:none}
+.selling-guide-pull i{width:28px;height:3px;background:#c9c4ba}
+.phone.creation-page:has(.selling-card-layout) .selling-process-guide{top:86px}
+
+/* Warm header canvas, inset content sheet, and white controls form three quiet layers. */
+.phone.creation-page:has(.selling-card-layout){background:radial-gradient(ellipse 90% 30% at 100% 0%,#ffe9b1 0%,transparent 80%),linear-gradient(150deg,#f2ce88 0%,#f7dfae 28%,#f8f4e9 65%)}
+.phone.creation-page:has(.selling-card-layout) #header{color:#493922}
+.phone.creation-page:has(.selling-card-layout) #header .back{color:#493922}
+.phone.creation-page:has(.selling-card-layout) #screen{margin:6px 6px 0;padding:12px 12px 24px;border:1px solid #fff9;border-bottom:0;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#fffdf8 0px,#f6f4ef 250px);box-shadow:0 -3px 18px #87652c0b}
+.phone.creation-page:has(.selling-card-layout) .selling-card{border-color:#eae6dd;box-shadow:0 4px 13px #6c542308}
+.phone.creation-page:has(.selling-card-layout) .selling-guide-pull{margin:-5px 0 -7px}
+.phone.creation-page:has(.selling-card-layout) .selling-guide-pull i{background:#cfc4ae}
+.phone.creation-page:has(.selling-card-layout) .selling-process-guide{top:86px;background:radial-gradient(ellipse at 90% 0%,#fff1cc,transparent 85%),#f4dba9}
+.phone.creation-page:has(.selling-card-layout) #footer{background:#fffdf9f5;border-top-color:#eae5da}
+
+/* Steps remain visible above the scrolling sheet, without a heading or pull gesture. */
+.phone.creation-page:has(.selling-card-layout) .selling-process-pinned{position:relative;inset:auto;z-index:4;flex:none;height:auto;opacity:1;padding:6px 16px 10px;background:transparent}
+.selling-process-pinned ol{margin:0;padding:0 0 2px}
+.selling-process-pinned li{gap:6px;min-width:74px}
+.selling-process-pinned li span{font-size:10px}
+.selling-process-pinned li b{width:25px;height:25px;border-radius:8px}
+.selling-process-pinned li:not(:last-child):after{top:12px}

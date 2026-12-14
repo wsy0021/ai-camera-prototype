@@ -1,0 +1,28 @@
+/* 参考紧凑权益网格与会员高亮对比，延续帧妙浅金与暖白。 */
+.rights-overview{padding-top:0;border-top:0;margin-top:23px}
+.subscription-section-title,.compare h3.subscription-section-title{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin:0 0 13px;font-size:16px;line-height:22px;color:#5b4a31;font-weight:650;letter-spacing:0}
+.subscription-section-title:before,.compare h3.subscription-section-title:before{content:"";flex:0 0 3px;width:3px;height:14px;border-radius:2px;background:#d3a64f}
+.subscription-section-title:after,.compare h3.subscription-section-title:after{display:none}
+.rights-overview-card{padding:19px 9px 18px;border:1px solid #eee5d6;border-radius:16px;background:#fffdf9;box-shadow:0 3px 10px #86652c04}
+.rights-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 6px}
+.rights-grid li{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.rights-grid-name{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;color:#77674e;font-size:11px;line-height:20px}
+.rights-grid-icon{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;color:#b08740;background:#faf2e0;border-radius:7px}
+.rights-grid-icon svg{width:16px;height:16px}
+.rights-grid-value{display:flex;align-items:baseline;justify-content:center;gap:3px;color:#785827;font-size:13px;line-height:26px;min-height:26px;font-weight:650;white-space:nowrap}
+.rights-grid-value b{font-size:26px;line-height:26px;letter-spacing:-.8px;font-weight:700;font-variant-numeric:tabular-nums}
+.rights-grid-value b>span{font-size:16px;letter-spacing:0;margin-left:1px}
+.rights-grid-value small{font-size:10px;font-weight:500;letter-spacing:0;color:#9a7b4c}
+.rights-difference{margin-top:23px}
+.rights-table-card{border:1px solid #e9e2d6;border-radius:15px;overflow:hidden;background:#fff}
+.rights-difference table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:12px;color:#665b49}
+.rights-difference th,.rights-difference td{height:45px;padding:11px 7px;text-align:center;line-height:20px;white-space:nowrap;border-bottom:1px solid #efebe3;font-weight:400}
+.rights-difference th:first-child{width:40%;padding-left:13px;text-align:left}
+.rights-difference th:nth-child(2),.rights-difference td:nth-child(2){width:24%;color:#948d81;font-size:11px}
+.rights-difference th:last-child,.rights-difference td:last-child{width:36%;background:#fff6df;color:#805a25;border-left:1px solid #ecddbb;font-weight:600}
+.rights-difference thead th{height:39px;padding-top:9px;padding-bottom:9px;background:#f5f3ed;color:#887c69;font-size:11px}
+.rights-difference thead th:last-child{background:#f4dfac;color:#705023;font-size:13px;font-weight:700}
+.rights-difference tbody tr:last-child th,.rights-difference tbody tr:last-child td{border-bottom:0}
+@media(max-width:380px){.rights-overview-card{padding-left:7px;padding-right:7px}.rights-grid{column-gap:4px}.rights-grid-name{font-size:10px;gap:3px}.rights-grid-value b{font-size:24px}.rights-grid-value small{font-size:9px}.rights-difference table{font-size:11px}.rights-difference th:first-child{padding-left:11px}}
+
+.membership-activity+.rights-difference{margin-top:20px}

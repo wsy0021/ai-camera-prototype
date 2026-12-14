@@ -1,0 +1,5 @@
+.member-active .subscribed-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;background:#fff4d8;border:1px solid #e7c889;border-radius:16px}
+.subscribed-plan-name{display:flex;align-items:center;gap:9px}.subscribed-plan-name>strong{font-size:18px;color:#694b25}.subscribed-plan-name>span{font-size:11px;line-height:21px;padding:0 7px;border:1px solid #d6b773;border-radius:6px;color:#8a682f;background:#fff9e9}
+.subscribed-credits{font-size:19px;color:#7d582a;white-space:nowrap}.subscribed-credits small{font-size:11px;margin-left:2px;font-weight:400;color:#987f58}
+.subscribed-nav-status{font-size:12px;font-weight:600;color:#9a7438;padding:5px 10px;border:1px solid #e7d4ac;border-radius:14px;background:#fff5de}
+.member-active .purchase{min-height:0;padding-bottom:0}.member-active .purchase .renewal{margin-bottom:9px;color:#8b744f}.member-active .purchase .buy{margin-bottom:10px}

@@ -1,0 +1,23 @@
+.commerce101-binding-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:370px;max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:22px 22px 24px;border:1px solid #eadfca;border-radius:22px;background:#fffefb;color:#302d26;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;box-shadow:0 16px 60px #30251124}
+.commerce101-binding-dialog::backdrop{background:#211d185c}
+.commerce101-binding-dialog *{box-sizing:border-box}
+.commerce101-binding-dialog button,.commerce101-binding-dialog input{font:inherit}
+.commerce101-binding-dialog button{cursor:pointer}
+.commerce101-binding-dialog button:focus-visible,.commerce101-binding-dialog input:focus-visible{outline:2px solid #ad8237;outline-offset:3px}
+.commerce101-binding-dialog .cb-close{display:grid;place-items:center;width:32px;height:32px;margin:-6px -6px 6px auto;padding:6px;border:0;border-radius:50%;background:transparent;color:#8c8374}
+.commerce101-binding-dialog .cb-close svg{width:20px;height:20px}
+.commerce101-binding-dialog .cb-emblem{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#fff0bd;color:#a27b2b;margin:0 auto 15px}
+.commerce101-binding-dialog .cb-emblem svg{width:29px;height:29px;fill:currentColor}
+.commerce101-binding-dialog h2{text-align:center;margin:0 0 8px;font-size:21px;font-weight:650;line-height:1.4;letter-spacing:-.5px}
+.commerce101-binding-dialog #commerce101-binding-copy{text-align:center;font-size:12px;line-height:1.6;color:#8e8576;margin:0 0 22px}
+.commerce101-binding-dialog .cb-field{display:flex;align-items:center;gap:9px;border-bottom:1px solid #eee7da;min-height:54px;color:#827866}
+.commerce101-binding-dialog .cb-field input{min-width:0;width:100%;height:52px;border:0;background:transparent;outline-offset:-2px;color:#38332b;font-size:14px}
+.commerce101-binding-dialog .cb-field input::placeholder{color:#b8b1a4}
+.commerce101-binding-dialog .cb-send{white-space:nowrap;padding:10px 0;border:0;background:none;color:#a0762d;font-size:12px}
+.commerce101-binding-dialog .cb-send:disabled{color:#aaa294}
+.commerce101-binding-dialog .cb-error{font-size:11px;line-height:17px;min-height:34px;margin:8px 0;color:#a15e36}
+.commerce101-binding-dialog .cb-primary{display:block;width:100%;height:48px;border:0;border-radius:12px;background:#ffda36;color:#382c12;font-size:15px;font-weight:650}
+.commerce101-binding-dialog .cb-agreement{display:flex;align-items:flex-start;gap:5px;margin-top:15px;color:#a09a8d;font-size:10px;line-height:1.8}
+.commerce101-binding-dialog .cb-agreement input{flex:0 0 14px;width:14px;height:14px;min-height:0;max-width:14px;padding:0;margin:3px 0;accent-color:#ab8236}
+.commerce101-binding-dialog .cb-agreement>span{flex:1;min-width:0;width:auto;text-align:left}
+.commerce101-binding-dialog .cb-policy{border:0;padding:0;background:none;color:#90713d;text-decoration:underline;font-size:10px}

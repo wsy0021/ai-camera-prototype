@@ -1,0 +1,182 @@
+[
+  {
+    "module": "新人流程",
+    "state": "onboarding-overview",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=0"
+  },
+  {
+    "module": "新人流程",
+    "state": "onboarding-1",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=1"
+  },
+  {
+    "module": "新人流程",
+    "state": "onboarding-2",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=2"
+  },
+  {
+    "module": "新人流程",
+    "state": "onboarding-3",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=3"
+  },
+  {
+    "module": "新人流程",
+    "state": "onboarding-4",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=4"
+  },
+  {
+    "module": "新人流程",
+    "state": "onboarding-paid-channel",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=4&channel=paid"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-first",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-regular",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&offer=regular"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-rights",
+    "prototype": "../版本1.0.1/订阅/index.html?page=rights"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-active",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&mode=active"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-paid-channel",
+    "prototype": "../版本1.0.1/订阅/paid.html?channel=paid&source=new&memberPreview=guest"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-ready",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=ready"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-paying",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=paying"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-cancelled",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=cancelled"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-failed",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=failed"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-unknown",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=unknown"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-granting",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=granting"
+  },
+  {
+    "module": "购买与支付状态",
+    "state": "purchase-success",
+    "prototype": "../版本1.0.1/订阅/payment.html?state=success"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-bind",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bind"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-resume",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=resume"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-bound",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bound"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-conflict",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=conflict"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-creation",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bind&source=creation"
+  },
+  {
+    "module": "购买后手机号绑定",
+    "state": "binding-generation-gate",
+    "prototype": "../新版功能原型/带货模板与制作_v0.1.html?function=image-video&stage=product&bindingPreview=gate"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-guest",
+    "prototype": "../版本1.0.1/订阅/member.html?mode=guest"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-active",
+    "prototype": "../版本1.0.1/订阅/member.html"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-discover-entry",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=discover"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-selling-entry",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=templates"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-my-guest",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=guest"
+  },
+  {
+    "module": "充值中心",
+    "state": "membership-my-active",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=active"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "state": "credits-center",
+    "prototype": "../版本1.0.1/订阅/member.html"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "state": "credits-creation",
+    "prototype": "../版本1.0.1/订阅/recharge.html"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "state": "credits-sheet",
+    "prototype": "../版本1.0.1/订阅/recharge.html?open=1"
+  },
+  {
+    "module": "积分历史",
+    "state": "history-all",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger"
+  },
+  {
+    "module": "积分历史",
+    "state": "history-spend",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=spend"
+  },
+  {
+    "module": "积分历史",
+    "state": "history-gain",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=gain"
+  }
+]

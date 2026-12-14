@@ -1,0 +1,17 @@
+/* 商拍风格模板；封面用于原型风格示意。 */
+(()=>{
+if(feature?.id!=='fashion-shoot')return;
+const models=[['model-01','模特 01','studio-portrait.jpg'],['model-02','模特 02','city-portrait.jpg'],['model-03','模特 03','warm-portrait.jpg'],['model-04','模特 04','soft-portrait.jpg']];
+function modelPicker(){const selected=draft.fashionModel?.id||'';return `<section class="fashion-models" aria-labelledby="fashion-model-title"><div class="fashion-model-heading"><h3 id="fashion-model-title">商拍模特</h3></div><div class="fashion-model-rail" aria-label="左右滑动选择商拍模特" tabindex="0">${models.map(([id,name,file])=>`<button type="button" class="fashion-model-card" data-fashion-model="${id}" aria-label="选择${name}" aria-pressed="${selected===id}"><span class="fashion-model-photo"><img src="../assets/portraits-v3/${file}" alt="${name}人像示意"><span class="fashion-model-check" aria-hidden="true">✓</span></span><span class="fashion-model-name">${name}</span></button>`).join('')}</div></section>`}
+const templates=[
+ ['极简棚拍','studio-portrait.jpg','保持上传服装的款式、颜色与面料细节，模特自然站姿，浅灰纯色背景，柔和棚拍光线，全身构图。'],
+ ['都市街拍','city-portrait.jpg','保持上传服装的款式、颜色与细节，模特在城市街角自然行走，日光街拍，全身构图，突出穿着效果。'],
+ ['自然日光','warm.jpg','保持上传服装外观，模特在窗边自然展示服装，柔和日光与简洁室内背景，清晰呈现面料质感。'],
+ ['杂志大片','soft-portrait.jpg','保持上传服装的款式与颜色，简洁摄影棚背景，时尚模特姿态，利落构图，突出服装轮廓与细节。']
+];
+const baseProduct=product;product=function(){const box=document.createElement('div');box.innerHTML=baseProduct();box.insertAdjacentHTML('afterbegin',`<section class="hot-examples" aria-label="热门商拍模板"><h3>热门商拍模板</h3><div class="hot-examples-rail" tabindex="0" aria-label="左右滑动浏览商拍模板">${templates.map(([title,file],i)=>`<button type="button" class="hot-example" data-fashion-template="${i}" aria-label="选用${title}模板" aria-pressed="${draft.fashionTemplate===i}"><img src="../assets/portraits-v3/${file}" alt="${title}风格示意"><span>${title}</span>${draft.fashionTemplate===i?'<small class="sample-selected">已选用</small>':''}</button>`).join('')}</div></section>`);box.querySelector('.product-selling-field')?.insertAdjacentHTML('beforebegin',modelPicker());return box.innerHTML};
+function applyFashionExample(i){const sample=templates[i];if(!sample)return;const old=structuredClone(draft);Object.assign(draft,{fashionTemplate:i,selling:sample[2],sampleTitle:sample[0],shots:[]});promptSuggestion=null;clearedDescription=null;error='';if(!save()){draft=old;drafts[draftSlot]=old;return}render();toast(draft.image?'已套用商拍模板，已上传的服装图已保留':'已套用商拍模板，请上传你的服装图片');return true}
+registerExampleDetail('fashion',i=>{const s=templates[i];return s?{title:s[0],cover:'../assets/portraits-v3/'+s[1],description:s[2],config:{...configOf(draft),ratio:draft.ratio}}:null},applyFashionExample);
+document.addEventListener('click',event=>{const modelButton=event.target.closest('[data-fashion-model]');if(modelButton){if(uploading||submitting)return;const id=modelButton.dataset.fashionModel,model=models.find(m=>m[0]===id);if(!model)return;const old=structuredClone(draft);draft.fashionModel=model?{id:model[0],name:model[1],image:'../assets/portraits-v3/'+model[2]}:null;draft.shots=[];if(!save()){draft=old;drafts[draftSlot]=old;return}promptSuggestion=null;const scroll=$('#screen').scrollTop,rail=$('.fashion-model-rail').scrollLeft;render();$('#screen').scrollTop=scroll;$('.fashion-model-rail').scrollLeft=rail;document.querySelector('[data-fashion-model="'+id+'"]')?.focus({preventScroll:true});return}const button=event.target.closest('[data-fashion-template]');if(button)openExampleDetail('fashion',Number(button.dataset.fashionTemplate))});
+render();
+})();

@@ -1,0 +1,17 @@
+/* Material reaches the top edge; status and actions float over the image. */
+.phone{--subscription-art-height:404px}
+.feature-hero,.single .feature-hero{height:var(--subscription-art-height);margin-top:0}
+.feature-hero>img{height:100%}
+.feature-hero:before{display:block;position:absolute;inset:0 0 auto;height:114px;background:linear-gradient(180deg,#211b15a6,#211b1538 66%,transparent);z-index:1;pointer-events:none}
+.phone>.status{position:absolute;inset:0 0 auto;z-index:5;height:43px;background:transparent;color:#fffaf0;pointer-events:none}
+.phone>.nav{position:absolute;inset:43px 0 auto;z-index:5;height:36px;padding:0 14px;background:transparent;color:#fffaf0;pointer-events:none}
+.phone>.nav button{pointer-events:auto}
+.phone>.nav .icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#241b191c;color:#fffaf0;text-align:center}
+.phone>.nav .restore{min-height:36px;padding:0 10px;border-radius:18px;background:#241b1929;color:#fffaf0}
+.phone>.nav .subscribed-nav-status{margin-right:8px;background:#fff4dfed;border-color:#fff4dfb3}
+.feature-hero .value-barrage{top:94px}
+.feature-hero .barrage-toggle:focus-visible{top:44px;left:64px;right:auto;z-index:6}
+@media(max-height:740px){.phone{--subscription-art-height:266px}}
+
+.phone.subscription-hero-scrolled>.status,.phone.subscription-hero-scrolled>.nav{background:#fff8e9;color:#3b3328}
+.phone.subscription-hero-scrolled>.nav .icon{color:#5d4b34;background:transparent}.phone.subscription-hero-scrolled>.nav .restore{color:#8c7e68;background:transparent}

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "视频带货",
+    "value": "一张商品图，轻松做出质感带货视频",
+    "img": "commerce/perfume.jpg"
+  },
+  {
+    "name": "剧情带货",
+    "value": "一句想法，让商品演进精彩故事",
+    "img": "commerce/coffee.jpg"
+  },
+  {
+    "name": "爆款视频复刻",
+    "value": "跟着好创意，轻松拍出同款大片",
+    "img": "commerce/cafe-interior.jpg"
+  },
+  {
+    "name": "数字人口播",
+    "value": "无需自己出镜，也能做出专业口播",
+    "img": "portraits-v3/studio-portrait.jpg"
+  }
+]
