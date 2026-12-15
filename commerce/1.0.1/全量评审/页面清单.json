@@ -27,7 +27,7 @@
   {
     "module": "新人流程",
     "state": "onboarding-paid-channel",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=4&channel=paid"
+    "prototype": "../版本1.0.1/新人流程/index.html?page=0&channel=paid&memberPreview=guest"
   },
   {
     "module": "订阅页与购买资格",

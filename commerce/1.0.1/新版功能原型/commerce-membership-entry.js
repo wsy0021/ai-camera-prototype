@@ -19,4 +19,6 @@
  render=function(){const result=baseRender.apply(this,arguments);mountSellingAccess();return result};
  window.addEventListener('focus',()=>{if(tab==='discover')document.getElementById('top').innerHTML=header();else mountSellingAccess()});
  if(['discover','templates'].includes(tab))document.getElementById('top').innerHTML=header();mountSellingAccess();
+ // Report after the destination has loaded, rather than from the page being unloaded.
+ if(parent!==window&&new URLSearchParams(location.search).get('channel')==='paid')requestAnimationFrame(()=>{let active=false;try{active=sessionStorage.getItem('commerce101-demo-member')==='active'}catch{}const id=tab==='templates'?'membership-selling-entry':tab==='me'?(active?'membership-my-active':'membership-my-guest'):'membership-discover-entry';parent.postMessage({type:'review-state',id,url:location.href},location.origin)});
 })();

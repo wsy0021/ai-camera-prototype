@@ -12,3 +12,22 @@
 .copy{margin-bottom:12px}
 .content>.membership-activity{margin:0 24px 14px}
 @media(max-height:740px){.copy{margin-bottom:10px}.content>.membership-activity{margin-bottom:11px}}
+
+/* Keep the onboarding composition and action baseline; disclose billing before continuing. */
+.phone{display:flex;flex-direction:column}
+.status{flex:0 0 43px}
+.material{position:relative;inset:auto;flex:1;min-height:0;margin:32px 18px 0;border-radius:24px;z-index:0;background:#e6ddc9}
+.material:after{background:linear-gradient(180deg,transparent 64%,#0002)}
+.material img{object-position:50% 40%}
+.close{z-index:2}
+.content{position:static;inset:auto;flex:none;padding-top:0;background:#fff}
+.copy{padding:18px 22px 0;margin:0 0 12px}
+.copy h1{font-size:25px;font-weight:600;line-height:1.35;white-space:normal;letter-spacing:-.5px}
+.copy p{font-size:12px;text-wrap:balance}
+.content>.membership-activity{margin:0 24px 10px}
+.footer{padding:0 24px 10px}
+.billing{margin-top:0}
+.price-note{margin-top:1px}
+.restore{min-height:24px;margin:3px auto 10px}
+.home{margin:19px auto 0}
+@media(max-height:740px){.material{inset:auto;margin-top:32px}.copy{padding-top:16px;margin-bottom:10px}.copy h1{font-size:24px}.copy p{font-size:11px}.paid-perks{margin-top:9px}.content>.membership-activity{margin-bottom:9px}.footer{padding-bottom:10px}.billing{margin-top:0}.restore{min-height:24px;margin:3px auto 8px}.home{margin-top:19px}}
