@@ -13,7 +13,7 @@
 .content>.membership-activity{margin:0 24px 14px}
 @media(max-height:740px){.copy{margin-bottom:10px}.content>.membership-activity{margin-bottom:11px}}
 
-/* Keep the onboarding composition and action baseline; disclose billing before continuing. */
+/* Keep the onboarding composition; supporting billing follows the primary action. */
 .phone{display:flex;flex-direction:column}
 .status{flex:0 0 43px}
 .material{position:relative;inset:auto;flex:1;min-height:0;margin:32px 18px 0;border-radius:24px;z-index:0;background:#e6ddc9}
@@ -31,3 +31,9 @@
 .restore{min-height:24px;margin:3px auto 10px}
 .home{margin:19px auto 0}
 @media(max-height:740px){.material{inset:auto;margin-top:32px}.copy{padding-top:16px;margin-bottom:10px}.copy h1{font-size:24px}.copy p{font-size:11px}.paid-perks{margin-top:9px}.content>.membership-activity{margin-bottom:9px}.footer{padding-bottom:10px}.billing{margin-top:0}.restore{min-height:24px;margin:3px auto 8px}.home{margin-top:19px}}
+
+/* Supporting purchase information sits immediately below Continue. */
+.billing{margin-top:12px}
+.restore{margin:4px auto 0}
+.home{margin:8px auto 0}
+@media(max-height:740px){.billing{margin-top:10px}.restore{margin:3px auto 0}.home{margin-top:6px}}
