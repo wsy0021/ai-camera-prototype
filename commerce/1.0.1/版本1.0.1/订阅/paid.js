@@ -12,7 +12,7 @@ function memberGuard(){
 if(memberGuard())return;
 if(parent!==window)parent.postMessage({type:'review-state',id:'subscription-paid-channel',url:location.href},location.origin);
 function regular(){if(params.get('offer')==='regular'||['returning','expired'].includes(member))return true;try{const deadline=Number(sessionStorage.getItem('commerce101-offer-demo-deadline-v1'));return deadline>0&&Date.now()>=deadline}catch{return false}}
-function showQuote(){const value=regular();$('#price-note').textContent=value?'周会员 ¥68/周自动续费，可随时取消续订。':'周会员首周 ¥9.9，之后 ¥68/周自动续费，可随时取消续订。';return value}
+function showQuote(){const value=regular();$('#price-note').textContent=value?'¥68/周，可随时取消':'首周¥9.9，后¥68/周，可取消';return value}
 function notice(title,copy){$('#notice-title').textContent=title;$('#notice-copy').textContent=copy;$('#notice').showModal()}
 $('#notice-close').onclick=()=>$('#notice').close();document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>notice(b.dataset.policy,'正式协议正文待接入，当前仅展示协议入口，不发起真实订单或扣款。'));
 $('#restore').onclick=()=>notice('恢复购买','正式版本将核验购买凭证并恢复已有会员。当前尚未接入购买服务，不会要求你重新付款。');
