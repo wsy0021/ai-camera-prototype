@@ -17,16 +17,17 @@ style.textContent=`
 .fm-pro-card .fm-pro-action{display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:100%;min-height:45px;padding:10px 16px;border:1px solid #f0c449;border-radius:12px;background:linear-gradient(105deg,#ffdb59,#ffce34);box-shadow:inset 0 1px 0 #fff3bc;color:#553b16;text-decoration:none;font-size:14px;font-weight:650;line-height:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fm-pro-card .fm-pro-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fm-pro-card .fm-pro-action:focus-visible{outline:2px solid #94651c;outline-offset:3px}
+.fm-pro-card .fm-pro-note{margin:-5px 0 12px;text-align:center;font-size:12px;line-height:18px;color:#8a6a39}
 .fm-pro-card.is-active .fm-pro-heading{min-height:65px;margin-bottom:14px}
 @media(max-width:380px){.fm-pro-card{padding:19px 16px 15px}.fm-pro-card .fm-pro-perks{gap:3px}.fm-pro-card .fm-pro-perks li{font-size:10px;gap:3px}.fm-pro-card .fm-pro-value{font-size:12px}}
 `;
 document.head.appendChild(style);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-window.CommerceMemberPanel={render({active=false,href='',buttonId='',className=''}){
+window.CommerceMemberPanel={render({active=false,href='',buttonId='',className='',note=''}){
 const check='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
 const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
 const actionAttributes=buttonId?'type="button" id="'+escape(buttonId)+'"':'href="'+escape(href)+'"';
 const tag=buttonId?'button':'a';
-return '<section class="fm-pro-card '+escape(className)+(active?' is-active':'')+'" aria-label="'+(active?'帧妙Pro会员面板':'帧妙Pro会员开通引导')+'"><div class="fm-pro-heading"><h2>帧妙Pro'+(active?'<span class="fm-pro-status">周会员</span>':'')+'</h2><p class="fm-pro-value">'+(active?'帧妙陪你，让作品更出彩':'解锁全部 AI 创作功能')+'</p><span class="fm-pro-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m4 9 7 5 5-8 5 8 7-5-3 15H7L4 9Z"/><path d="M10 20h12"/></svg></span></div>'+(active?'':'<ul class="fm-pro-perks" aria-label="会员权益">'+['13项AI功能','每期600积分','AI帮写免费'].map(text=>'<li>'+check+text+'</li>').join('')+'</ul>')+'<'+tag+' class="fm-pro-action cm-member-action" '+actionAttributes+'>'+(active?'去充值':'开通会员')+arrow+'</'+tag+'></section>';
+return '<section class="fm-pro-card '+escape(className)+(active?' is-active':'')+'" aria-label="'+(active?'帧妙Pro会员面板':'帧妙Pro会员开通引导')+'"><div class="fm-pro-heading"><h2>帧妙Pro'+(active?'<span class="fm-pro-status">周会员</span>':'')+'</h2><p class="fm-pro-value">'+(active?'帧妙陪你，让作品更出彩':'解锁全部 AI 创作功能')+'</p><span class="fm-pro-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m4 9 7 5 5-8 5 8 7-5-3 15H7L4 9Z"/><path d="M10 20h12"/></svg></span></div>'+(active?'':'<ul class="fm-pro-perks" aria-label="会员权益">'+['13项AI功能','每期600积分','AI帮写免费'].map(text=>'<li>'+check+text+'</li>').join('')+'</ul>')+(note?'<p class="fm-pro-note">'+escape(note)+'</p>':'')+'<'+tag+' class="fm-pro-action cm-member-action" '+actionAttributes+'>'+(active?'去充值':'开通会员')+arrow+'</'+tag+'></section>';
 }};
 })();
