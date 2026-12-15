@@ -1,7 +1,7 @@
 (()=>{
 let agentMode='selling',agentText='',agentImage='';
 const agentConfig={model:'Seedance 2.0',duration:5,resolution:'720P',ratio:'9:16',voice:'温柔女声',subtitle:false};
-const agentFields=[['model','模型',['Seedance 2.0','Seedance 2.5']],['resolution','清晰度',['480P','720P']],['ratio','画面比例',['1:1','3:4','4:3','9:16','16:9']],['duration','视频时长',[5,10,15]]];
+const agentFields=[['model','模型',['Seedance 2.0']],['resolution','清晰度',['480P','720P']],['ratio','画面比例',['1:1','3:4','4:3','9:16','16:9']],['duration','视频时长',[5,10,15]]];
 function bindAgentParameters(form){const row=form.querySelector('.agent-parameters');row.replaceChildren();const label=document.createElement('label');label.className='agent-parameter';const select=document.createElement('select');select.setAttribute('aria-label','模型');for(const value of agentFields[0][2]){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)}select.value=agentConfig.model;select.onchange=()=>{agentConfig.model=select.value};label.append(select);const settings=document.createElement('button');settings.type='button';settings.className='agent-settings-entry';settings.setAttribute('aria-haspopup','dialog');settings.setAttribute('aria-label','视频设置');settings.title='视频设置';settings.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>';settings.onclick=()=>openAgentSettings(settings);row.append(label,settings)}
 function openAgentSettings(trigger){
  const phone=document.querySelector('.phone');if(phone.querySelector('.agent-settings-layer'))return;

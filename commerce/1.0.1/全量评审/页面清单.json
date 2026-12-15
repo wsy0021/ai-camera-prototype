@@ -55,6 +55,16 @@
     "prototype": "../版本1.0.1/订阅/paid.html?channel=paid&source=new&memberPreview=guest"
   },
   {
+    "module": "订阅页与购买资格",
+    "state": "subscription-benefits",
+    "prototype": "../版本1.0.1/订阅/benefits.html"
+  },
+  {
+    "module": "订阅页与购买资格",
+    "state": "subscription-benefits-models",
+    "prototype": "../版本1.0.1/订阅/benefits.html?section=models"
+  },
+  {
     "module": "购买与支付状态",
     "state": "purchase-ready",
     "prototype": "../版本1.0.1/订阅/payment.html?state=ready"
