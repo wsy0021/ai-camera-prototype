@@ -117,3 +117,5 @@
 .cm-active-wallet .cm-access-recharge:after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:1px;background:#b68d474d}
 .cm-active-wallet .cm-access-recharge svg{color:#a57931}
 .cm-active-wallet a:focus-visible{outline-offset:-3px;border-radius:18px}
+
+.commerce-library .cm-retention-note{margin:9px 0 13px;color:#9a948b;font-size:11px;line-height:1.6;font-weight:400;text-align:left}
