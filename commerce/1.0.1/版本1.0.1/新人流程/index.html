@@ -65,7 +65,7 @@ function show(n){
  page=n;document.querySelector('.intro').hidden=n!==0;document.querySelector('.detail').hidden=!(n>=1&&n<=4);intro.pause();syncWaterfall();
  const current=new URL(location.href);current.searchParams.set('page',String(n));history.replaceState(history.state,'',current);params.set('page',String(n));
  if(n===0)intro.currentTime=0;else{const d=data[n-1];document.querySelector('#title').textContent=d.name;document.querySelector('#value').textContent=d.value;document.querySelector('#hero').src='../../assets/'+d.img;document.querySelector('#hero').alt=d.name+'素材示意';document.querySelector('#counter').textContent=n+' / 4';document.querySelector('.progress').innerHTML=data.map((_,i)=>`<i class="${i===n-1?'on':''}"></i>`).join('')}
- if(parent!==window)parent.postMessage({type:'review-state',id:params.get('channel')==='paid'?'onboarding-paid-channel':n===0?'onboarding-overview':'onboarding-'+n,url:location.href},location.origin);
+ if(parent!==window)parent.postMessage({type:'review-state',id:params.get('channel')==='paid'?(n===0?'onboarding-paid-channel':'onboarding-paid-'+n):n===0?'onboarding-overview':'onboarding-'+n,url:location.href},location.origin);
 }
 if(params.get('memberPreview')==='guest'){try{sessionStorage.setItem('commerce101-demo-member','guest')}catch{}params.delete('memberPreview');const clean=new URL(location.href);clean.searchParams.delete('memberPreview');history.replaceState(history.state,'',clean)}
 window.addEventListener('pageshow',paidMemberGuard);document.addEventListener('visibilitychange',()=>{if(!document.hidden)paidMemberGuard()});

@@ -46,3 +46,5 @@ h2{font-size:20px}h3{margin-top:20px}.rule{padding:12px 0}.intro{margin:8px 0 16
 .prototype-space{position:relative;margin:0 auto;width:402px;height:874px}
 .prototype-canvas{position:absolute;left:0;top:0;width:402px;height:874px;transform:scale(var(--preview-scale,0));transform-origin:top left;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 3px 18px #26312612}
 #prototype{display:block;width:402px;max-width:none;height:874px;min-height:874px;margin:0;border:0;flex:none;background:#fff}
+
+#directory .directory-section{margin:3px 0 6px 10px;border-left:1px solid #e4dfd2;padding-left:8px}#directory .directory-section>summary{font-size:12px;font-weight:500;color:#82745c;padding:6px 4px}#directory .directory-section .state-link{padding-left:12px}

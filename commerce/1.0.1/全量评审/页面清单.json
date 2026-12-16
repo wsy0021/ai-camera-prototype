@@ -1,192 +1,338 @@
 [
   {
     "module": "新人流程",
+    "section": "自然量流程",
     "state": "onboarding-overview",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=0"
+    "title": "核心功能总览",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=0&channel=organic",
+    "level": "用户要求动态瀑布流／原型待视觉评审"
   },
   {
     "module": "新人流程",
+    "section": "自然量流程",
     "state": "onboarding-1",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=1"
+    "title": "视频带货介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=1&channel=organic",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "新人流程",
+    "section": "自然量流程",
     "state": "onboarding-2",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=2"
+    "title": "剧情带货介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=2&channel=organic",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "新人流程",
+    "section": "自然量流程",
     "state": "onboarding-3",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=3"
+    "title": "爆款视频复刻介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=3&channel=organic",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "新人流程",
+    "section": "自然量流程",
     "state": "onboarding-4",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=4"
+    "title": "数字人口播介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=4&channel=organic",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "新人流程",
+    "section": "非自然量流程",
     "state": "onboarding-paid-channel",
-    "prototype": "../版本1.0.1/新人流程/index.html?page=0&channel=paid&memberPreview=guest"
+    "title": "核心功能总览",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=0&channel=paid&memberPreview=guest",
+    "level": "用户要求／原型待评审"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "新人流程",
+    "section": "非自然量流程",
+    "state": "onboarding-paid-1",
+    "title": "视频带货介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=1&channel=paid&memberPreview=guest",
+    "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "新人流程",
+    "section": "非自然量流程",
+    "state": "onboarding-paid-2",
+    "title": "剧情带货介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=2&channel=paid&memberPreview=guest",
+    "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "新人流程",
+    "section": "非自然量流程",
+    "state": "onboarding-paid-3",
+    "title": "爆款视频复刻介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=3&channel=paid&memberPreview=guest",
+    "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "新人流程",
+    "section": "非自然量流程",
+    "state": "onboarding-paid-4",
+    "title": "数字人口播介绍",
+    "prototype": "../版本1.0.1/新人流程/index.html?page=4&channel=paid&memberPreview=guest",
+    "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "订阅页",
+    "section": "非会员 / 首购",
     "state": "subscription-first",
-    "prototype": "../版本1.0.1/订阅/index.html?page=full"
+    "title": "首次订阅",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "非会员 / 非首购",
     "state": "subscription-regular",
-    "prototype": "../版本1.0.1/订阅/index.html?page=full&offer=regular"
+    "title": "非首购订阅",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&offer=regular",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "会员权益",
     "state": "subscription-rights",
-    "prototype": "../版本1.0.1/订阅/index.html?page=rights"
+    "title": "会员权益概览与对比",
+    "prototype": "../版本1.0.1/订阅/index.html?page=rights",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "会员",
     "state": "subscription-active",
-    "prototype": "../版本1.0.1/订阅/index.html?page=full&mode=active"
+    "title": "订阅页 · 已开通会员",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&mode=active",
+    "level": "用户要求／原型待评审"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "非会员 / 首购",
     "state": "subscription-paid-channel",
-    "prototype": "../版本1.0.1/订阅/paid.html?channel=paid&source=new&memberPreview=guest"
+    "title": "非自然量订阅页",
+    "prototype": "../版本1.0.1/订阅/paid.html?channel=paid&source=new&memberPreview=guest",
+    "level": "用户要求／原型文案与视觉待评审"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "会员权益",
     "state": "subscription-benefits",
-    "prototype": "../版本1.0.1/订阅/benefits.html"
+    "title": "会员权益详情 · 全部功能",
+    "prototype": "../版本1.0.1/订阅/benefits.html",
+    "level": "用户要求／模型名称已确认／详情文案与视觉待评审"
   },
   {
-    "module": "订阅页与购买资格",
+    "module": "订阅页",
+    "section": "会员权益",
     "state": "subscription-benefits-models",
-    "prototype": "../版本1.0.1/订阅/benefits.html?section=models"
+    "title": "会员权益详情 · 创作模型",
+    "prototype": "../版本1.0.1/订阅/benefits.html?section=models",
+    "level": "用户要求／模型名称已确认／详情文案与视觉待评审"
   },
   {
-    "module": "购买与支付状态",
-    "state": "purchase-ready",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=ready"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-paying",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=paying"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-cancelled",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=cancelled"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-failed",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=failed"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-unknown",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=unknown"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-granting",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=granting"
-  },
-  {
-    "module": "购买与支付状态",
-    "state": "purchase-success",
-    "prototype": "../版本1.0.1/订阅/payment.html?state=success"
+    "module": "订阅页",
+    "section": "会员权益",
+    "state": "subscription-purchase-notice",
+    "title": "购买须知",
+    "prototype": "../版本1.0.1/订阅/purchase-notice.html",
+    "level": "用户要求新增；原型文案"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-bind",
-    "prototype": "../版本1.0.1/订阅/flow.html?state=bind"
+    "title": "未绑定：开通成功",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bind",
+    "level": "用户确认布局／绑定交互提案"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-resume",
-    "prototype": "../版本1.0.1/订阅/flow.html?state=resume"
+    "title": "生成时继续绑定",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=resume",
+    "level": "用户确认布局／绑定交互提案"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-bound",
-    "prototype": "../版本1.0.1/订阅/flow.html?state=bound"
+    "title": "已绑定：开通成功",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bound",
+    "level": "用户确认布局／绑定交互提案"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-conflict",
-    "prototype": "../版本1.0.1/订阅/flow.html?state=conflict"
+    "title": "账号归属冲突",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=conflict",
+    "level": "用户确认布局／绑定交互提案"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-creation",
-    "prototype": "../版本1.0.1/订阅/flow.html?state=bind&source=creation"
+    "title": "创作中开通后返回",
+    "prototype": "../版本1.0.1/订阅/flow.html?state=bind&source=creation",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "购买后手机号绑定",
+    "section": "",
     "state": "binding-generation-gate",
-    "prototype": "../新版功能原型/带货模板与制作_v0.1.html?function=image-video&stage=product&bindingPreview=gate"
+    "title": "生成前绑定拦截",
+    "prototype": "../新版功能原型/带货模板与制作_v0.1.html?function=image-video&stage=product&bindingPreview=gate",
+    "level": "用户确认规则／原型待评审"
   },
   {
     "module": "充值中心",
+    "section": "非会员",
     "state": "membership-guest",
-    "prototype": "../版本1.0.1/订阅/member.html?mode=guest"
+    "title": "充值中心 · 非会员",
+    "prototype": "../版本1.0.1/订阅/member.html?mode=guest",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "充值中心",
+    "section": "会员",
     "state": "membership-active",
-    "prototype": "../版本1.0.1/订阅/member.html"
+    "title": "充值中心 · 有效会员",
+    "prototype": "../版本1.0.1/订阅/member.html?mode=active",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
-    "module": "充值中心",
+    "module": "会员与充值入口",
+    "section": "发现页",
     "state": "membership-discover-entry",
-    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=discover"
+    "title": "发现页 · 会员与充值入口",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=discover",
+    "level": "用户要求／原型待评审"
   },
   {
-    "module": "充值中心",
+    "module": "会员与充值入口",
+    "section": "带货页",
     "state": "membership-selling-entry",
-    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=templates"
+    "title": "带货页 · 会员与充值入口",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=templates",
+    "level": "用户要求／原型待评审"
   },
   {
-    "module": "充值中心",
+    "module": "会员与充值入口",
+    "section": "我的页面 / 非会员",
     "state": "membership-my-guest",
-    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=guest"
+    "title": "我的页 · 非会员面板",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=guest",
+    "level": "用户阶段暂定／原型待整体验收"
   },
   {
-    "module": "充值中心",
+    "module": "会员与充值入口",
+    "section": "我的页面 / 会员",
     "state": "membership-my-active",
-    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=active"
+    "title": "我的页 · 已开通会员面板",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=me&memberPreview=active",
+    "level": "用户阶段暂定／原型待整体验收"
+  },
+  {
+    "module": "会员与充值入口",
+    "section": "生成对话页",
+    "state": "membership-creation-entry",
+    "title": "生成对话页 · 会员与积分入口",
+    "prototype": "../新版功能原型/带货创作助手_v0.1.html?entryReview=1",
+    "level": "用户确认；原型演示"
+  },
+  {
+    "module": "会员与充值入口",
+    "section": "带货页",
+    "state": "membership-selling-ready-guest",
+    "title": "非会员 · 已填好，点击发送",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=templates&sellingReady=guest",
+    "level": "原型演示；按用户要求预填内容"
+  },
+  {
+    "module": "会员与充值入口",
+    "section": "带货页",
+    "state": "membership-selling-ready-active",
+    "title": "会员 · 已填好，点击发送",
+    "prototype": "../新版功能原型/首页功能探索_v0.1.html?tab=templates&sellingReady=active",
+    "level": "原型演示；按用户要求预填内容"
   },
   {
     "module": "积分充值与不足弹窗",
+    "section": "",
     "state": "credits-center",
-    "prototype": "../版本1.0.1/订阅/member.html"
+    "title": "充值中心主动充值",
+    "prototype": "../版本1.0.1/订阅/member.html",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "积分充值与不足弹窗",
+    "section": "",
     "state": "credits-creation",
-    "prototype": "../版本1.0.1/订阅/recharge.html"
+    "title": "生成前积分检查",
+    "prototype": "../版本1.0.1/订阅/recharge.html",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "积分充值与不足弹窗",
+    "section": "",
     "state": "credits-sheet",
-    "prototype": "../版本1.0.1/订阅/recharge.html?open=1"
+    "title": "积分不足充值弹窗",
+    "prototype": "../版本1.0.1/订阅/recharge.html?open=1",
+    "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "section": "",
+    "state": "credits-generation-cost",
+    "title": "制作页生成按钮 · 预计积分",
+    "prototype": "../新版功能原型/带货模板与制作_v0.1.html?stage=product&id=c-skin",
+    "level": "用户要求／原型演示报价待业务确认"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "section": "",
+    "state": "credits-rules",
+    "title": "积分规则",
+    "prototype": "../版本1.0.1/订阅/credit-rules.html",
+    "level": "用户要求准备内容；规则草案"
+  },
+  {
+    "module": "积分充值与不足弹窗",
+    "section": "",
+    "state": "credits-usage",
+    "title": "创作用量说明 · 全部15项功能",
+    "prototype": "../版本1.0.1/订阅/credit-usage.html",
+    "level": "用户要求准备内容；规则草案"
   },
   {
     "module": "积分历史",
+    "section": "",
     "state": "history-all",
-    "prototype": "../版本1.0.1/订阅/member.html?page=ledger"
+    "title": "全部积分记录",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "积分历史",
+    "section": "",
     "state": "history-spend",
-    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=spend"
+    "title": "消耗记录",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=spend",
+    "level": "用户确认规则／原型待整体验收"
   },
   {
     "module": "积分历史",
+    "section": "",
     "state": "history-gain",
-    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=gain"
+    "title": "获取记录",
+    "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=gain",
+    "level": "用户确认规则／原型待整体验收"
   }
 ]

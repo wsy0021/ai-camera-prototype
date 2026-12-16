@@ -29,3 +29,6 @@
 
 /* 概览保持紧凑，完整说明进入二级权益页。 */
 .benefits-link{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 0 3px 8px;border:0;background:none;font:inherit;font-size:11px;font-weight:500;color:#9b7a43;white-space:nowrap}.benefits-link span{font-size:17px;line-height:1}.benefit-tile{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit}.benefit-tile:active{opacity:.65}.rights-grid .benefit-tile:focus-visible{outline:2px solid #b18b48;outline-offset:5px;border-radius:5px}
+
+/* 概览与对比共用一个权益模块，表格直接承接六项概览。 */
+.rights-module-card{border:1px solid #eee5d6;border-radius:16px;overflow:hidden;background:#fffdf9;box-shadow:0 3px 10px #86652c04}.rights-module-card .rights-overview-card{border:0;border-radius:0;box-shadow:none}.rights-module-card .rights-difference{margin-top:0}.rights-module-card .rights-table-card{border:0;border-top:1px solid #eee5d6;border-radius:0}
