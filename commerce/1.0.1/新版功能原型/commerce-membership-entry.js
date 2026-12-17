@@ -2,7 +2,7 @@
 (()=>{
  const baseHeader=header,baseRender=render;
  const crown='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5 4 4-6 4 6 5-4-2 13H5L3 6Z"/><path d="M6 16h12"/></svg>';
- const coin='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>';
+ const coin='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M8 15.5v-7l4 4 4-4v7"/></svg>';
  function accessMarkup(){
   let state='guest';try{const stored=sessionStorage.getItem('commerce101-demo-member');if(['active','returning','expired'].includes(stored))state=stored==='expired'?'returning':stored}catch{}
   let extra=0;try{const stored=Number(sessionStorage.getItem('commerce101-demo-credit-extra-'+state));if(Number.isSafeInteger(stored)&&stored>=0)extra=stored}catch{}
