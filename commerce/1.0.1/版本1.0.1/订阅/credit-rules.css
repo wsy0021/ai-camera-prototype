@@ -21,3 +21,11 @@
 .usage-content .rate-table tbody tr:last-child th,.usage-content .rate-table tbody tr:last-child td{border-bottom:0}
 
 .usage-content{padding:20px 22px 32px}.usage-content .usage-intro{margin:0 0 24px;padding:14px 16px}.usage-content .rate-footnote{margin:24px 0 0}.usage-content .rate-card{margin:16px 0 24px}.usage-content .rate-card>header{padding:14px 16px 12px}.usage-content .rate-table th:first-child{padding-left:16px}.usage-content .rate-note{padding-left:16px;padding-right:16px}@media(min-width:420px){.usage-content{padding-left:26px;padding-right:26px}}
+
+/* 图片与特效沿用视频区的独立细框卡片与间距。 */
+.usage-content .photo-rate-list{margin-top:16px;border:0;border-radius:0;background:transparent;overflow:visible}
+.usage-content .photo-rate-list>.photo-rate{min-height:72px;padding:14px 16px;margin:0 0 24px;border:1px solid #e7e1d7;border-radius:12px;background:transparent;gap:12px}
+.usage-content .photo-rate-list>.photo-rate:last-child{margin-bottom:0}
+.usage-content .photo-rate h3{font-size:14px;line-height:1.5;font-weight:600;color:#433722;margin:0 0 3px}
+.usage-content .photo-rate span{font-size:10px;color:#9a9286;line-height:1.5}
+.usage-content .photo-rate>b{font-size:12px;font-weight:600;color:#9a6c29;white-space:nowrap;font-variant-numeric:tabular-nums}
