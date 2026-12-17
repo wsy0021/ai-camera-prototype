@@ -1,5 +1,5 @@
 /* Show a hint of the next item so all capabilities remain discoverable. */
-.feature-hero .function-tabs{display:flex;left:20px;right:0;gap:8px;padding:3px 20px 3px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.feature-hero .function-tabs{display:flex;left:20px;right:0;gap:8px;padding:3px calc(100% - 78px) 3px 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .feature-hero .function-tabs::-webkit-scrollbar{display:none}
 .feature-hero .function-tabs button,.single .feature-hero .function-tabs button{flex:0 0 calc((100vw - 78px)/4.25);width:auto;min-width:72px;max-width:92px;height:67px;scroll-snap-align:start;padding:8px 3px}
 .feature-hero .function-tabs button span{font-size:10px;letter-spacing:0;white-space:nowrap}
