@@ -1,0 +1,47 @@
+/* 参考余额横幅、白色充值面板及底部固定行动区，沿用浅金/黄色主色。 */
+.phone.recharge-view{background:linear-gradient(135deg,#fff5cd,#faf9f0 45%,#f6f7f2)}
+.recharge-view .content{padding:16px 20px 0;min-height:0;display:flex;flex-direction:column}
+.balance-banner{position:relative;isolation:isolate;flex-shrink:0;min-height:144px;padding:20px 19px 25px;border:1px solid #ead086;border-radius:24px 24px 0 0;background:linear-gradient(115deg,#ffe799,#f5d570 66%,#f9e5a6);color:#715526;overflow:hidden}
+.balance-banner:after{content:"";position:absolute;right:-32px;top:-62px;width:210px;height:210px;border:1px solid #fff7d480;border-radius:50%;z-index:-1}
+.balance-copy{position:relative;z-index:1}.balance-banner h3{margin:0;font-size:15px;font-weight:600}
+.balance-banner .balance-total{margin:9px 0 0;font-size:39px;line-height:1.15;letter-spacing:-1px;color:#634d20;font-weight:700}
+.balance-banner .balance-total>span{display:block;margin:6px 0 0;color:#907238;font-size:10px;letter-spacing:0;font-weight:400}
+.balance-banner #ledger{position:absolute;top:14px;right:16px;font-size:10px;color:#886b31;z-index:2;padding:6px 0}
+.balance-art{position:absolute;width:115px;height:115px;right:11px;bottom:-4px;transform:rotate(-12deg);pointer-events:none}.balance-art svg{display:block;width:100%;height:100%}
+.recharge-view .credit-panel{position:relative;flex:1;flex-shrink:0;margin:-12px -20px 0;padding:22px 20px 24px;border:0;border-radius:23px 23px 0 0;background:#fff;box-shadow:0 -3px 12px #a6872f06;z-index:2}
+.recharge-options .recharge-heading{margin:0 0 18px;text-align:center}.recharge-options .recharge-heading h3{margin:0;font-size:17px;color:#343a2d;font-weight:600}
+.recharge-options .packs{gap:12px 10px}
+.recharge-options .pack{position:relative;min-height:102px;border:1.5px solid transparent;border-radius:14px;background:#f7f8f3;padding:18px 3px 12px;color:#4f5746;transition:background-color .15s,border-color .15s}
+.recharge-options .pack strong{font-size:23px;font-weight:650;line-height:28px;letter-spacing:-.5px}
+.recharge-options .pack strong small{display:inline;margin:0 0 0 2px;font-size:9px;font-weight:400;letter-spacing:0}
+.recharge-options .pack>span{display:block;font-size:13px;margin-top:6px;color:#8d927f}
+.recharge-options .pack em{font-size:9px;line-height:14px;min-height:14px;color:#9b7c37;margin:5px 0 0}
+.recharge-options .pack.selected{background:#fff1b5;border:1.5px solid #cba43d;box-shadow:none}
+.recharge-options .pack.selected strong{color:#76591d}.recharge-options .pack.selected>span{color:#967231}
+.recharge-validity{margin:14px 0 0;font-size:10px;line-height:17px;color:#9da18f;text-align:center}
+.recharge-view .bottom{padding:14px 20px 10px;background:#fff;margin:0;text-align:center;flex-shrink:0}
+.recharge-actions .primary{min-height:52px;border-radius:28px;background:#ffd329;color:#3b3017;font-weight:650;font-size:16px}
+.recharge-agreement{display:flex;justify-content:center;align-items:flex-start;gap:5px;margin-top:12px;color:#9b9f90;font-size:9px;line-height:17px}
+.recharge-agreement input{accent-color:#b18b2e;width:12px;height:12px;margin:2px 0 0;flex-shrink:0}
+.recharge-agreement button{font-size:9px;padding:0;border:0;background:none;color:#90773e;line-height:17px}
+.recharge-view .bottom .home{margin-top:14px}
+@media(max-height:740px){.recharge-view .content{padding-top:8px}.balance-banner{min-height:125px;padding-top:16px;padding-bottom:23px}.balance-art{width:100px;height:100px}.balance-banner .balance-total{font-size:35px}.recharge-view .credit-panel{padding-top:18px;padding-bottom:15px}.recharge-options .recharge-heading{margin-bottom:13px}.recharge-options .packs{gap:9px}.recharge-options .pack{min-height:90px;padding-top:12px;padding-bottom:9px}.recharge-view .bottom{padding-top:10px}.recharge-validity{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.recharge-options .pack{transition:none}}
+
+/* 充值为主，余额降为单行辅助信息。 */
+.recharge-view .balance-banner{min-height:54px;padding:13px 15px;border-radius:14px;background:#fff9e8;border-color:#eee3bf;display:flex;align-items:center;justify-content:space-between}
+.balance-banner:after,.balance-banner .balance-art{display:none}
+.balance-banner .balance-copy{display:flex;align-items:baseline;gap:8px}
+.balance-banner h3{font-size:12px;font-weight:400;color:#92927f}
+.balance-banner .balance-total{display:flex;align-items:baseline;gap:4px;margin:0;font-size:16px;line-height:24px;letter-spacing:0;font-weight:600;color:#82703e}
+.balance-banner .balance-total>span{display:inline;margin:0;font-size:10px;color:#9b9d8c}
+.balance-banner #ledger{position:static;font-size:10px;color:#a09b87}
+.recharge-view .credit-panel{margin:12px -20px 0;padding-top:24px;border-radius:22px 22px 0 0}
+.recharge-options .recharge-heading{text-align:left;margin:0 0 20px}
+.recharge-options .recharge-heading h3{font-size:20px;font-weight:650;color:#31362c}
+.recharge-options .pack strong{font-size:26px}
+.recharge-options .pack>span{font-size:14px}
+@media(max-height:740px){.recharge-view .balance-banner{min-height:50px;padding:11px 15px}.recharge-view .credit-panel{padding-top:20px}.recharge-options .recharge-heading{margin-bottom:16px}}
+
+/* Guest invitation uses the same identity/value/benefits/action hierarchy as Me. */
+.recharge-view .membership-invite{margin-bottom:16px}

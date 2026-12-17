@@ -33,7 +33,7 @@ const reviewParams=new URLSearchParams(location.search);
 if(['guest','active'].includes(reviewParams.get('sellingReady'))){
  const identity=reviewParams.get('sellingReady');
  try{sessionStorage.setItem('commerce101-demo-member',identity);if(identity==='active')sessionStorage.setItem('commerce101-demo-binding','bound')}catch{}
- agentMode='selling';agentText='突出包装细节，拍一条自然光商品展示视频。';agentImage='../assets/commerce/skin.jpg';
+ agentMode='selling';agentText='突出包装细节，拍一条自然光商品展示视频。';agentImage='../assets/commerce/skincare.jpg';
  const clean=new URL(location.href);clean.searchParams.delete('sellingReady');history.replaceState(history.state,'',clean);
 }
 if(tab==='templates')render();

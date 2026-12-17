@@ -334,5 +334,2613 @@
     "title": "获取记录",
     "prototype": "../版本1.0.1/订阅/member.html?page=ledger&filter=gain",
     "level": "用户确认规则／原型待整体验收"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create",
+    "title": "创作一级入口",
+    "prototype": "查看.html?state=nav-create",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-discover",
+    "title": "发现一级入口",
+    "prototype": "查看.html?state=nav-discover",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-templates",
+    "title": "带货一级入口",
+    "prototype": "查看.html?state=nav-templates",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-functions",
+    "title": "热门工具悬浮目录入口",
+    "prototype": "查看.html?state=nav-functions",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-me",
+    "title": "我的一级入口",
+    "prototype": "查看.html?state=nav-me",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-float",
+    "title": "底部固定创作入口",
+    "prototype": "查看.html?state=nav-float",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-legacy-ideas",
+    "title": "旧创意馆链接兼容",
+    "prototype": "查看.html?state=nav-legacy-ideas",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-empty",
+    "title": "AI创作 · 带货 · 初始页",
+    "prototype": "查看.html?state=nav-create-selling-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-image",
+    "title": "AI创作 · 带货 · 已上传照片",
+    "prototype": "查看.html?state=nav-create-selling-image",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-text",
+    "title": "AI创作 · 带货 · 仅输入文字",
+    "prototype": "查看.html?state=nav-create-selling-text",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-ready",
+    "title": "AI创作 · 带货 · 素材与描述齐备",
+    "prototype": "查看.html?state=nav-create-selling-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-missing",
+    "title": "AI创作 · 带货 · 待补照片",
+    "prototype": "查看.html?state=nav-create-selling-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-config",
+    "title": "AI创作 · 带货 · 视频设置展开",
+    "prototype": "查看.html?state=nav-create-selling-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-running",
+    "title": "AI创作 · 带货 · 生成中",
+    "prototype": "查看.html?state=nav-create-selling-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-done",
+    "title": "AI创作 · 带货 · 生成成功",
+    "prototype": "查看.html?state=nav-create-selling-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-selling-failed",
+    "title": "AI创作 · 带货 · 生成失败",
+    "prototype": "查看.html?state=nav-create-selling-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-empty",
+    "title": "AI创作 · 灵感 · 初始页",
+    "prototype": "查看.html?state=nav-create-inspiration-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-image",
+    "title": "AI创作 · 灵感 · 已上传照片",
+    "prototype": "查看.html?state=nav-create-inspiration-image",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-text",
+    "title": "AI创作 · 灵感 · 仅输入文字",
+    "prototype": "查看.html?state=nav-create-inspiration-text",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-ready",
+    "title": "AI创作 · 灵感 · 素材与描述齐备",
+    "prototype": "查看.html?state=nav-create-inspiration-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-missing",
+    "title": "AI创作 · 灵感 · 待补照片",
+    "prototype": "查看.html?state=nav-create-inspiration-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-config",
+    "title": "AI创作 · 灵感 · 视频设置展开",
+    "prototype": "查看.html?state=nav-create-inspiration-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-running",
+    "title": "AI创作 · 灵感 · 生成中",
+    "prototype": "查看.html?state=nav-create-inspiration-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-done",
+    "title": "AI创作 · 灵感 · 生成成功",
+    "prototype": "查看.html?state=nav-create-inspiration-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-failed",
+    "title": "AI创作 · 灵感 · 生成失败",
+    "prototype": "查看.html?state=nav-create-inspiration-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-store",
+    "title": "AI创作 · 灵感 · 探店视频",
+    "prototype": "查看.html?state=nav-create-inspiration-store",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration-talk",
+    "title": "AI创作 · 灵感 · 数字人口播",
+    "prototype": "查看.html?state=nav-create-inspiration-talk",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "全局导航与悬浮创作",
+    "section": "",
+    "state": "nav-create-inspiration",
+    "title": "创作 · 灵感模板",
+    "prototype": "查看.html?state=nav-create-inspiration",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "发现推荐",
+    "section": "",
+    "state": "discover-collapsed",
+    "title": "技能入口收起",
+    "prototype": "查看.html?state=discover-collapsed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "发现推荐",
+    "section": "",
+    "state": "discover-expanded",
+    "title": "展开更多工具",
+    "prototype": "查看.html?state=discover-expanded",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "发现推荐",
+    "section": "",
+    "state": "discover-cases",
+    "title": "灵感精选与推荐模板",
+    "prototype": "查看.html?state=discover-cases",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "发现推荐",
+    "section": "",
+    "state": "discover-sticky",
+    "title": "主功能单行吸顶",
+    "prototype": "查看.html?state=discover-sticky",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-selling",
+    "title": "视频带货功能入口",
+    "prototype": "查看.html?state=catalog-entry-selling",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-drama",
+    "title": "剧情带货功能入口",
+    "prototype": "查看.html?state=catalog-entry-drama",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-categories",
+    "title": "分类横滑与全部分类",
+    "prototype": "查看.html?state=catalog-categories",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-recommend",
+    "title": "推荐分类",
+    "prototype": "查看.html?state=catalog-category-recommend",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-selling",
+    "title": "视频带货分类",
+    "prototype": "查看.html?state=catalog-category-selling",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-drama",
+    "title": "剧情带货分类",
+    "prototype": "查看.html?state=catalog-category-drama",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-store",
+    "title": "探店视频分类",
+    "prototype": "查看.html?state=catalog-category-store",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-montage",
+    "title": "创意混剪分类",
+    "prototype": "查看.html?state=catalog-category-montage",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-detail",
+    "title": "电商详图分类",
+    "prototype": "查看.html?state=catalog-category-detail",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-short",
+    "title": "AI短剧分类",
+    "prototype": "查看.html?state=catalog-category-short",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-novel",
+    "title": "小说推文分类",
+    "prototype": "查看.html?state=catalog-category-novel",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-text-video",
+    "title": "文生视频分类",
+    "prototype": "查看.html?state=catalog-category-text-video",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-image-video",
+    "title": "图生视频分类",
+    "prototype": "查看.html?state=catalog-category-image-video",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-fun",
+    "title": "趣味视频分类",
+    "prototype": "查看.html?state=catalog-category-fun",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-dance",
+    "title": "唱歌跳舞分类",
+    "prototype": "查看.html?state=catalog-category-dance",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-portrait",
+    "title": "写真大片分类",
+    "prototype": "查看.html?state=catalog-category-portrait",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-category-idphoto",
+    "title": "证件照分类",
+    "prototype": "查看.html?state=catalog-category-idphoto",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-text",
+    "title": "快捷创作 · 仅填写文字",
+    "prototype": "查看.html?state=catalog-entry-text",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-image",
+    "title": "快捷创作 · 仅上传图片",
+    "prototype": "查看.html?state=catalog-entry-image",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-ready",
+    "title": "快捷创作 · 图文齐备",
+    "prototype": "查看.html?state=catalog-entry-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-settings",
+    "title": "快捷创作 · 视频设置",
+    "prototype": "查看.html?state=catalog-entry-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "带货模板浏览",
+    "section": "",
+    "state": "catalog-entry-image-error",
+    "title": "快捷创作 · 图片读取失败",
+    "prototype": "查看.html?state=catalog-entry-image-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "热门工具目录",
+    "section": "",
+    "state": "tools-directory",
+    "title": "功能分组与图文入口",
+    "prototype": "查看.html?state=tools-directory",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-discover-normal",
+    "title": "发现 · 正常",
+    "prototype": "查看.html?state=load-discover-normal",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-discover-loading",
+    "title": "发现 · 加载中",
+    "prototype": "查看.html?state=load-discover-loading",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-discover-error",
+    "title": "发现 · 加载失败",
+    "prototype": "查看.html?state=load-discover-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-discover-empty",
+    "title": "发现 · 空态",
+    "prototype": "查看.html?state=load-discover-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-templates-normal",
+    "title": "带货 · 正常",
+    "prototype": "查看.html?state=load-templates-normal",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-templates-loading",
+    "title": "带货 · 加载中",
+    "prototype": "查看.html?state=load-templates-loading",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-templates-error",
+    "title": "带货 · 加载失败",
+    "prototype": "查看.html?state=load-templates-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-templates-empty",
+    "title": "带货 · 空态",
+    "prototype": "查看.html?state=load-templates-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-functions-normal",
+    "title": "热门工具 · 正常",
+    "prototype": "查看.html?state=load-functions-normal",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-functions-loading",
+    "title": "热门工具 · 加载中",
+    "prototype": "查看.html?state=load-functions-loading",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-functions-error",
+    "title": "热门工具 · 加载失败",
+    "prototype": "查看.html?state=load-functions-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-me-normal",
+    "title": "我的 · 正常",
+    "prototype": "查看.html?state=load-me-normal",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-me-loading",
+    "title": "我的 · 加载中",
+    "prototype": "查看.html?state=load-me-loading",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-me-error",
+    "title": "我的 · 加载失败",
+    "prototype": "查看.html?state=load-me-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-me-empty",
+    "title": "我的 · 空态",
+    "prototype": "查看.html?state=load-me-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "页面内容加载与刷新",
+    "section": "",
+    "state": "load-refresh-failed",
+    "title": "刷新失败保留旧内容",
+    "prototype": "查看.html?state=load-refresh-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-skin",
+    "title": "一瓶精华的晨间出场",
+    "prototype": "查看.html?state=detail-c-skin",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-coffee",
+    "title": "打工人的第一杯咖啡",
+    "prototype": "查看.html?state=detail-c-coffee",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-perfume",
+    "title": "把香气拍成一段故事",
+    "prototype": "查看.html?state=detail-c-perfume",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-shoe",
+    "title": "出门前的最后一秒",
+    "prototype": "查看.html?state=detail-c-shoe",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-chair",
+    "title": "一把椅子的居家时光",
+    "prototype": "查看.html?state=detail-c-chair",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-beauty",
+    "title": "化妆包里有什么",
+    "prototype": "查看.html?state=detail-c-beauty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-tea",
+    "title": "藏在街角的一杯茶",
+    "prototype": "查看.html?state=detail-c-tea",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-bag",
+    "title": "通勤包的收纳秘密",
+    "prototype": "查看.html?state=detail-c-bag",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-short",
+    "title": "下班后的便利店",
+    "prototype": "查看.html?state=detail-c-short",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-novel",
+    "title": "重逢在雨夜",
+    "prototype": "查看.html?state=detail-c-novel",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-text",
+    "title": "写一句话，拍一段日常",
+    "prototype": "查看.html?state=detail-c-text",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-image",
+    "title": "让静物有了镜头感",
+    "prototype": "查看.html?state=detail-c-image",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-fun",
+    "title": "今天的主角是咖啡",
+    "prototype": "查看.html?state=detail-c-fun",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-dance",
+    "title": "让照片跟上节拍",
+    "prototype": "查看.html?state=detail-c-dance",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-portrait",
+    "title": "周末的光",
+    "prototype": "查看.html?state=detail-c-portrait",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-c-id",
+    "title": "新的开始",
+    "prototype": "查看.html?state=detail-c-id",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-info",
+    "title": "展开模板说明",
+    "prototype": "查看.html?state=detail-info",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "素材模板详情",
+    "section": "",
+    "state": "detail-favorite",
+    "title": "收藏与取消收藏",
+    "prototype": "查看.html?state=detail-favorite",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-selling-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-selling-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-selling-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-selling-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-selling-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频带货制作",
+    "section": "",
+    "state": "make-selling-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-selling-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-drama-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-drama-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-drama-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-drama-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-drama-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货制作",
+    "section": "",
+    "state": "make-drama-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-drama-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-id-photo-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-id-photo-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-id-photo-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-id-photo-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-id-photo-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "证件照制作",
+    "section": "",
+    "state": "make-id-photo-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-id-photo-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-ai-makeover-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-ai-makeover-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-ai-makeover-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-ai-makeover-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-ai-makeover-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-mode-overall",
+    "title": "整体形象分析模板",
+    "prototype": "查看.html?state=make-ai-makeover-mode-overall",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-mode-hair",
+    "title": "发型建议分析模板",
+    "prototype": "查看.html?state=make-ai-makeover-mode-hair",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-mode-makeup",
+    "title": "妆容建议分析模板",
+    "prototype": "查看.html?state=make-ai-makeover-mode-makeup",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI形象改造制作",
+    "section": "",
+    "state": "make-ai-makeover-mode-outfit",
+    "title": "穿搭建议分析模板",
+    "prototype": "查看.html?state=make-ai-makeover-mode-outfit",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-fashion-shoot-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-fashion-shoot-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-fashion-shoot-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-fashion-shoot-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-fashion-shoot-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-fashion-shoot-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-models",
+    "title": "选择商拍模特",
+    "prototype": "查看.html?state=make-fashion-shoot-models",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-templates",
+    "title": "热门商拍模板",
+    "prototype": "查看.html?state=make-fashion-shoot-templates",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-model-only",
+    "title": "已选模特，待上传服装图",
+    "prototype": "查看.html?state=make-fashion-shoot-model-only",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "服装商拍制作",
+    "section": "",
+    "state": "make-fashion-shoot-applied",
+    "title": "商拍模板已带入，待上传服装图",
+    "prototype": "查看.html?state=make-fashion-shoot-applied",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-emotional-talk-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-emotional-talk-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-emotional-talk-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-emotional-talk-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-emotional-talk-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "数字人口播制作",
+    "section": "",
+    "state": "make-emotional-talk-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-emotional-talk-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-video-remake-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-video-remake-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-video-remake-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-video-remake-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-video-remake-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-video-remake-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-reference",
+    "title": "已上传参考视频",
+    "prototype": "查看.html?state=make-video-remake-reference",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-extra",
+    "title": "用户自定义补充要求",
+    "prototype": "查看.html?state=make-video-remake-extra",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-unavailable",
+    "title": "参考视频失效",
+    "prototype": "查看.html?state=make-video-remake-unavailable",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-reference-only",
+    "title": "仅参考视频，待上传商品图",
+    "prototype": "查看.html?state=make-video-remake-reference-only",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-product-only",
+    "title": "仅商品图，待上传参考视频",
+    "prototype": "查看.html?state=make-video-remake-product-only",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-preview",
+    "title": "参考视频播放预览",
+    "prototype": "查看.html?state=make-video-remake-preview",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频复刻制作",
+    "section": "",
+    "state": "make-video-remake-extra-empty",
+    "title": "补充要求展开 · 空白",
+    "prototype": "查看.html?state=make-video-remake-extra-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-store-video-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-store-video-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-store-video-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-store-video-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-store-video-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "探店视频制作",
+    "section": "",
+    "state": "make-store-video-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-store-video-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-text-video-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-text-video-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-text-video-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-text-video-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-text-video-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "文生视频制作",
+    "section": "",
+    "state": "make-text-video-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-text-video-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-product-detail-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-product-detail-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-product-detail-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-product-detail-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-product-detail-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "电商详情页制作",
+    "section": "",
+    "state": "make-product-detail-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-product-detail-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-creative-poster-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-creative-poster-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-creative-poster-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-creative-poster-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-creative-poster-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "创意海报制作",
+    "section": "",
+    "state": "make-creative-poster-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-creative-poster-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-novel-video-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-novel-video-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-novel-video-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-novel-video-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-novel-video-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "小说推文制作",
+    "section": "",
+    "state": "make-novel-video-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-novel-video-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-image-video-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-image-video-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-image-video-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-image-video-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-image-video-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "图生视频制作",
+    "section": "",
+    "state": "make-image-video-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-image-video-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-ai-comic-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-ai-comic-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-ai-comic-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-ai-comic-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-ai-comic-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI漫剧制作",
+    "section": "",
+    "state": "make-ai-comic-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-ai-comic-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-ai-portrait-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-ai-portrait-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-ai-portrait-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-ai-portrait-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-ai-portrait-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真制作",
+    "section": "",
+    "state": "make-ai-portrait-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-ai-portrait-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-photo-edit-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-photo-edit-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-photo-edit-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-photo-edit-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-photo-edit-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑制作",
+    "section": "",
+    "state": "make-photo-edit-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-photo-edit-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-empty",
+    "title": "功能入口 · 空白配置",
+    "prototype": "查看.html?state=make-sing-dance-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-ready",
+    "title": "资料齐备",
+    "prototype": "查看.html?state=make-sing-dance-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-settings",
+    "title": "参数选择",
+    "prototype": "查看.html?state=make-sing-dance-settings",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-running",
+    "title": "生成中",
+    "prototype": "查看.html?state=make-sing-dance-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-failed",
+    "title": "生成失败",
+    "prototype": "查看.html?state=make-sing-dance-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "唱歌跳舞制作",
+    "section": "",
+    "state": "make-sing-dance-done",
+    "title": "生成完成",
+    "prototype": "查看.html?state=make-sing-dance-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-upload",
+    "title": "上传／替换图片",
+    "prototype": "查看.html?state=input-upload",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-remove",
+    "title": "删除图片",
+    "prototype": "查看.html?state=input-remove",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-reading",
+    "title": "图片读取中",
+    "prototype": "查看.html?state=input-reading",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-invalid",
+    "title": "格式、大小及解码失败",
+    "prototype": "查看.html?state=input-invalid",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-text",
+    "title": "视频描述与计数",
+    "prototype": "查看.html?state=input-text",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-copy",
+    "title": "复制描述",
+    "prototype": "查看.html?state=input-copy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-clear",
+    "title": "清空与撤销",
+    "prototype": "查看.html?state=input-clear",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-sample",
+    "title": "示例资料回填",
+    "prototype": "查看.html?state=input-sample",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-ai",
+    "title": "AI优化面板",
+    "prototype": "查看.html?state=input-ai",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-ai-cancel",
+    "title": "取消优化",
+    "prototype": "查看.html?state=input-ai-cancel",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-example-common",
+    "title": "热门示例素材详情",
+    "prototype": "查看.html?state=input-example-common",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-example-remake",
+    "title": "视频复刻示例详情",
+    "prototype": "查看.html?state=input-example-remake",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-example-fashion",
+    "title": "热门商拍模板详情",
+    "prototype": "查看.html?state=input-example-fashion",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-ai-missing",
+    "title": "AI帮写缺少必要资料",
+    "prototype": "查看.html?state=input-ai-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-removed",
+    "title": "删除商品图后的状态",
+    "prototype": "查看.html?state=input-removed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "制作页图片与描述",
+    "section": "",
+    "state": "input-undo",
+    "title": "撤销清空后的状态",
+    "prototype": "查看.html?state=input-undo",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=submit-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-submitting",
+    "title": "提交中与防重复",
+    "prototype": "查看.html?state=submit-submitting",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-submit-failed",
+    "title": "提交失败 · 尚无任务",
+    "prototype": "查看.html?state=submit-submit-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-missing-task",
+    "title": "任务丢失",
+    "prototype": "查看.html?state=submit-missing-task",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-storage",
+    "title": "本机存储读写失败",
+    "prototype": "查看.html?state=submit-storage",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成前的须知与提交",
+    "section": "",
+    "state": "submit-unknown",
+    "title": "结果未知／暂未更新",
+    "prototype": "查看.html?state=submit-unknown",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-play",
+    "title": "视频播放",
+    "prototype": "查看.html?state=results-play",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-play-error",
+    "title": "视频加载失败",
+    "prototype": "查看.html?state=results-play-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-zoom",
+    "title": "图片放大",
+    "prototype": "查看.html?state=results-zoom",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-save",
+    "title": "保存中／保存成功",
+    "prototype": "查看.html?state=results-save",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-save-error",
+    "title": "保存失败",
+    "prototype": "查看.html?state=results-save-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-retry",
+    "title": "失败资料恢复",
+    "prototype": "查看.html?state=results-retry",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-remake",
+    "title": "再制作一个",
+    "prototype": "查看.html?state=results-remake",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-leave",
+    "title": "继续探索与返回",
+    "prototype": "查看.html?state=results-leave",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "生成结果、保存与返回",
+    "section": "",
+    "state": "results-notice",
+    "title": "离页完成／失败提醒",
+    "prototype": "查看.html?state=results-notice",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-empty",
+    "title": "初始／空输入",
+    "prototype": "查看.html?state=chat-general-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-missing",
+    "title": "发送后缺图",
+    "prototype": "查看.html?state=chat-general-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-ready",
+    "title": "图片与文字齐备",
+    "prototype": "查看.html?state=chat-general-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-busy",
+    "title": "准备中",
+    "prototype": "查看.html?state=chat-general-busy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=chat-general-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-running",
+    "title": "会话生成中",
+    "prototype": "查看.html?state=chat-general-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-done",
+    "title": "会话生成完成",
+    "prototype": "查看.html?state=chat-general-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-failed",
+    "title": "会话生成失败",
+    "prototype": "查看.html?state=chat-general-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-config",
+    "title": "会话参数选择",
+    "prototype": "查看.html?state=chat-general-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "自由创作",
+    "section": "",
+    "state": "chat-general-library",
+    "title": "历史右侧栏",
+    "prototype": "查看.html?state=chat-general-library",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-empty",
+    "title": "初始／空输入",
+    "prototype": "查看.html?state=chat-selling-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-missing",
+    "title": "发送后缺图",
+    "prototype": "查看.html?state=chat-selling-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-ready",
+    "title": "图片与文字齐备",
+    "prototype": "查看.html?state=chat-selling-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-busy",
+    "title": "准备中",
+    "prototype": "查看.html?state=chat-selling-busy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=chat-selling-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-running",
+    "title": "会话生成中",
+    "prototype": "查看.html?state=chat-selling-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-done",
+    "title": "会话生成完成",
+    "prototype": "查看.html?state=chat-selling-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-failed",
+    "title": "会话生成失败",
+    "prototype": "查看.html?state=chat-selling-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-config",
+    "title": "会话参数选择",
+    "prototype": "查看.html?state=chat-selling-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "视频卖货对话",
+    "section": "",
+    "state": "chat-selling-library",
+    "title": "历史右侧栏",
+    "prototype": "查看.html?state=chat-selling-library",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-empty",
+    "title": "初始／空输入",
+    "prototype": "查看.html?state=chat-drama-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-missing",
+    "title": "发送后缺图",
+    "prototype": "查看.html?state=chat-drama-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-ready",
+    "title": "图片与文字齐备",
+    "prototype": "查看.html?state=chat-drama-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-busy",
+    "title": "准备中",
+    "prototype": "查看.html?state=chat-drama-busy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=chat-drama-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-running",
+    "title": "会话生成中",
+    "prototype": "查看.html?state=chat-drama-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-done",
+    "title": "会话生成完成",
+    "prototype": "查看.html?state=chat-drama-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-failed",
+    "title": "会话生成失败",
+    "prototype": "查看.html?state=chat-drama-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-config",
+    "title": "会话参数选择",
+    "prototype": "查看.html?state=chat-drama-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "剧情带货对话",
+    "section": "",
+    "state": "chat-drama-library",
+    "title": "历史右侧栏",
+    "prototype": "查看.html?state=chat-drama-library",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-empty",
+    "title": "初始／空输入",
+    "prototype": "查看.html?state=chat-portrait-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-missing",
+    "title": "发送后缺图",
+    "prototype": "查看.html?state=chat-portrait-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-ready",
+    "title": "图片与文字齐备",
+    "prototype": "查看.html?state=chat-portrait-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-busy",
+    "title": "准备中",
+    "prototype": "查看.html?state=chat-portrait-busy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=chat-portrait-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-running",
+    "title": "会话生成中",
+    "prototype": "查看.html?state=chat-portrait-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-done",
+    "title": "会话生成完成",
+    "prototype": "查看.html?state=chat-portrait-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-failed",
+    "title": "会话生成失败",
+    "prototype": "查看.html?state=chat-portrait-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-config",
+    "title": "会话参数选择",
+    "prototype": "查看.html?state=chat-portrait-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "AI写真对话",
+    "section": "",
+    "state": "chat-portrait-library",
+    "title": "历史右侧栏",
+    "prototype": "查看.html?state=chat-portrait-library",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-empty",
+    "title": "初始／空输入",
+    "prototype": "查看.html?state=chat-photoedit-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-missing",
+    "title": "发送后缺图",
+    "prototype": "查看.html?state=chat-photoedit-missing",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-ready",
+    "title": "图片与文字齐备",
+    "prototype": "查看.html?state=chat-photoedit-ready",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-busy",
+    "title": "准备中",
+    "prototype": "查看.html?state=chat-photoedit-busy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-consent",
+    "title": "首次使用须知",
+    "prototype": "查看.html?state=chat-photoedit-consent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-running",
+    "title": "会话生成中",
+    "prototype": "查看.html?state=chat-photoedit-running",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-done",
+    "title": "会话生成完成",
+    "prototype": "查看.html?state=chat-photoedit-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-failed",
+    "title": "会话生成失败",
+    "prototype": "查看.html?state=chat-photoedit-failed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-config",
+    "title": "会话参数选择",
+    "prototype": "查看.html?state=chat-photoedit-config",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "照片编辑对话",
+    "section": "",
+    "state": "chat-photoedit-library",
+    "title": "历史右侧栏",
+    "prototype": "查看.html?state=chat-photoedit-library",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-new",
+    "title": "顶部新建",
+    "prototype": "查看.html?state=chat-actions-new",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-mode",
+    "title": "快捷功能切换",
+    "prototype": "查看.html?state=chat-actions-mode",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-suggest",
+    "title": "建议与换一换",
+    "prototype": "查看.html?state=chat-actions-suggest",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-history",
+    "title": "历史筛选／恢复",
+    "prototype": "查看.html?state=chat-actions-history",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-examples",
+    "title": "热门示例列表与配置",
+    "prototype": "查看.html?state=chat-actions-examples",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-gallery",
+    "title": "素材卡片版创作首页",
+    "prototype": "查看.html?state=chat-actions-gallery",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-remove",
+    "title": "移除商品与配置",
+    "prototype": "查看.html?state=chat-actions-remove",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "会话输入、示例、新建与历史",
+    "section": "",
+    "state": "chat-actions-return",
+    "title": "功能返回与自由创作返回",
+    "prototype": "查看.html?state=chat-actions-return",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-picker",
+    "title": "直接选图",
+    "prototype": "查看.html?state=image-edit-picker",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-ratio",
+    "title": "裁剪比例",
+    "prototype": "查看.html?state=image-edit-ratio",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-zoom",
+    "title": "缩放",
+    "prototype": "查看.html?state=image-edit-zoom",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-rotate",
+    "title": "旋转",
+    "prototype": "查看.html?state=image-edit-rotate",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-reset",
+    "title": "还原",
+    "prototype": "查看.html?state=image-edit-reset",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-cancel",
+    "title": "取消编辑",
+    "prototype": "查看.html?state=image-edit-cancel",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-done",
+    "title": "完成编辑",
+    "prototype": "查看.html?state=image-edit-done",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "对话图片编辑",
+    "section": "",
+    "state": "image-edit-invalid",
+    "title": "文件异常",
+    "prototype": "查看.html?state=image-edit-invalid",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-mixed",
+    "title": "三状态混合列表",
+    "prototype": "查看.html?state=me-mixed",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-empty",
+    "title": "作品空态",
+    "prototype": "查看.html?state=me-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-favorites",
+    "title": "收藏列表",
+    "prototype": "查看.html?state=me-favorites",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-favorites-empty",
+    "title": "收藏空态",
+    "prototype": "查看.html?state=me-favorites-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-switch",
+    "title": "列表切换和位置恢复",
+    "prototype": "查看.html?state=me-switch",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-account",
+    "title": "登录入口",
+    "prototype": "查看.html?state=me-account",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "我的作品与收藏",
+    "section": "",
+    "state": "me-read-error",
+    "title": "记录读取失败",
+    "prototype": "查看.html?state=me-read-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-home",
+    "title": "设置首页",
+    "prototype": "查看.html?state=settings-home",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-account",
+    "title": "账号与安全",
+    "prototype": "查看.html?state=settings-account",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-data",
+    "title": "数据与存储",
+    "prototype": "查看.html?state=settings-data",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-permissions",
+    "title": "隐私与权限",
+    "prototype": "查看.html?state=settings-permissions",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-terms",
+    "title": "用户协议",
+    "prototype": "查看.html?state=settings-terms",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-privacy",
+    "title": "隐私政策",
+    "prototype": "查看.html?state=settings-privacy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-logout",
+    "title": "退出登录确认",
+    "prototype": "查看.html?state=settings-logout",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-cache-cleared",
+    "title": "缓存清理完成",
+    "prototype": "查看.html?state=settings-cache-cleared",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "设置与帮助",
+    "section": "",
+    "state": "settings-cache-error",
+    "title": "缓存清理失败",
+    "prototype": "查看.html?state=settings-cache-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-empty",
+    "title": "初始禁用",
+    "prototype": "查看.html?state=login-empty",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-phone-error",
+    "title": "手机号不正确／非演示号",
+    "prototype": "查看.html?state=login-phone-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-sent",
+    "title": "验证码倒计时",
+    "prototype": "查看.html?state=login-sent",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-agreement",
+    "title": "协议未勾选",
+    "prototype": "查看.html?state=login-agreement",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-code-error",
+    "title": "验证码不匹配",
+    "prototype": "查看.html?state=login-code-error",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-policy",
+    "title": "协议弹层",
+    "prototype": "查看.html?state=login-policy",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-success",
+    "title": "登录成功及返回",
+    "prototype": "查看.html?state=login-success",
+    "level": "当前原型行为"
+  },
+  {
+    "module": "手机号登录／注册",
+    "section": "",
+    "state": "login-cancel",
+    "title": "返回取消",
+    "prototype": "查看.html?state=login-cancel",
+    "level": "当前原型行为"
   }
 ]

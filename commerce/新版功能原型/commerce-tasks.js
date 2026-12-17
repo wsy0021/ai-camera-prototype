@@ -1,6 +1,6 @@
 /* Local prototype task lifecycle. No background service or system push. */
 (() => {
- const key='commerce-tasks-v1';
+ const key='commerce101-data-commerce-tasks-v1';
  function read(){const raw=localStorage.getItem(key),tasks=raw===null?[]:JSON.parse(raw);if(!Array.isArray(tasks))throw Error('Invalid task records');return tasks}
  function makeoverImage(t){const name=t.templateTitle||'',mode=t.analysisTemplate||(['hair','makeup','outfit'][['发型','妆容','穿搭'].findIndex(label=>name.includes(label))])||'overall';return '../assets/commerce/makeover-'+(['overall','hair','makeup','outfit'].includes(mode)?mode:'overall')+'-demo.png'}
  function time(t){return Number(t.finishedAt)||Number(t.started)||0}

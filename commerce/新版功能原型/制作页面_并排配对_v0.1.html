@@ -92,7 +92,7 @@ header{position:relative}header h1{position:absolute;left:64px;right:64px;top:50
  <label for="check-outcome">照片检查演示</label><select id="check-outcome"><option value="pass">通过</option><option value="fail">未通过</option></select>
  <label for="outcome">生成演示结果</label><select id="outcome"><option value="success">成功</option><option value="failed">失败</option><option value="unknown">状态待确认</option></select>
  <p class="note">相册上传与自拍已纳入需求；两种来源并列，照片确认后更新当前照片位，取消保留原选择。Photo library打开系统文件／照片选择器，自拍按浏览器支持使用摄像头或系统相机；权限与真机行为待验。下方图库及生成结果仍是样片，照片检查与生成由计时器演示，进度条为不定量动效；Minimize收起状态层；Continue exploring返回来源列表，演示任务按本地时间完成并进入Me，可重开／刷新恢复。照片以浏览器本地存储保留供重试；存储不可用时需重选。未接真实AI与服务端任务。Save photo下载当前模板演示图。</p>
-
+ <button class="review-link" id="compare">返回三种构图对比</button>
 </aside>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
@@ -324,7 +324,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='native-camera'){uploadTarget=selfieTarget;closeCamera();$('#selfie-file').click()}
  else if(b.id==='explore')explore();
  else if(b.id==='back')back();
- else if(b.id==='compare')location.href='首页功能探索_v0.1.html?tab=create';
+ else if(b.id==='compare')location.href='制作页面_三种构图对比_v0.1.html?design=3';
 });
 $('#processing').addEventListener('keydown',event=>{
  if(event.key==='Tab'){event.preventDefault();($('#minimize')||$('#processing')).focus({preventScroll:true})}

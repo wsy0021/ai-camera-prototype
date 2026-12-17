@@ -267,3 +267,13 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 .phone.muse-task.muse-ready .muse-result>.muse-media{flex:none;width:auto;height:min(62dvh,540px);min-height:0;max-width:90%;aspect-ratio:9/16;border-radius:20px;background:#191817;overflow:hidden}
 .phone.muse-task.muse-ready .muse-result-copy{padding-top:18px}
 @media(max-height:700px){.phone.muse-task.muse-running .muse-wait>.muse-media{height:43dvh}.phone.muse-task.muse-ready .muse-result>.muse-media{height:56dvh}}
+
+.creation-page #footer [data-action="submit"]{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap}.generation-action-label{font-size:13px;font-weight:650;white-space:nowrap}.generation-cost{font-size:11px;font-weight:400;white-space:nowrap;opacity:.8;border-left:1px solid #946b3440;padding-left:10px}@media(max-width:380px){.creation-page #footer [data-action="submit"]{gap:8px}.generation-action-label{font-size:12px}.generation-cost{font-size:10px;padding-left:8px}}
+
+.generation-cost{display:inline-flex;align-items:center;gap:4px}.generation-cost svg{width:15px;height:15px;flex:none}
+
+.delete-work-entry{color:#94704a!important;font-size:13px!important}.delete-work-dialog{width:min(320px,calc(100vw - 48px));border:0;border-radius:20px;background:#fbfaf7;color:#433722;padding:24px;box-shadow:0 16px 48px #0003}.delete-work-dialog::backdrop{background:#0006}.delete-work-dialog h2{font-size:18px;margin:0 0 12px;text-align:center}.delete-work-dialog p{font-size:13px;line-height:1.7;color:#897c68;margin:0 0 18px}.delete-work-dialog>div{display:flex;gap:10px}.delete-work-dialog button{flex:1;min-height:44px;border:0;border-radius:12px;font-size:14px;font-weight:600}.delete-work-cancel{background:#efeade;color:#75664e}.delete-work-confirm{background:#795b32;color:#fff}.delete-work-dialog .delete-work-error:empty{display:none}.delete-work-dialog .delete-work-error{color:#a34834}.delete-work-dialog button:focus-visible{outline:2px solid #a37a38;outline-offset:2px}
+
+.muse-task #header>button.delete-work-entry:last-child{visibility:visible;pointer-events:auto;font-size:13px;min-width:44px;min-height:44px}
+
+.muse-task #header>button.delete-work-entry:last-child{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#94704a}.delete-work-entry svg{display:block;flex:none}.delete-work-entry:active{opacity:.65}.delete-work-entry:focus-visible{outline:2px solid #a37a38;outline-offset:2px}

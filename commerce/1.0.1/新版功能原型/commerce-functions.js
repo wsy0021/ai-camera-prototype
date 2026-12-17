@@ -1,5 +1,6 @@
 /* Function configurations are prototype proposals, not connected model capabilities. */
 const commerceFunctions=[
+ {id:'id-photo',title:'证件照',media:'photo',image:true,upload:'上传人物照片',description:'证件照要求',examples:[]},
  {id:'ai-makeover',title:'AI形象改造',media:'photo',image:true,upload:'上传人物照片',hint:'选择面部清晰、无遮挡的人物照片',description:'改造要求',placeholder:'描述想尝试的发型、妆容、穿搭风格，以及希望保留的特征。',examples:[]},
  {id:'fashion-shoot',title:'服装商拍',media:'video',image:true,upload:'上传服装图片',hint:'选择服装款式、颜色和细节清晰的图片',description:'商拍要求',placeholder:'描述想要的模特风格、拍摄场景、姿势与构图。',examples:[]},
  {id:'emotional-talk',title:'数字人口播',media:'video',image:true,upload:'上传人物照片',hint:'选择希望出镜的人物照片，面部清晰、无遮挡',description:'口播文案',placeholder:'输入想说的话，或描述情感主题，让 AI 帮你完善文案。',examples:[['给疲惫的你','../portraits-v3/warm.jpg','如果今天有点累，就允许自己慢下来。你不必每一刻都很出色，照顾好自己，也是一件值得认真去做的事。'],['与自己和解','../portraits-v3/soft-portrait.jpg','有些事情暂时没有答案，也没关系。别因为一段不顺利的日子，就否定一直努力的自己。'],['好好说再见','../portraits-v3/city-portrait.jpg','谢谢你曾经出现，也谢谢这段经历让我更懂自己。往后的日子，我们各自好好生活。'],['日常小确幸','../portraits-v3/studio-portrait.jpg','今天的小开心，是一杯刚好的咖啡，是有人记得你的喜好，也是忙完之后终于属于自己的那一点时间。']]},

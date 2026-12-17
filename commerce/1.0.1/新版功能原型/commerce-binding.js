@@ -9,7 +9,7 @@ window.CommerceBinding=(()=>{
  function returnURL(source='new',raw=''){
   const fallback=new URL('新版功能原型/首页功能探索_v0.1.html',root);fallback.searchParams.set('tab',source==='me'?'me':'discover');
   if(!raw)return fallback.href;
-  try{const u=new URL(raw,location.href),directory=new URL('新版功能原型/',root);const allowed=['首页功能探索_v0.1.html','带货模板与制作_v0.1.html','带货创作助手_v0.1.html'];if(u.origin===location.origin&&allowed.some(name=>u.pathname===new URL(name,directory).pathname))return u.href}catch{}
+  try{const u=new URL(raw,location.href),directory=new URL('新版功能原型/',root);const allowed=['首页功能探索_v0.1.html','带货模板与制作_v0.1.html','带货创作助手_v0.1.html','创作助手_灵感卡片版.html'];if(u.origin===location.origin&&allowed.some(name=>u.pathname===new URL(name,directory).pathname))return u.href}catch{}
   return fallback.href;
  }
  function claimPrompt(id){if(!id)return true;let shown=[];try{shown=JSON.parse(read('commerce101-demo-bind-prompts')||'[]');if(!Array.isArray(shown))shown=[]}catch{}if(shown.includes(id))return false;write('commerce101-demo-bind-prompts',JSON.stringify([...shown.slice(-29),id]));return true}

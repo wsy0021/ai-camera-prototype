@@ -1,0 +1,55 @@
+/* 用户参考：香槟金会员氛围、白色内容卡、深棕购买按钮。 */
+:root{--premium-cream:#fff7e5;--premium-gold:#d4a44d;--premium-brown:#77542e;--premium-paper:#f7f9fb}
+.phone{background:var(--premium-paper);color:#342e26}
+.status,.phone .nav{background:#fff8e9;color:#3b3328}
+.restore{color:#8c7e68}.nav .icon{color:#5d4b34}
+.body,.single .body{background:linear-gradient(180deg,#fff7e5 0%,#fffaf0 60%,#f7f9fb 92%)}
+.feature-hero,.single .feature-hero{margin-top:0;border-radius:0 0 22px 22px;background:#352e23}
+.feature-hero:after{background:linear-gradient(180deg,#251d1000 20%,#30251b26 43%,#342a1dd6 83%,#342a1df5 100%)}
+.feature-hero:before{display:none}
+.barrage-chip{background:#fffaf0e8;border-color:#fff9e6a0;color:#685b46}
+.feature-hero .function-tabs button{background:#fff6df12;border-color:#f9e6bd35;color:#f2eadb;border-radius:12px}
+.feature-hero .function-tabs .selected{background:#f9df932e;border-color:#e5c173;color:#ffe6a4}
+.body>.heading,.single .body>.heading{background:transparent;border:0;padding-top:19px;padding-bottom:17px;margin-bottom:16px}
+.body>.heading .membership-title h2{color:#564127;letter-spacing:-.65px}
+.membership-title .member-emblem{background:linear-gradient(145deg,#fff2ba,#f5ce7a);border-color:#ead297;color:#a57931;box-shadow:inset 0 1px 0 #fff8df}
+.body>.heading .capability-scope>span{background:#f7e7be;color:#966c31;border-radius:14px}
+.body>.heading .capability-update{background:#fff4d7;border-color:#ebd8aa;color:#9c783f}
+.plan,.single .plan{background:linear-gradient(115deg,#fffdf7,#fff3d5);border:1px solid #e8c577;border-radius:17px;box-shadow:0 5px 16px #aa7d1e0a;isolation:isolate}
+.plan .offer-countdown{background:linear-gradient(100deg,#ffebba,#fff3d6);border-color:#efdcae}
+.plan .countdown-offer b{color:#8f6832}.plan .countdown-remaining{color:#a17d4d}.plan .countdown-remaining time{color:#83592b}
+.plan .countdown-offer .badge{background:linear-gradient(110deg,#be7823,#985b1b);color:#fff0d4}
+.plan .badge:before,.plan .badge:after{background:#ffedc1}
+.plan .sku-info{position:relative}.plan .sku-info>strong{color:#725437;font-size:17px;font-weight:600}
+.plan .price{color:#8f6b41}.plan .price b,.single .plan .price b{color:#975c21;font-size:28px;letter-spacing:-.6px}
+.plan .price .first-week{font-size:11px;color:#9a7950}.plan .offer-comparison{color:#b0a18a;font-size:11px}
+.compare{margin-top:23px;padding-top:0;border-top:0}
+.compare h3{display:flex;justify-content:center;align-items:center;gap:13px;font-size:16px;color:#88613a;font-weight:600;margin:0 0 17px;letter-spacing:.4px}
+.compare h3:before,.compare h3:after{content:"";height:2px;width:32px;background:linear-gradient(90deg,transparent,#dcaf64);border-radius:2px}
+.compare h3:after{transform:rotate(180deg)}
+.compare table{background:#fff;border-radius:16px}
+.compare thead th{background:#f3f1eb;color:#807664}
+.compare thead th:first-child{border-radius:16px 0 0 0}
+.compare th:last-child,.compare td:last-child{border-left-color:#e6cb8f;border-right-color:#e6cb8f}
+.compare thead th:last-child{background:linear-gradient(120deg,#ffe6a1,#fff0c7);border-top-color:#e6cb8f;border-left-color:#e6cb8f;border-right-color:#e6cb8f;border-radius:15px 15px 0 0;box-shadow:none}
+.compare tbody td:last-child{background:#fff8e9;color:#8d642f;border-bottom-color:#f2e6ce}
+.compare tbody tr:last-child td:last-child{border-bottom-color:#e6cb8f;border-radius:0 0 15px 15px}
+.compare tbody th,.compare tbody td{border-bottom-color:#f1f0eb}
+.compare th:nth-child(2),.compare td:nth-child(2){color:#a59f91}
+.benefit-label>span{color:#736956}.benefit-label i{color:#c49b4d}.member-table-badge,.compare td strong{color:#9d7237}
+.purchase{background:#fffffff5;border-top:1px solid #eee7d9;box-shadow:0 -4px 16px #8c703007}
+.purchase .buy{border-radius:28px;background:linear-gradient(110deg,#4d3920 0%,#63513a 24%,#352818 48%,#2e251a 100%);color:#fff7e8;font-size:17px;font-weight:600;box-shadow:inset 0 1px 0 #94764c66}
+.renewal{color:#968a77}.agreement{color:#aaa293}.agreement a{color:#967443}.agreement input{accent-color:#a87e3d}.home{background:#41382c}
+@media(max-height:740px){.single .body>.heading{padding-top:13px;padding-bottom:11px;margin-bottom:14px}.single .plan .price b{font-size:28px}.compare{margin-top:20px}}
+
+/* 立省优惠改为SKU右上角浮签，时效说明合为一行。 */
+.plan,.single .plan{position:relative;overflow:visible}
+.plan>.badge{position:absolute;top:-12px;right:14px;bottom:auto;left:auto;z-index:3;margin:0;background:linear-gradient(110deg,#be7823,#985b1b);color:#fff0d4;box-shadow:0 2px 5px #8d5a1b12}
+.plan>.badge:before,.plan>.badge:after{background:#fff4dc}
+.plan .offer-countdown{border-radius:16px 16px 0 0;justify-content:flex-start;gap:12px}
+.plan .countdown-remaining{padding-left:12px;border-left:1px solid #e6c997;line-height:18px}
+
+/* 现价收敛，右上角立省金额作为优惠视觉重点。 */
+.plan .price b small{font-size:15px}
+.plan>.badge{top:-14px;padding:6px 12px;gap:6px}
+.plan>.badge .savings-amount{font-size:24px;line-height:26px;letter-spacing:-.5px}

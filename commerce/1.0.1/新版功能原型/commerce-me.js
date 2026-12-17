@@ -39,7 +39,7 @@ function account(){let signed=false;try{signed=sessionStorage.getItem('commerce1
 function membershipPanel(){
  let state='guest';try{const saved=sessionStorage.getItem('commerce101-demo-member');if(['active','returning','expired'].includes(saved))state=saved==='expired'?'returning':saved}catch{}
  const active=state==='active';
- const recharge=new URL('../版本1.0.1/订阅/member.html',location.href);recharge.searchParams.set('mode',state);
+ const recharge=new URL('../版本1.0.1/订阅/member.html',location.href);recharge.searchParams.set('mode',state);recharge.searchParams.set('return',location.href);recharge.searchParams.set('source','me');
  const subscribe=new URL('../版本1.0.1/订阅/index.html',location.href);subscribe.searchParams.set('page','full');subscribe.searchParams.set('source','me');subscribe.searchParams.set('return',location.href);if(state==='returning')subscribe.searchParams.set('offer','regular');
  if(query.get('embed')==='1'){recharge.searchParams.set('embed','1');subscribe.searchParams.set('embed','1')}
  let extra=0;try{const value=Number(sessionStorage.getItem('commerce101-demo-credit-extra-active'));if(Number.isSafeInteger(value)&&value>=0)extra=value}catch{}

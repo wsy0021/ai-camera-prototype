@@ -18,7 +18,7 @@
   $('#screen').innerHTML=`<figure class="dance-photo-preview">${draft.image?`<img src="${esc(draft.image)}" alt="已选人物照片">`:'<p>请返回选择人物照片</p>'}</figure>${error?`<p class="error-text" role="alert">${esc(error)}</p>`:''}`;
   $('#footer').innerHTML='<button class="primary" data-action="submit">生成</button>';
   updateGenerateButton();
-  if(!submitting)$('#footer button').textContent='生成';
+
  };
  render();
 })();
