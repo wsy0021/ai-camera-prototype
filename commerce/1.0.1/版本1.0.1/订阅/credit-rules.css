@@ -29,3 +29,5 @@
 .usage-content .photo-rate h3{font-size:14px;line-height:1.5;font-weight:600;color:#433722;margin:0 0 3px}
 .usage-content .photo-rate span{font-size:10px;color:#9a9286;line-height:1.5}
 .usage-content .photo-rate>b{font-size:12px;font-weight:600;color:#9a6c29;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.billing-notes{margin:14px 0 0}.billing-notes>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #ece8e1}.billing-notes>div:first-child{padding-top:0}.billing-notes>div:last-child{border-bottom:0;padding-bottom:0}.billing-notes dt{font-size:12px;font-weight:600;line-height:1.8;color:#59472c}.billing-notes dd{margin:0;font-size:12px;line-height:1.8;color:#897c68}.billing-notes dd span{display:block;margin-top:4px}
