@@ -117,3 +117,7 @@ button:focus-visible{outline:2px solid #9c793c;outline-offset:2px}
 .phone>.agent-overlay>.agent-close{top:11px;right:12px;z-index:3;background:#fff9;backdrop-filter:blur(10px)}
 
 .phone>.agent-overlay>.agent-close{display:none}
+
+/* Generation quote shares the video dialogue price and brand mark. */
+.commerce-selling-hero .agent-actions .agent-cost{order:1;display:inline-flex;align-items:center;gap:4px;flex:none;color:#8e6b37;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;background:none}
+.commerce-selling-hero .agent-actions .agent-cost svg{width:17px;height:17px;flex:none}
