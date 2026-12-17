@@ -224,13 +224,14 @@ if(!memberActive&&new URLSearchParams(location.search).get('offer')!=='regular')
  document.querySelectorAll('.plan').forEach(plan=>{const prior=document.createElement('del');prior.className='offer-comparison';prior.textContent=money(offerPrice.regularMinor);prior.setAttribute('aria-label','常规周价'+money(offerPrice.regularMinor));prior.title='常规周价';const badge=plan.querySelector('.badge');if(badge){const amount=document.createElement('strong');amount.className='savings-amount';amount.textContent=money(saving);badge.replaceChildren('立省',amount);}plan.querySelector('.price').append(prior)});
 }
 
-// 原型倒计时：同一演示会话固定截止时间，刷新不重置；正式版读取服务端活动。
+// 首购评审状态使用独立演示计时，到期重新演示；实际流程保留原优惠到期逻辑。
 if(!memberActive&&new URLSearchParams(location.search).get('offer')!=='regular'){
- const countdownKey='commerce101-offer-demo-deadline-v1';let deadline;
+ const reviewFirst=new URLSearchParams(location.search).get('reviewOffer')==='first';
+ const countdownKey=reviewFirst?'commerce101-review-first-deadline-v1':'commerce101-offer-demo-deadline-v1';let deadline;
  try{deadline=Number(sessionStorage.getItem(countdownKey));if(!Number.isFinite(deadline)||deadline<=0){deadline=Date.now()+10*60*1000;sessionStorage.setItem(countdownKey,String(deadline))}}catch{deadline=Date.now()+10*60*1000}
  function endOffer(){document.querySelectorAll('.offer-countdown,.offer-comparison,.plan .badge').forEach(el=>el.remove());document.querySelectorAll('.first-week').forEach(el=>{el.hidden=false;el.textContent='每周'});document.querySelectorAll('.price b').forEach(el=>el.innerHTML='<small>¥</small>68');document.querySelectorAll('.buy').forEach(el=>el.textContent='立即订阅');document.querySelectorAll('.renewal').forEach(el=>el.textContent='¥68/周自动续费，可随时取消续订');const url=new URL(location.href);url.searchParams.set('offer','regular');history.replaceState(null,'',url);}
  let countdownInterval;
- function tickOffer(){const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(seconds===0){clearInterval(countdownInterval);endOffer();return}document.querySelectorAll('.offer-countdown').forEach(el=>{el.hidden=false;el.querySelector('time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');el.querySelector('time').dateTime='PT'+seconds+'S'})}
+ function tickOffer(){if(reviewFirst&&deadline<=Date.now()){deadline=Date.now()+10*60*1000;try{sessionStorage.setItem(countdownKey,String(deadline))}catch{}}const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(seconds===0){clearInterval(countdownInterval);endOffer();return}document.querySelectorAll('.offer-countdown').forEach(el=>{el.hidden=false;el.querySelector('time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');el.querySelector('time').dateTime='PT'+seconds+'S'})}
  tickOffer();if(deadline>Date.now())countdownInterval=setInterval(tickOffer,1000);
 }
 if(memberActive){

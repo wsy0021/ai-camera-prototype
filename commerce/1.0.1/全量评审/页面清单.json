@@ -84,7 +84,7 @@
     "section": "非会员 / 首购",
     "state": "subscription-first",
     "title": "首次订阅",
-    "prototype": "../版本1.0.1/订阅/index.html?page=full",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&reviewOffer=first",
     "level": "用户确认规则／原型待整体验收"
   },
   {
