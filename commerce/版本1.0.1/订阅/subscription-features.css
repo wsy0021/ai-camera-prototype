@@ -9,3 +9,5 @@
 @media(min-width:441px){.feature-hero .function-tabs button,.single .feature-hero .function-tabs button{flex-basis:78px}}
 @media(max-height:740px){.feature-hero .feature-playback{bottom:87px}}
 @media(prefers-reduced-motion:reduce){.feature-hero>img{transition:none}.feature-hero .function-tabs{scroll-behavior:auto}}
+
+.feature-hero .feature-sound{position:absolute;left:20px;bottom:94px;z-index:4;display:grid;place-items:center;width:32px;height:32px;padding:7px;border:1px solid #ffffff40;border-radius:50%;background:#261e174d;color:#fff8e8;cursor:pointer}.feature-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.feature-sound:focus-visible{outline:2px solid #ffe99c;outline-offset:2px}@media(max-height:740px){.feature-hero .feature-sound{bottom:87px}}
