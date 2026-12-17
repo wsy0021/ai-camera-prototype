@@ -1,0 +1,11 @@
+/* Upload belongs with the reference input; the footer pairs cost with send. */
+body:has(> #composer) #composer .composer-input-row{display:flex!important;flex-direction:column!important;align-items:stretch;gap:6px}
+#composer .composer-message-row{display:flex;align-items:flex-start;gap:6px;min-width:0}
+body:has(> #composer) #composer .composer-message-row .add{flex:none;width:36px;height:44px;min-width:36px;min-height:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:#77736b}
+body:has(> #composer) #composer #message{flex:1;width:0!important;min-width:0;padding:8px 0!important;height:52px!important;min-height:52px!important;max-height:132px!important}
+#composer .composer-footer{width:100%!important;gap:8px}
+#composer #inline-parameters{flex:1;min-width:0}
+#composer #creation-quote{display:inline-flex;align-items:center;gap:4px;flex:none;color:#8e6b37;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#composer #creation-quote[hidden]{display:none}
+#composer #creation-quote svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#composer .add:focus-visible{outline:2px solid #aa824b;outline-offset:1px;border-radius:8px}
