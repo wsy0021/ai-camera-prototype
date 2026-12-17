@@ -18,16 +18,16 @@ style.textContent=`
 .fm-pro-card .fm-pro-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fm-pro-card .fm-pro-action:focus-visible{outline:2px solid #94651c;outline-offset:3px}
 .fm-pro-card .fm-pro-note{margin:-5px 0 12px;text-align:center;font-size:12px;line-height:18px;color:#8a6a39}
-.fm-pro-card.is-active .fm-pro-heading{min-height:65px;margin-bottom:14px}
+.fm-pro-card .fm-pro-credits{position:absolute;right:0;top:-7px;min-height:44px;max-width:100px;display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#64471f;text-decoration:none;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;box-sizing:border-box}.fm-pro-card .fm-pro-credits img{width:20px;height:20px;flex:none}.fm-pro-card .fm-pro-credits b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fm-pro-card .fm-pro-credits:focus-visible{outline:2px solid #94651c;outline-offset:2px;border-radius:4px}.fm-pro-card.is-active .fm-pro-heading{padding-right:100px;min-height:65px;margin-bottom:14px}
 @media(max-width:380px){.fm-pro-card{padding:19px 16px 15px}.fm-pro-card .fm-pro-perks{gap:3px}.fm-pro-card .fm-pro-perks li{font-size:10px;gap:3px}.fm-pro-card .fm-pro-value{font-size:12px}}
 `;
 document.head.appendChild(style);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-window.CommerceMemberPanel={render({active=false,href='',buttonId='',className='',note=''}){
+window.CommerceMemberPanel={render({active=false,href='',buttonId='',className='',note='',credits=0}){
 const check='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
 const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
 const actionAttributes=buttonId?'type="button" id="'+escape(buttonId)+'"':'href="'+escape(href)+'"';
 const tag=buttonId?'button':'a';
-return '<section class="fm-pro-card '+escape(className)+(active?' is-active':'')+'" aria-label="'+(active?'帧妙Pro会员面板':'帧妙Pro会员开通引导')+'"><div class="fm-pro-heading"><h2>帧妙Pro'+(active?'<span class="fm-pro-status">周会员</span>':'')+'</h2><p class="fm-pro-value">'+(active?'帧妙陪你，让作品更出彩':'解锁全部 AI 创作功能')+'</p><span class="fm-pro-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m4 9 7 5 5-8 5 8 7-5-3 15H7L4 9Z"/><path d="M10 20h12"/></svg></span></div>'+(active?'':'<ul class="fm-pro-perks" aria-label="会员权益">'+['13项AI功能','每期600积分','AI帮写免费'].map(text=>'<li>'+check+text+'</li>').join('')+'</ul>')+(note?'<p class="fm-pro-note">'+escape(note)+'</p>':'')+'<'+tag+' class="fm-pro-action cm-member-action" '+actionAttributes+'>'+(active?'去充值':'开通会员')+arrow+'</'+tag+'></section>';
+return '<section class="fm-pro-card '+escape(className)+(active?' is-active':'')+'" aria-label="'+(active?'帧妙Pro会员面板':'帧妙Pro会员开通引导')+'"><div class="fm-pro-heading"><h2>帧妙Pro'+(active?'<span class="fm-pro-status">周会员</span>':'')+'</h2><p class="fm-pro-value">'+(active?'帧妙陪你，让作品更出彩':'解锁全部 AI 创作功能')+'</p>'+(active?'<a class="fm-pro-credits" href="'+escape(href)+'" aria-label="当前积分'+escape(credits)+'，进入充值中心"><img src="../assets/brand/fm-credit.svg" alt=""><b>'+escape(credits)+'</b></a>':'<span class="fm-pro-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m4 9 7 5 5-8 5 8 7-5-3 15H7L4 9Z"/><path d="M10 20h12"/></svg></span>')+'</div>'+(active?'':'<ul class="fm-pro-perks" aria-label="会员权益">'+['13项AI功能','每期600积分','AI帮写免费'].map(text=>'<li>'+check+text+'</li>').join('')+'</ul>')+(note?'<p class="fm-pro-note">'+escape(note)+'</p>':'')+'<'+tag+' class="fm-pro-action cm-member-action" '+actionAttributes+'>'+(active?'去充值':'开通会员')+arrow+'</'+tag+'></section>';
 }};
 })();
