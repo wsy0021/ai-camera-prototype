@@ -166,7 +166,7 @@ body.embedded .review,body.embedded .controls{display:none!important}body.embedd
 .plan .badge .savings-amount{font-size:18px;line-height:20px;letter-spacing:-.4px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-height:740px){.plan .offer-countdown{padding-top:8px;padding-bottom:8px}}
 .plan .countdown-offer .badge{top:auto;right:auto;bottom:auto;left:auto;color:#fff5df}
-</style><link rel="stylesheet" href="subscription-premium.css?v=101-offer-type-46"><link rel="stylesheet" href="subscription-active.css?v=101-subscription-credit-77"><link rel="stylesheet" href="subscription-top-visual.css?v=101-top-visual-38"><link rel="stylesheet" href="subscription-rights.css?v=101-model-badges-86"><link rel="stylesheet" href="subscription-activity.css?v=101-purchase-layout-75"></head><body>
+</style><link rel="stylesheet" href="subscription-premium.css?v=101-offer-type-46"><link rel="stylesheet" href="subscription-active.css?v=101-subscribed-status-115"><link rel="stylesheet" href="subscription-top-visual.css?v=101-top-visual-38"><link rel="stylesheet" href="subscription-rights.css?v=101-model-badges-86"><link rel="stylesheet" href="subscription-activity.css?v=101-purchase-layout-75"></head><body>
 <header class="review"><div><h1>订阅页与购买后绑定流程</h1><p>限时优惠为10分钟原型演示，非真实活动；刷新不重置 · 不产生订单、扣款或短信</p></div><small>402 × 874 / 下半区讨论</small></header>
 <div class="boards">
 <section class="board" data-page="full"><div class="label"><b>订阅页 · 首屏</b><span>效果 → 价值 → 套餐</span></div><main class="phone">
@@ -236,7 +236,7 @@ if(!memberActive&&new URLSearchParams(location.search).get('offer')!=='regular')
 }
 if(memberActive){
  document.querySelectorAll('.membership-title h2').forEach(el=>el.textContent='已解锁全部 AI 创作功能');
- document.querySelectorAll('.plan').forEach(el=>{el.classList.add('subscribed-plan');el.innerHTML='<div class="subscribed-plan-name"><strong>周会员</strong><span>已开通</span></div><b class="subscribed-credits">600积分<small>/期</small></b>'});
+ document.querySelectorAll('.plan').forEach(el=>{el.classList.add('subscribed-plan');el.innerHTML='<div class="subscribed-plan-name"><strong>周会员</strong></div><span class="subscribed-plan-status">已开通</span>'});
  document.querySelectorAll('.restore').forEach(el=>{const entry=document.createElement('a');entry.className='subscribed-credit-entry';const target=new URL('member.html',location.href);target.searchParams.set('mode','active');target.searchParams.set('return',location.href);if(new URLSearchParams(location.search).get('embed')==='1')target.searchParams.set('embed','1');entry.href=target.href;entry.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M8 15.5v-7l4 4 4-4v7"/></svg><b class="subscribed-credit-balance"></b><span aria-hidden="true">›</span>';el.replaceWith(entry)});
  function syncSubscriptionCredits(){let extra=0;try{const value=Number(sessionStorage.getItem('commerce101-demo-credit-extra-active'));if(Number.isSafeInteger(value)&&value>=0)extra=value}catch{}document.querySelectorAll('.subscribed-credit-entry').forEach(entry=>{entry.querySelector('b').textContent=String(160+extra);entry.setAttribute('aria-label','当前积分'+(160+extra)+'，进入充值中心')})}
  syncSubscriptionCredits();addEventListener('pageshow',syncSubscriptionCredits);addEventListener('focus',syncSubscriptionCredits);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSubscriptionCredits()});
