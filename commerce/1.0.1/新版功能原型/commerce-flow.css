@@ -276,4 +276,4 @@ header [data-action="return-me"]{white-space:nowrap;padding-inline:8px}
 
 .muse-task #header>button.delete-work-entry:last-child{visibility:visible;pointer-events:auto;font-size:13px;min-width:44px;min-height:44px}
 
-.muse-task #header>button.delete-work-entry:last-child{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #e9e1d5;border-radius:12px;background:#f7f3ec;color:#94704a}.delete-work-entry svg{display:block;flex:none}.delete-work-entry:active{background:#eee6d9}.delete-work-entry:focus-visible{outline:2px solid #a37a38;outline-offset:2px}
+.muse-task #header>button.delete-work-entry:last-child{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#94704a}.delete-work-entry svg{display:block;flex:none}.delete-work-entry:active{opacity:.65}.delete-work-entry:focus-visible{outline:2px solid #a37a38;outline-offset:2px}
