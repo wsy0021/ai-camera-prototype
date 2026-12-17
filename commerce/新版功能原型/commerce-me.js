@@ -46,7 +46,9 @@ function membershipPanel(){
  return CommerceMemberPanel.render({active,credits:160+extra,href:active?recharge.href:subscribe.href,className:'commerce101-member'})
 }
 
-function library(){readError=false;const tasks=records(),failed=readError;return `<section class="commerce-library"><div class="cm-account-row">${account()}<button class="icon cm-settings" data-route="settings" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/></svg></button></div>${membershipPanel()}<div class="cm-tabs" role="tablist" aria-label="我的内容">${[['works','作品与任务'],['favorites','我的收藏']].map(([id,title])=>`<button role="tab" data-cm-section="${id}" aria-selected="${section===id}">${title}</button>`).join('')}</div><div role="tabpanel" aria-label="${section==='works'?'作品与任务':'我的收藏'}">${section==='works'?'<p class="cm-retention-note">视频内容云端保存7天，请及时下载保存</p>':''}${section==='favorites'?favorites():failed?readFailure():tasks.length?`<div class="cm-grid">${tasks.map(workCard).join('')}</div>`:`<div class="cm-empty"><h2>还没有作品与任务</h2><button class="primary" data-cm-create>去创作</button></div>`}</div></section>`}
+let meRenderedSnapshot='';
+function meSnapshot(){try{return JSON.stringify([['commerce101-data-commerce-login-demo','commerce101-demo-member','commerce101-demo-binding','commerce101-demo-credit-extra-active'].map(k=>sessionStorage.getItem(k)),['commerce101-data-commerce-tasks-v1','commerce101-data-commerce-favorites-v1'].map(k=>localStorage.getItem(k))])}catch{return ''}}
+function library(){meRenderedSnapshot=meSnapshot();readError=false;const tasks=records(),failed=readError;return `<section class="commerce-library"><div class="cm-account-row">${account()}<button class="icon cm-settings" data-route="settings" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/></svg></button></div>${membershipPanel()}<div class="cm-tabs" role="tablist" aria-label="我的内容">${[['works','作品与任务'],['favorites','我的收藏']].map(([id,title])=>`<button role="tab" data-cm-section="${id}" aria-selected="${section===id}">${title}</button>`).join('')}</div><div role="tabpanel" aria-label="${section==='works'?'作品与任务':'我的收藏'}">${section==='works'?'<p class="cm-retention-note">视频内容云端保存7天，请及时下载保存</p>':''}${section==='favorites'?favorites():failed?readFailure():tasks.length?`<div class="cm-grid">${tasks.map(workCard).join('')}</div>`:`<div class="cm-empty"><h2>还没有作品与任务</h2><button class="primary" data-cm-create>去创作</button></div>`}</div></section>`}
 
 const baseContent=content,baseHeader=header;
 content=function(){if(tab!=='me')return baseContent();if(pageStates.me==='loading')return '<div class="state" role="status"><span class="spinner"></span><p>正在加载</p></div>';if(pageStates.me==='error')return emptyView('暂时无法加载','请重试，你的记录不会被清除。','重试','retry');return library()};
@@ -65,7 +67,7 @@ document.addEventListener('click',e=>{
  if('cmPreview'in d){preview=!preview;if(preview)pageStates.me='normal';persistView();b.textContent=preview?'切换为本机实际记录':'预览混合任务状态';if(tab!=='me')go('me');else render();return}
 },true);
 // Keep the Me page fresh after returning from another tab or window.
-window.addEventListener('focus',()=>{if(tab==='me'){const top=view.scrollTop;render();view.scrollTop=top}});
+window.addEventListener('focus',()=>{if(tab==='me'&&meSnapshot()!==meRenderedSnapshot){const top=view.scrollTop;render();view.scrollTop=top}});
 window.addEventListener('pageshow',()=>{if(tab==='me'){view.scrollTop=Number(position[section])||0;mem.me={top:view.scrollTop,rails:[]}}});
 document.addEventListener('click',e=>{if(tab==='me'&&e.target.closest('[data-commerce-template]')){remember();persistView()}},true);
 window.addEventListener('commerce-tasks-updated',()=>{if(tab==='me'&&!preview){const top=view.scrollTop;render();view.scrollTop=top}});

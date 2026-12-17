@@ -3,9 +3,10 @@ window.CommerceBinding=(()=>{
  const script=new URL(document.currentScript.src),root=new URL('../',script),key='commerce101-demo-binding';
  const read=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
  const write=(k,v)=>{try{sessionStorage.setItem(k,v);return true}catch{return false}};
- function purchased(bound=false){write('commerce101-demo-member','active');if(bound||read(key)==='bound')write(key,'bound');else write(key,'pending')}
- function complete(){return write(key,'bound')&&write('commerce101-demo-member','active')}
- function needsBinding(){return read('commerce101-demo-member')==='active'&&read(key)==='pending'}
+ function isBound(){return read(key)==='bound'&&read('commerce101-data-commerce-login-demo')==='signed'}
+ function purchased(bound=false){const linked=isBound()||(bound&&read('commerce101-data-commerce-login-demo')==='signed');write('commerce101-demo-member','active');write(key,linked?'bound':'pending')}
+ function complete(){return write('commerce101-data-commerce-login-demo','signed')&&write(key,'bound')&&write('commerce101-demo-member','active')}
+ function needsBinding(){return read('commerce101-demo-member')==='active'&&!isBound()}
  function returnURL(source='new',raw=''){
   const fallback=new URL('新版功能原型/首页功能探索_v0.1.html',root);fallback.searchParams.set('tab',source==='me'?'me':'discover');
   if(!raw)return fallback.href;
@@ -31,5 +32,5 @@ window.CommerceBinding=(()=>{
  }
  const preview=new URLSearchParams(location.search).get('bindingPreview');
  if(preview==='gate')document.addEventListener('DOMContentLoaded',()=>{write(key,'pending');purchased();const clean=new URL(location.href);clean.searchParams.delete('bindingPreview');history.replaceState(history.state,'',clean);beforeGenerate()},{once:true});
- return {purchased,complete,needsBinding,returnURL,claimPrompt,beforeGenerate,isBound:()=>read(key)==='bound'};
+ return {purchased,complete,needsBinding,returnURL,claimPrompt,beforeGenerate,isBound};
 })();
