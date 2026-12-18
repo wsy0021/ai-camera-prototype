@@ -144,6 +144,22 @@
     "level": "用户要求新增；原型文案"
   },
   {
+    "module": "挽留动画",
+    "section": "挽留动画 / 自然量",
+    "state": "subscription-retention-organic",
+    "title": "自然量 · 首次关闭挽留",
+    "prototype": "../版本1.0.1/订阅/index.html?page=full&source=new",
+    "level": "用户确认触发规则；动效与文案为原型方案"
+  },
+  {
+    "module": "挽留动画",
+    "section": "挽留动画 / 非自然量",
+    "state": "subscription-retention-paid",
+    "title": "非自然量 · 取消付费后挽留",
+    "prototype": "../版本1.0.1/订阅/paid.html?source=new&channel=paid",
+    "level": "用户确认触发规则；动效与文案为原型方案"
+  },
+  {
     "module": "购买后手机号绑定",
     "section": "",
     "state": "binding-bind",
