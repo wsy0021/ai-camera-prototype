@@ -343,7 +343,33 @@
 .main-orb .orb-face,.main-orb em{display:none!important}
 .play-stage.is-docked .main-orb:after{width:29px;height:29px}.play-stage.is-docked .main-orb:before{display:none}
 @media(prefers-reduced-motion:reduce){.main-orb:before{animation:none}}
-</style><style>.activity-entry{display:none!important}</style></head><body>
+</style><style>.activity-entry{display:none!important}</style><style>
+.support-mail {
+  position: fixed; margin: 0; border: 1px solid #dddce0; padding: 16px 20px;
+  max-width: none; max-height: none; border-radius: 26px 26px 0 0;
+  color: #18171c; background: #fff;
+}
+.support-mail[open] { display: flex; flex-direction: column; }
+.support-mail::backdrop { background: #17131966; }
+.support-mail-bar { display: flex; justify-content: space-between; }
+.support-mail-bar button {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #2c2b30;
+  color: #fff; font-size: 28px; line-height: 1;
+}
+.support-mail-bar .support-mail-send { background: #087ce4; }
+.support-mail h2 { margin: 18px 0 16px; font-size: 21px; line-height: 1.2; }
+.support-mail-row {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  border-bottom: 1px solid #dedee4; color: #666475; font-size: 14px;
+}
+.support-mail input, .support-mail textarea {
+  color: #18171c; background: transparent; border: 0; font: inherit;
+}
+.support-mail input { flex: 1; min-width: 0; padding: 10px 0; }
+.support-mail textarea { width: 100%; flex: 1; min-height: 64px; padding: 15px 0; resize: none; line-height: 1.5; }
+#support-mail-note { margin: 10px 0 2px; color: #666475; font-size: 12px; }
+</style>
+</head><body>
 <main class="stage"><section class="phone" aria-label="Mobile app review"><div class="status"><span>9:41</span><span aria-hidden="true">▮▮▮　⌁　▰</span></div><header class="top" id="top"></header><div id="view" class="view" tabindex="-1"></div><nav class="nav" aria-label="Main navigation" id="nav"></nav><a class="activity-entry" href="情绪盲盒页_v0.1.html" aria-label="Mood surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7zM6 8h12l2 4v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7Z"/><path d="m12 10 1.3 3.7L17 15l-3.7 1.3L12 20l-1.3-3.7L7 15l3.7-1.3Z"/></svg></a><section id="saved-templates" class="saved-templates" aria-label="My templates" hidden></section><section id="settings-panel" class="saved-templates settings-panel" aria-label="Settings" hidden></section><div class="home"></div><section id="data-clear-mask" class="data-clear-mask" hidden><section class="data-clear-box" role="dialog" aria-modal="true" aria-labelledby="data-clear-title" aria-describedby="data-clear-copy"><h2 id="data-clear-title">Clear local data?</h2><p id="data-clear-copy">This clears creation photo caches and unsent feedback drafts. You’ll need to choose photos again to continue editing unfinished creations. Your creations, favorites and device album photos will stay.</p><p id="data-clear-error" class="error" role="status" hidden></p><button id="data-clear-confirm" class="primary">Clear data</button><button id="data-clear-cancel" class="cancel">Cancel</button></section></section><div id="toast" class="toast" role="status"></div><button id="result-nudge" class="ready-nudge" hidden><span role="status">Your portrait is ready</span><b>View</b></button><section class="onboarding" id="intro" hidden><button class="skip" data-start>Skip</button><div class="portrait-story"><img class="result" src="assets/portraits-v3/warm-portrait.jpg" alt="AI portrait example"><img class="selfie" src="assets/portraits-v3/selfie-portrait.jpg" alt="Original selfie example"></div><h1>Your photos.<br>A different story.</h1><p>Turn your everyday photos into portraits and short videos with AI styles.</p><button class="primary" data-start>Explore styles</button></section></section>
 <aside class="review" lang="zh-CN"><p>lumee · 1.0.1</p><h1>新版结构 · 1.0.1需求评审</h1><p>采用4.3后调整的首页六入口与Discover／Templates／Inspiration／Me导航，合并1.0.1启动、三页引导、订阅、免费推荐、代币与制作承接。</p><p>本轮只有优惠周会员：首周$0.99，之后$19.99／周，每期699币。四档代币包499／1149／2399／4999币。免费一次，首次到首页起72小时，仅配置推荐模板可用。</p><p>全部支付、余额、任务及生成仍为本地评审模拟；正式模板和真实服务能力另行核实。职业照等原来缺失的制作能力不会因迁移自动变为已实现。</p><p class="meta" id="page-note"></p><h2>页面状态</h2><label>当前页状态<select id="state-control"><option value="normal">正常 Normal</option><option value="loading">首次加载 Loading</option><option value="empty">空态 Empty</option><option value="error">首次失败 Error</option></select></label><label class="check"><input type="checkbox" id="fail-refresh">下一次刷新失败</label><button id="refresh-control">刷新当前页面</button><button id="intro-control">重看新人介绍</button><button id="reset-control">清空本原型收藏与介绍记录</button><a href="应用启动页_v0.1.html?replay=1">查看启动页</a></aside></main>
 <dialog id="handoff" aria-labelledby="handoff-title"><div class="inner"><p>Internal review only</p><h2 id="handoff-title"></h2><p id="handoff-copy"></p><code id="handoff-route"></code><button class="primary" id="handoff-back">Back</button></div></dialog>
@@ -483,10 +509,10 @@ function closeDataClear(){if(dataClearBusy)return;$('#data-clear-mask').hidden=t
 $('#data-clear-cancel').onclick=closeDataClear;
 $('#data-clear-confirm').onclick=async()=>{if(dataClearBusy)return;dataClearBusy=true;$('#data-clear-error').hidden=true;$('#data-clear-confirm').disabled=$('#data-clear-cancel').disabled=true;$('#data-clear-confirm').textContent='Clearing…';await new Promise(r=>setTimeout(r,900));dataClearBusy=false;$('#data-clear-confirm').disabled=$('#data-clear-cancel').disabled=false;if(new URLSearchParams(location.search).get('clearOutcome')==='failure'){$('#data-clear-error').textContent='Couldn’t clear this data. Please try again.';$('#data-clear-error').hidden=false;$('#data-clear-confirm').textContent='Try again';return}closeDataClear();notify('Local data cleared')};
 $('#data-clear-mask').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeDataClear()}if(e.key==='Tab'){const first=$('#data-clear-confirm'),last=$('#data-clear-cancel');if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-function openSettings(){hideNudge();settingsFocus=document.activeElement;const panel=$('#settings-panel');panel.innerHTML=`<div class="saved-top settings-head"><button class="icon" data-action="close-settings" aria-label="Back to Me">‹</button><h2>Settings</h2><span></span></div><section class="settings-group" aria-label="Support"><h3>Support</h3><div class="settings-rows"><button class="settings-row" data-route="feedback"><span>Feedback</span><span class="end" aria-hidden="true">›</span></button></div></section><section class="settings-group" aria-label="Privacy"><h3>Privacy</h3><div class="settings-rows"><button class="settings-row" data-route="privacy"><span>Data management</span></button><button class="settings-row" data-route="permissions"><span>Permissions</span><span class="end" aria-hidden="true">›</span></button></div></section><section class="settings-group" aria-label="Legal"><h3>Legal</h3><div class="settings-rows"><button class="settings-row" data-route="terms"><span>Terms of use</span><span class="end" aria-hidden="true">›</span></button><button class="settings-row" data-route="privacy-policy"><span>Privacy policy</span><span class="end" aria-hidden="true">›</span></button></div></section><p class="version">Version 1.0.1</p>`;panel.hidden=false;panel.scrollTop=0;$('#top').inert=true;view.inert=true;$('#nav').inert=true;panel.querySelector('button').focus()}
+function openSettings(){hideNudge();settingsFocus=document.activeElement;const panel=$('#settings-panel');panel.innerHTML=`<div class="saved-top settings-head"><button class="icon" data-action="close-settings" aria-label="Back to Me">‹</button><h2>Settings</h2><span></span></div><section class="settings-group" aria-label="Support"><h3>Support</h3><div class="settings-rows"><button class="settings-row" data-feedback-topic="subscription"><span>Cancel subscription</span><span class="end" aria-hidden="true">›</span></button><button class="settings-row" data-feedback-topic="other"><span>Other feedback</span><span class="end" aria-hidden="true">›</span></button></div></section><section class="settings-group" aria-label="Privacy"><h3>Privacy</h3><div class="settings-rows"><button class="settings-row" data-route="privacy"><span>Data management</span></button><button class="settings-row" data-route="permissions"><span>Permissions</span><span class="end" aria-hidden="true">›</span></button></div></section><section class="settings-group" aria-label="Legal"><h3>Legal</h3><div class="settings-rows"><button class="settings-row" data-route="terms"><span>Terms of use</span><span class="end" aria-hidden="true">›</span></button><button class="settings-row" data-route="privacy-policy"><span>Privacy policy</span><span class="end" aria-hidden="true">›</span></button></div></section><p class="version">Version 1.0.1</p>`;panel.hidden=false;panel.scrollTop=0;$('#top').inert=true;view.inert=true;$('#nav').inert=true;panel.querySelector('button').focus()}
 
 function closeSettings(){$('#settings-panel').hidden=true;$('#top').inert=false;view.inert=false;$('#nav').inert=false;settingsFocus?.focus({preventScroll:true})}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#settings-panel').hidden&&!$('#handoff').open){e.preventDefault();closeSettings()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#settings-panel').hidden&&!$('#handoff').open&&!$('#support-mail').open){e.preventDefault();closeSettings()}});
 
 function emptyView(title,copy,cta,action){return `<div class="state">${svg(tab)}<h2>${title}</h2><p>${copy}</p>${cta?`<button class="primary" data-action="${action}">${cta}</button>`:''}</div>`}
 function content(){const state=pageStates[tab];if(state==='loading')return '<div class="state" role="status"><span class="spinner"></span><p style="margin-top:16px">Loading…</p></div><div class="skeleton short"></div><div class="skeleton"></div>';if(state==='error')return emptyView('Could not load this page','Check your connection and try again.','Retry','retry');if(state==='empty'){if(tab==='discover')return emptyView('More inspiration is on its way','Explore all templates to find a style you like.','Explore AI Photo','browse');if(tab==='templates')return '<div class="catalogue-page">'+templateNavigation()+emptyView('No styles here yet','New styles will appear here.','Refresh','refresh')+'</div>';if(tab==='videos')return '<div class="theme-catalogue">'+templateNavigation()+emptyView('A little inspiration is on its way.','','Refresh','refresh')+'</div>';if(tab==='featured')return emptyView('More edits are on their way.','Explore a new music or movie look soon.','Refresh','refresh');if(tab==='me')return me();return me()}return ({discover,templates:catalogue,videos:aiVideos,featured:featuredPage,creations,me}[tab])()}
@@ -516,7 +542,69 @@ function featuredPage(){const edits=featuredEdits;return `<div class="featured-f
 function openFeaturedPreview(id){const item=featuredEdits.find(item=>item.id===id);if(!item)return;target(item.name,'/collection/inspiration-'+id,'1.0.0',{collectionId:'inspiration-'+id})}
 
 const query=new URLSearchParams(location.search);if(query.get('type')==='video'){type='video';if(query.get('tab')==='me')creationType='video';}if(query.get('tab')==='creations')tab='me';else if(labels[query.get('tab')])tab=query.get('tab');if(tab==='templates'&&type==='video')tab='videos';if(['normal','loading','empty','error'].includes(query.get('state')))pageStates[tab]=query.get('state');if(query.get('category'))category=query.get('category');render();if(query.get('creationReturn')==='1'){try{const ctx=JSON.parse(sessionStorage.getItem('camera-browse-return'));if(ctx?.tab===tab&&ctx.type===type&&ctx.category===(query.get('category')||'All'))mem[tab]=ctx.position;sessionStorage.removeItem('camera-browse-return')}catch{}render()}if(query.get('newTask')){const submitted=allTasks().find(t=>t.id===query.get('newTask'));creationType=submitted?.type||'photo';taskFilter='all';mem.me={top:0,rails:[]};render();const fresh=document.querySelector('[data-task="'+CSS.escape(query.get('newTask'))+'"]');fresh?.classList.add('is-new-task');setTimeout(()=>fresh?.classList.remove('is-new-task'),4000);if(tab==='me')notify(creationType==='video'?'Your video is on its way. Track it here.':'Your portrait is on its way. Track it here.');const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('newTask');history.replaceState(history.state,'',cleanUrl)}if(query.get('panel')==='settings'){tab='me';render();openSettings()}let hasSeen=false;try{hasSeen=localStorage.getItem('museme-onboarding-101')==='done'}catch{}if(query.get('intro')==='1'||(!hasSeen&&!query.has('tab')))showIntro();
-</script><script>setInterval(()=>{for(const t of CameraPhotoTasks.read())if(t.avatarStudio&&['queued','generating'].includes(t.status)&&Date.now()>=(t.previewFinishAt||Infinity))CameraPhotoTasks.update(t.id,{status:t.previewOutcome==='failed'?'failed':'completed'});},500);</script></body></html>
+</script><script>setInterval(()=>{for(const t of CameraPhotoTasks.read())if(t.avatarStudio&&['queued','generating'].includes(t.status)&&Date.now()>=(t.previewFinishAt||Infinity))CameraPhotoTasks.update(t.id,{status:t.previewOutcome==='failed'?'failed':'completed'});},500);</script><dialog id="support-mail" aria-labelledby="support-mail-title" class="support-mail">
+  <div class="support-mail-bar">
+    <button type="button" data-close-mail aria-label="Close email draft" autofocus>×</button>
+    <button type="button" class="support-mail-send" aria-label="Send email" aria-describedby="support-mail-note" disabled>↑</button>
+  </div>
+  <h2 id="support-mail-title">New message</h2>
+  <div class="support-mail-row"><span>To:</span><span>Support email pending</span></div>
+  <label class="support-mail-row">Subject:<input id="support-mail-subject" type="text"></label>
+  <textarea id="support-mail-message" aria-label="Email message"></textarea>
+  <p id="support-mail-note">Sending is unavailable until a support email is configured.</p>
+</dialog>
+<script>
+(() => {
+  const settings = document.querySelector('#settings-panel');
+  const phone = document.querySelector('main.stage > .phone');
+  const mail = document.querySelector('#support-mail');
+  const close = mail.querySelector('[data-close-mail]');
+  const title = mail.querySelector('#support-mail-title');
+  const subject = mail.querySelector('#support-mail-subject');
+  const message = mail.querySelector('#support-mail-message');
+  const drafts = new Map();
+  let trigger;
+
+  function positionMail() {
+    if (!mail.open) return;
+    const rect = phone.getBoundingClientRect();
+    const top = Math.max(12, rect.top + 44);
+    const bottom = Math.min(innerHeight - 12, rect.bottom);
+    Object.assign(mail.style, {
+      left: rect.left + 'px',
+      top: top + 'px',
+      width: rect.width + 'px',
+      height: Math.max(0, bottom - top) + 'px'
+    });
+  }
+
+  settings.addEventListener('click', event => {
+    const button = event.target.closest('[data-feedback-topic]');
+    if (!button) return;
+    const topic = button.dataset.feedbackTopic;
+    const cancellation = topic === 'subscription';
+    const draft = drafts.get(topic);
+    trigger = button;
+    title.textContent = cancellation ? 'Cancel subscription' : 'Other feedback';
+    subject.value = draft?.subject ?? (cancellation ? 'Lumee — Subscription cancellation request' : 'Lumee — Other feedback');
+    message.value = draft?.message ?? (cancellation
+      ? 'Hi Lumee Support,\n\nI’d like help canceling my subscription.\n\n'
+      : 'Hi Lumee Support,\n\n');
+    mail.showModal();
+    positionMail();
+  });
+
+  close.addEventListener('click', () => mail.close());
+  mail.addEventListener('close', () => {
+    if (!trigger) return;
+    drafts.set(trigger.dataset.feedbackTopic, { subject: subject.value, message: message.value });
+    trigger.focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', positionMail);
+  window.addEventListener('scroll', positionMail, { passive: true });
+})();
+</script>
+</body></html>
 
 <script>window.addEventListener('load',()=>{if(new URLSearchParams(location.search).get('templateReturn')==='1'){try{const ctx=JSON.parse(sessionStorage.getItem('camera-video-template-return'));if(ctx&&ctx.tab===tab){mem[tab]=ctx.position;restorePosition()}}catch{}}});</script>
 <script src="订阅页面.js?v=lumee-brand-1"></script><script src="积分页面.js?v=lumee-brand-1"></script><script src="会员管理.js?v=lumee-brand-1"></script><script src="制作购买承接.js?v=20261201-merged"></script><script src="新人推荐面板.js?v=lumee-brand-1"></script><script>(()=>{let root=document.querySelector('#view');if(!root)return;let docked=false;root.addEventListener('scroll',()=>{let next=docked?root.scrollTop>12:root.scrollTop>80;if(next!==docked){docked=next;let stage=root.querySelector('.play-stage');if(stage)stage.classList.toggle('is-docked',docked)}},{passive:true})})()</script><script>(()=>{let visible=true;function sync(){document.documentElement.classList.toggle('mood-motion-paused',document.hidden||!visible)}document.addEventListener('visibilitychange',sync);let observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()});let mount=new MutationObserver(()=>{let stage=document.querySelector('.play-stage');if(stage){observer.observe(stage);mount.disconnect()}});mount.observe(document.body,{childList:true,subtree:true});let stage=document.querySelector('.play-stage');if(stage){observer.observe(stage);mount.disconnect()}})()</script>
